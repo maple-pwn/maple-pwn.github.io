@@ -401,7 +401,7 @@ $$
 
 > 区域 $R_i$ 里的点到 $p_i$ 的距离不大于到任何其它原型的距离。如下图所示，每个颜色中的点都离他所属颜色的黑点最近
 >
-> ![img](https://upload.wikimedia.org/wikipedia/commons/thumb/5/54/Euclidean_Voronoi_diagram.svg/250px-Euclidean_Voronoi_diagram.svg.png)
+> ![img](../../../images/external/89dd973c074d.png)
 
 ---
 

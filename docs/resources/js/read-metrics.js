@@ -9,7 +9,7 @@
 
   const buildMetrics = () => {
     const article = document.querySelector("article.md-content__inner");
-    if (!article) return;
+    if (!article || article.querySelector(".pdf-viewer")) return;
 
     const existing = article.querySelector(".reading-metrics");
     if (existing) existing.remove();

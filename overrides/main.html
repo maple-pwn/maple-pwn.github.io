@@ -1,5 +1,9 @@
 {% extends "base.html" %}
 
-{% block content %}
+{% block scripts %}
   {{ super() }}
+  {% if page and 'class="arithmatex"' in page.content %}
+    <script defer src="{{ 'resources/js/mathjax-config.js' | url }}"></script>
+    <script defer src="{{ 'resources/mathjax/tex-mml-chtml.js' | url }}"></script>
+  {% endif %}
 {% endblock %}

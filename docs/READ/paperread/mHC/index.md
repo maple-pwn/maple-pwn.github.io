@@ -16,7 +16,7 @@
 
 > 简单来说，DNN 由很多层构成，每一层都表示为一个函数，如下图所示
 >
-> ![img](https://picx.zhimg.com/v2-1afa0c7d95bea01c038d82deca9d683b_1440w.jpg)
+> ![img](../../../images/external/bcdc703710ca.jpg)
 
 我们规定：
 
@@ -87,7 +87,7 @@ A 给 B 消息 $x_A$，B 给 C 自己理解的消息 $x_B$ 以及 A 给自己的
 >
 > 不过个人觉得 DeepSeek 那篇论文中的 HC 更易懂一些（图 b）
 >
-> ![Refer to caption](https://arxiv.org/html/2512.24880v2/x1.png)
+> ![Refer to caption](../../../images/external/87fb2852d94e.png)
 
 传统的残差结构也就是 ResNet 范式中 **只有一个 residual stream(单条跳线)** 且 **恒等映射是固定并同一的**
 

@@ -13,17 +13,17 @@
 <div class="pdf-viewer" id="pdfViewer" data-pdf-file="{{ page.meta.pdf_file | default('') | e }}">
   <!-- toolbar -->
   <div class="pdf-toolbar" id="pdfToolbar">
-    <button id="btnZoomOut" title="缩小 (Ctrl+滚轮)">🔍−</button>
-    <span class="pdf-zoom-label" id="zoomLabel">100%</span>
-    <button id="btnZoomIn" title="放大 (Ctrl+滚轮)">🔍+</button>
+    <button id="btnZoomOut" type="button" aria-label="缩小" disabled title="缩小 (Ctrl+滚轮)">−</button>
+    <span class="pdf-zoom-label" id="zoomLabel">120%</span>
+    <button id="btnZoomIn" type="button" aria-label="放大" disabled title="放大 (Ctrl+滚轮)">+</button>
     <span class="sep"></span>
     <span class="pdf-page-indicator" id="pageIndicator">0 / 0 页</span>
     <span class="sep"></span>
-    <button id="btnDownload" title="下载 PDF" style="display:none;">📥 下载</button>
+    <button id="btnDownload" title="下载 PDF" style="display:none;">下载 PDF</button>
   </div>
 
   <!-- loading / error / empty state -->
-  <div class="pdf-viewer-state" id="pdfState">
+  <div class="pdf-viewer-state" id="pdfState" role="status">
     <div class="pdf-spinner" id="pdfSpinner"></div>
     <span id="pdfStateText">正在加载 PDF...</span>
   </div>
@@ -35,205 +35,5 @@
 
 {% block scripts %}
   {{ super() }}
-  <script type="module">
-    // =============================================================
-    // PDF Viewer — continuous scroll, pdf.js ES module
-    // Usage: /pdf-viewer/?file=/resources/pdfs/example.pdf
-    //   or: set frontmatter `pdf_file` + `template: pdf-viewer.html`
-    // =============================================================
-    import * as pdfjsLib from '{{ "resources/pdfjs/build/pdf.mjs" | url }}';
-
-    pdfjsLib.GlobalWorkerOptions.workerSrc = '{{ "resources/pdfjs/build/pdf.worker.mjs" | url }}';
-
-    // --- DOM refs ---
-    const stateEl        = document.getElementById('pdfState');
-    const spinnerEl      = document.getElementById('pdfSpinner');
-    const stateTextEl    = document.getElementById('pdfStateText');
-    const pagesContainer = document.getElementById('pdfPagesContainer');
-    const toolbar        = document.getElementById('pdfToolbar');
-    const zoomLabel      = document.getElementById('zoomLabel');
-    const pageIndicator  = document.getElementById('pageIndicator');
-    const btnZoomIn      = document.getElementById('btnZoomIn');
-    const btnZoomOut     = document.getElementById('btnZoomOut');
-    const btnDownload    = document.getElementById('btnDownload');
-
-    // --- state ---
-    let pdfDoc  = null;
-    let scale   = 1.2;
-    let renderedPages = [];  // { canvas, pageNum } for re-render on zoom
-    const ZOOM_STEP = 0.2;
-    const ZOOM_MIN  = 0.4;
-    const ZOOM_MAX  = 3.0;
-
-    // --- helpers ---
-    function showState(text, spin) {
-      stateEl.style.display      = 'flex';
-      pagesContainer.style.display = 'none';
-      stateTextEl.textContent    = text;
-      spinnerEl.style.display    = spin ? 'block' : 'none';
-    }
-
-    function hideState() {
-      stateEl.style.display       = 'none';
-      pagesContainer.style.display = 'block';
-    }
-
-    function updateZoomLabel() {
-      zoomLabel.textContent = Math.round(scale * 100) + '%';
-    }
-
-    // --- render all pages into continuous vertical layout ---
-    async function renderAllPages() {
-      pagesContainer.innerHTML = '';
-      renderedPages = [];
-
-      for (let i = 1; i <= pdfDoc.numPages; i++) {
-        const page = await pdfDoc.getPage(i);
-        const viewport = page.getViewport({ scale });
-        const dpr = window.devicePixelRatio || 1;
-
-        const canvas = document.createElement('canvas');
-        canvas.className = 'pdf-page-canvas';
-        canvas.height = viewport.height * dpr;
-        canvas.width  = viewport.width  * dpr;
-        canvas.style.width  = Math.floor(viewport.width)  + 'px';
-        canvas.style.height = Math.floor(viewport.height) + 'px';
-        canvas.dataset.pageNum = i;
-
-        const ctx = canvas.getContext('2d');
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        await page.render({ canvasContext: ctx, viewport }).promise;
-
-        pagesContainer.appendChild(canvas);
-        renderedPages.push({ canvas, pageNum: i });
-      }
-
-      // initial page indicator
-      updateVisiblePage();
-    }
-
-    // --- IntersectionObserver: track which page is visible ---
-    let observer;
-    function updateVisiblePage() {
-      if (!observer) {
-        observer = new IntersectionObserver((entries) => {
-          let maxRatio = 0;
-          let visiblePage = 1;
-          entries.forEach(entry => {
-            if (entry.intersectionRatio > maxRatio) {
-              maxRatio = entry.intersectionRatio;
-              visiblePage = parseInt(entry.target.dataset.pageNum, 10);
-            }
-          });
-          if (maxRatio > 0) {
-            pageIndicator.textContent = visiblePage + ' / ' + pdfDoc.numPages + ' 页';
-          }
-        }, { root: null, threshold: [0, 0.25, 0.5, 0.75, 1] });
-
-        // observe all canvases
-        pagesContainer.querySelectorAll('canvas').forEach(c => observer.observe(c));
-      } else {
-        // re-observe after re-render
-        observer.disconnect();
-        pagesContainer.querySelectorAll('canvas').forEach(c => observer.observe(c));
-      }
-    }
-
-    // --- zoom (re-render all pages) ---
-    function onZoomIn() {
-      if (scale >= ZOOM_MAX) return;
-      scale = Math.min(ZOOM_MAX, scale + ZOOM_STEP);
-      updateZoomLabel();
-      renderAllPages().then(updateVisiblePage);
-    }
-
-    function onZoomOut() {
-      if (scale <= ZOOM_MIN) return;
-      scale = Math.max(ZOOM_MIN, scale - ZOOM_STEP);
-      updateZoomLabel();
-      renderAllPages().then(updateVisiblePage);
-    }
-
-    btnZoomIn.addEventListener('click', onZoomIn);
-    btnZoomOut.addEventListener('click', onZoomOut);
-
-    // --- wheel zoom with Ctrl ---
-    pagesContainer.addEventListener('wheel', function(e) {
-      if (e.ctrlKey || e.metaKey) {
-        e.preventDefault();
-        if (e.deltaY < 0) onZoomIn();
-        else onZoomOut();
-      }
-    }, { passive: false });
-
-    // --- load PDF ---
-    async function loadPDF(url) {
-      try {
-        showState('正在加载 PDF...', true);
-        const loadingTask = pdfjsLib.getDocument(url);
-        pdfDoc = await loadingTask.promise;
-
-        if (pdfDoc.numPages === 0) {
-          showState('PDF 文件为空，没有可显示的页面', false);
-          return;
-        }
-
-        hideState();
-        updateZoomLabel();
-        pageIndicator.textContent = '1 / ' + pdfDoc.numPages + ' 页';
-        updateVisiblePage(); // set up observer after canvases exist
-
-        await renderAllPages();
-        updateVisiblePage();
-      } catch (err) {
-        console.error('PDF 加载失败:', err);
-        showState('PDF 加载失败：' + (err.message || '未知错误'), false);
-      }
-    }
-
-    // --- URL validation ---
-    function isValidPdfUrl(url) {
-      try {
-        const parsed = new URL(url, window.location.origin);
-        if (parsed.origin !== window.location.origin) return false;
-        if (parsed.protocol !== 'https:' && parsed.protocol !== 'http:') return false;
-        return true;
-      } catch {
-        return (typeof url === 'string') && url.startsWith('/') && !url.startsWith('//');
-      }
-    }
-
-    // --- entry ---
-    const params = new URLSearchParams(window.location.search);
-    let file = params.get('file');
-
-    if (!file) {
-      const viewerEl = document.getElementById('pdfViewer');
-      const metaFile = viewerEl ? viewerEl.dataset.pdfFile : '';
-      if (metaFile) file = metaFile;
-    }
-
-    if (!file) {
-      showState(
-        '请在 URL 中指定 PDF 文件路径，例如：<br>' +
-        '<code>?file=/resources/pdfs/example.pdf</code>',
-        false
-      );
-    } else if (!isValidPdfUrl(file)) {
-      showState('无效的 PDF 文件路径', false);
-    } else {
-      // download button
-      btnDownload.style.display = 'inline-flex';
-      btnDownload.addEventListener('click', function() {
-        const a = document.createElement('a');
-        a.href = file;
-        a.download = file.split('/').pop();
-        document.body.appendChild(a);
-        a.click();
-        document.body.removeChild(a);
-      });
-
-      loadPDF(file);
-    }
-  </script>
+  <script type="module" src="{{ 'resources/js/pdf-viewer.mjs' | url }}"></script>
 {% endblock %}

@@ -18,45 +18,63 @@
   {% endif %}
 
   <h2 id="__comments">评论</h2>
-  
+
   <script>
-    var giscusTheme = document.body.getAttribute("data-md-color-scheme") === "slate" ? "dark_dimmed" : "light";
-    
-    var giscusScript = document.createElement("script");
-    giscusScript.src = "https://giscus.app/client.js";
-    giscusScript.setAttribute("data-repo", "maple-pwn/maple-pwn.github.io");
-    giscusScript.setAttribute("data-repo-id", "R_kgDOP5uLTQ");
-    giscusScript.setAttribute("data-category", "Comments");
-    giscusScript.setAttribute("data-category-id", "DIC_kwDOP5uLTc4C130e");
-    giscusScript.setAttribute("data-mapping", "pathname");
-    giscusScript.setAttribute("data-strict", "0");
-    giscusScript.setAttribute("data-reactions-enabled", "1");
-    giscusScript.setAttribute("data-emit-metadata", "0");
-    giscusScript.setAttribute("data-input-position", "bottom");
-    giscusScript.setAttribute("data-theme", giscusTheme);
-    giscusScript.setAttribute("data-lang", "zh-CN");
-    giscusScript.setAttribute("data-loading", "lazy");
-    giscusScript.setAttribute("crossorigin", "anonymous");
-    giscusScript.async = true;
-    
-    document.getElementById("__comments").insertAdjacentElement("afterend", giscusScript);
-    
-    // Theme sync
-    var observer = new MutationObserver(function(mutations) {
-      mutations.forEach(function(mutation) {
-        if (mutation.attributeName === "data-md-color-scheme") {
-          var theme = document.body.getAttribute("data-md-color-scheme") === "slate" ? "dark_dimmed" : "light";
-          var iframe = document.querySelector(".giscus-frame");
-          if (iframe) {
-            iframe.contentWindow.postMessage(
-              { giscus: { setConfig: { theme: theme } } },
-              "https://giscus.app"
-            );
-          }
+    window.addEventListener("load", () => {
+      const heading = document.getElementById("__comments");
+
+      function loadComments() {
+        const giscusTheme = document.body.getAttribute("data-md-color-scheme") === "slate" ? "dark_dimmed" : "light";
+
+        const giscusScript = document.createElement("script");
+        giscusScript.src = "https://giscus.app/client.js";
+        giscusScript.setAttribute("data-repo", "maple-pwn/maple-pwn.github.io");
+        giscusScript.setAttribute("data-repo-id", "R_kgDOP5uLTQ");
+        giscusScript.setAttribute("data-category", "Comments");
+        giscusScript.setAttribute("data-category-id", "DIC_kwDOP5uLTc4C130e");
+        giscusScript.setAttribute("data-mapping", "pathname");
+        giscusScript.setAttribute("data-strict", "0");
+        giscusScript.setAttribute("data-reactions-enabled", "1");
+        giscusScript.setAttribute("data-emit-metadata", "0");
+        giscusScript.setAttribute("data-input-position", "bottom");
+        giscusScript.setAttribute("data-theme", giscusTheme);
+        giscusScript.setAttribute("data-lang", "zh-CN");
+        giscusScript.setAttribute("data-loading", "lazy");
+        giscusScript.setAttribute("crossorigin", "anonymous");
+        giscusScript.async = true;
+
+        heading.insertAdjacentElement("afterend", giscusScript);
+
+        // Theme sync
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.attributeName === "data-md-color-scheme") {
+              var theme = document.body.getAttribute("data-md-color-scheme") === "slate" ? "dark_dimmed" : "light";
+              var iframe = document.querySelector(".giscus-frame");
+              if (iframe) {
+                iframe.contentWindow.postMessage(
+                  { giscus: { setConfig: { theme: theme } } },
+                  "https://giscus.app"
+                );
+              }
+            }
+          });
+        });
+        observer.observe(document.body, { attributes: true });
+      }
+
+      if (!("IntersectionObserver" in window)) {
+        loadComments();
+        return;
+      }
+      const visible = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          visible.disconnect();
+          loadComments();
         }
-      });
-    });
-    observer.observe(document.body, { attributes: true });
+      }, { rootMargin: "240px" });
+      visible.observe(heading);
+    }, { once: true });
   </script>
 </div>
 {% endif %}
