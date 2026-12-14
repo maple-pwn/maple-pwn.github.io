@@ -186,5 +186,3 @@ git push
 - [ ] Git 署名正确。
 - [ ] GitHub 已添加 SSH 公钥，`ssh -T` 成功。
 - [ ] 第一个项目已推送到 GitHub。
-
-下一篇：[05 更强的 AI](05-advanced-ai.md)。

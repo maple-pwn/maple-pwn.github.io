@@ -78,5 +78,3 @@ AI 的回答要自己检查：命令先读一遍，文件改动先看一遍；�
 - [ ] 已查看 Qoder 账户的额度/活动入口。
 - [ ] 已创建并检查 `README.md`。
 - [ ] 知道怎样把教程链接和完整报错交给 AI。
-
-下一篇：[02 网络工具：iKuuu + Clash Verge](02-network-clash-verge.md)。

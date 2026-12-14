@@ -16,6 +16,4 @@ Windows 路线依次完成中文界面、C 编译与调试、Python 虚拟环境
 - [ ] 至少有一个项目目录。
 - [ ] 需要 WSL 的同学已让 VS Code 连接 Ubuntu。
 
-下一篇：[04 账号与代码同步](../04-accounts-git-github.md)。
-
 第四章先注册账号，再安装 Git、配置身份与同步。第三章无需提前注册或配置 Git。

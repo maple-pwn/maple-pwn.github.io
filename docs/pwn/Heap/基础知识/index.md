@@ -24,33 +24,19 @@
 
 
 ```
-
 /*
-
   malloc(size_t n)
-
   Returns a pointer to a newly allocated chunk of at least n bytes, or null
-
   if no space is available. Additionally, on failure, errno is
-
   set to ENOMEM on ANSI C systems.
-
   If n is zero, malloc returns a minumum-sized chunk. (The minimum
-
   size is 16 bytes on most 32bit systems, and 24 or 32 bytes on 64bit
-
   systems.)  On most systems, size_t is an unsigned type, so calls
-
   with negative arguments are interpreted as requests for huge amounts
-
   of space, which will often fail. The maximum supported value of n
-
   differs across systems, but is in all cases less than the maximum
-
   representable value of a size_t.
-
 */
-
 ```
 
 malloc 函数返回对应大小字节的内存块的指针。此外，该函数还对一些异常情况做了处理
@@ -63,27 +49,16 @@ malloc 函数返回对应大小字节的内存块的指针。此外，该函数�
 
 
 ```
-
 /*
-
       free(void* p)
-
       Releases the chunk of memory pointed to by p, that had been previously
-
       allocated using malloc or a related routine such as realloc.
-
       It has no effect if p is null. It can have arbitrary (i.e., bad!)
-
       effects if p has already been freed.
-
       Unless disabled (using mallopt), freeing very large spaces will
-
       when possible, automatically trigger operations that give
-
       back unused memory to the system, thus reducing program footprint.
-
     */
-
 ```
 
 free函数会释放由p所指向的内存块，这个内存块有可能是通过malloc函数得到的，也有可能是通过相关的函数realloc得到的。该函数也对异常情况做了处理
@@ -116,161 +91,35 @@ free函数会释放由p所指向的内存块，这个内存块有可能是通过
 
 
 ```
-
 /* sbrk and brk example */
-
-#include
-
-<stdio.h>
-
-#include
-
-<unistd.h>
-
-#include
-
-<sys/types.h>
-
-int
-
-main
-()
-
+#include <stdio.h>
+#include <unistd.h>
+#include <sys/types.h>
+int main()
 {
+    void *curr_brk, *tmp_brk = NULL;
+    printf("Welcome to sbrk example:%d\n", getpid());
 
+    /* sbrk(0) gives current program break location */
+    tmp_brk = curr_brk = sbrk(0);
+    printf("Program Break Location1:%p\n", curr_brk);
+    getchar();
 
-void
+    /* brk(addr) increments/decrements program break location */
+    brk(curr_brk+4096);
 
-*
-curr_brk
-,
+    curr_brk = sbrk(0);
+    printf("Program break Location2:%p\n", curr_brk);
+    getchar();
 
-*
-tmp_brk
+    brk(tmp_brk);
 
-=
+    curr_brk = sbrk(0);
+    printf("Program Break Location3:%p\n", curr_brk);
+    getchar();
 
-NULL
-;
-
-
-printf
-(
-"Welcome to sbrk example:%d
-\n
-"
-,
-
-getpid
-());
-
-
-/* sbrk(0) gives current program break location */
-
-
-tmp_brk
-
-=
-
-curr_brk
-
-=
-
-sbrk
-(
-0
-);
-
-
-printf
-(
-"Program Break Location1:%p
-\n
-"
-,
-
-curr_brk
-);
-
-
-getchar
-();
-
-
-/* brk(addr) increments/decrements program break location */
-
-
-brk
-(
-curr_brk
-+
-4096
-);
-
-
-curr_brk
-
-=
-
-sbrk
-(
-0
-);
-
-
-printf
-(
-"Program break Location2:%p
-\n
-"
-,
-
-curr_brk
-);
-
-
-getchar
-();
-
-
-brk
-(
-tmp_brk
-);
-
-
-curr_brk
-
-=
-
-sbrk
-(
-0
-);
-
-
-printf
-(
-"Program Break Location3:%p
-\n
-"
-,
-
-curr_brk
-);
-
-
-getchar
-();
-
-
-return
-
-0
-;
-
+    return 0;
 }
-
 ```
 
 运行后会看到这些
@@ -297,298 +146,53 @@ malloc 会使用 mmap 来创建独立的匿名映射段。匿名映射的目的�
 
 
 ```
-
 /* Per thread arena example. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <pthread.h>
+#include <unistd.h>
+#include <sys/types.h>
 
-#include
-
-<stdio.h>
-
-#include
-
-<stdlib.h>
-
-#include
-
-<pthread.h>
-
-#include
-
-<unistd.h>
-
-#include
-
-<sys/types.h>
-
-void
-*
-
-threadFunc
-(
-void
-*
-
-arg
-)
-
-{
-
-
-printf
-(
-"Before malloc in thread 1
-\n
-"
-);
-
-
-getchar
-();
-
-
-char
-*
-
-addr
-
-=
-
-(
-char
-*
-)
-
-malloc
-(
-1000
-);
-
-
-printf
-(
-"After malloc and before free in thread 1
-\n
-"
-);
-
-
-getchar
-();
-
-
-free
-(
-addr
-);
-
-
-printf
-(
-"After free in thread 1
-\n
-"
-);
-
-
-getchar
-();
-
+void* threadFunc(void* arg) {
+        printf("Before malloc in thread 1\n");
+        getchar();
+        char* addr = (char*) malloc(1000);
+        printf("After malloc and before free in thread 1\n");
+        getchar();
+        free(addr);
+        printf("After free in thread 1\n");
+        getchar();
 }
 
-int
+int main() {
+        pthread_t t1;
+        void* s;
+        int ret;
+        char* addr;
 
-main
-()
-
-{
-
-
-pthread_t
-
-t1
-;
-
-
-void
-*
-
-s
-;
-
-
-int
-
-ret
-;
-
-
-char
-*
-
-addr
-;
-
-
-printf
-(
-"Welcome to per thread arena example::%d
-\n
-"
-,
-getpid
-());
-
-
-printf
-(
-"Before malloc in main thread
-\n
-"
-);
-
-
-getchar
-();
-
-
-addr
-
-=
-
-(
-char
-*
-)
-
-malloc
-(
-1000
-);
-
-
-printf
-(
-"After malloc and before free in main thread
-\n
-"
-);
-
-
-getchar
-();
-
-
-free
-(
-addr
-);
-
-
-printf
-(
-"After free in main thread
-\n
-"
-);
-
-
-getchar
-();
-
-
-ret
-
-=
-
-pthread_create
-(
-&
-t1
-,
-
-NULL
-,
-
-threadFunc
-,
-
-NULL
-);
-
-
-if
-(
-ret
-)
-
-
-{
-
-
-printf
-(
-"Thread creation error
-\n
-"
-);
-
-
-return
-
--1
-;
-
-
+        printf("Welcome to per thread arena example::%d\n",getpid());
+        printf("Before malloc in main thread\n");
+        getchar();
+        addr = (char*) malloc(1000);
+        printf("After malloc and before free in main thread\n");
+        getchar();
+        free(addr);
+        printf("After free in main thread\n");
+        getchar();
+        ret = pthread_create(&t1, NULL, threadFunc, NULL);
+        if(ret)
+        {
+                printf("Thread creation error\n");
+                return -1;
+        }
+        ret = pthread_join(t1, &s);
+        if(ret)
+        {
+                printf("Thread join error\n");
+                return -1;
+        }
+        return 0;
 }
-
-
-ret
-
-=
-
-pthread_join
-(
-t1
-,
-
-&
-s
-);
-
-
-if
-(
-ret
-)
-
-
-{
-
-
-printf
-(
-"Thread join error
-\n
-"
-);
-
-
-return
-
--1
-;
-
-
-}
-
-
-return
-
-0
-;
-
-}
-
 ```
 
 可以看到，在第一次申请后，堆段被建立了，并且它就紧邻着数据段，这说明malloc的背后是用 brk 函数来实现的。同时我们得到了一个21000字节的堆。
@@ -623,84 +227,23 @@ return
 
 
 ```
-
 /*
-
   This struct declaration is misleading (but accurate and necessary).
-
   It declares a "view" into memory allowing access to necessary
-
   fields at known offsets from a given base. See explanation below.
-
 */
+struct malloc_chunk {
 
-struct
+  INTERNAL_SIZE_T      prev_size;  /* Size of previous chunk (if free).  */
+  INTERNAL_SIZE_T      size;       /* Size in bytes, including overhead. */
 
-malloc_chunk
+  struct malloc_chunk* fd;         /* double links -- used only if free. */
+  struct malloc_chunk* bk;
 
-{
-
-
-INTERNAL_SIZE_T
-
-prev_size
-;
-
-/* Size of previous chunk (if free).  */
-
-
-INTERNAL_SIZE_T
-
-size
-;
-
-/* Size in bytes, including overhead. */
-
-
-struct
-
-malloc_chunk
-*
-
-fd
-;
-
-/* double links -- used only if free. */
-
-
-struct
-
-malloc_chunk
-*
-
-bk
-;
-
-
-/* Only used for large blocks: pointer to next larger size.  */
-
-
-struct
-
-malloc_chunk
-*
-
-fd_nextsize
-;
-
-/* double links -- used only if free. */
-
-
-struct
-
-malloc_chunk
-*
-
-bk_nextsize
-;
-
+  /* Only used for large blocks: pointer to next larger size.  */
+  struct malloc_chunk* fd_nextsize; /* double links -- used only if free. */
+  struct malloc_chunk* bk_nextsize;
 };
-
 ```
 
 > [!note] 补充一些宏定义
@@ -708,16 +251,13 @@ bk_nextsize
 >
 
 ```
-
 #ifndef INTERNAL_SIZE_T
-
 # define INTERNAL_SIZE_T size_t  //一般是64/32位无符号整数
 #endif
 #define SIZE_SZ (sizeof (INTERNAL_SIZE_T)
 #define MALLOC_ALIGN_MASK (MALLOC_ALIGNMENT - 1)
 #define MALLOC_ALIGNMENT (2 * SIZE_SZ < _ _ alignof_ _ (long double)) \
                    ? _ _ alignof _ _ (long double) : 2 * SIZE_SZ)
-
 ```
 
 > - **prev\_size**，取决于该`chunk`的\*\*物理相邻的前一地址 chunk （两个指针的地址差值为前一 chunk 大小）\*\*
@@ -748,7 +288,6 @@ bk_nextsize
 
 
 ```
-
 chunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
         |             Size of previous chunk, if unallocated (P clear)  |
         +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -763,14 +302,12 @@ chunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
         +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
         |             Size of next chunk, in bytes                |A|0|1|
         +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-
 ```
 
 被释放的 `chunk` 被记录在链表中 （可能时循环双向链表，也可能时单向链表）。具体结构如下
 
 
 ```
-
 chunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
         |             Size of previous chunk, if unallocated (P clear)  |
         +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
@@ -788,7 +325,6 @@ chunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
         +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
         |             Size of next chunk, in bytes                |A|0|0|
         +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
-
 ```
 
 可以发现，如果一个 `chunk` 处于释放状态，那么会有两个位置记录其相应大小
@@ -811,28 +347,9 @@ chunk-> +-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
 
 
 ```
-
 #define NBINS 128
-
 /* Normal bins packed as described above */
-
-mchunkptr
-
-bins
-[
-
-NBINS
-
-*
-
-2
-
--
-
-2
-
-];
-
+mchunkptr bins[ NBINS * 2 - 2 ];
 ```
 
 `bins` 主要用于索引不同 bin 的 fd 和 bk
@@ -858,43 +375,23 @@ NBINS
 
 
 ```
-
-typedef
-
-struct
-
-malloc_chunk
-
-*
-mbinptr
-;
+typedef struct malloc_chunk *mbinptr;
 
 /* addressing -- note that bin_at(0) does not exist */
-
 #define bin_at(m, i)                                                           \
-
     (mbinptr)(((char *) &((m)->bins[ ((i) -1) * 2 ])) -                        \
-
               offsetof(struct malloc_chunk, fd))
 
 /* analog of ++bin */
-
 //获取下一个bin的地址
-
 #define next_bin(b) ((mbinptr)((char *) (b) + (sizeof(mchunkptr) << 1)))
 
 /* Reminders about list directionality within bins */
-
 // 这两个宏可以用来遍历bin
-
 // 获取 bin 的位于链表头的 chunk
-
 #define first(b) ((b)->fd)
-
 // 获取 bin 的位于链表尾的 chunk
-
 #define last(b) ((b)->bk)
-
 ```
 
 
@@ -904,63 +401,29 @@ mbinptr
 
 
 ```
-
 /*
-
    Fastbins
 
     An array of lists holding recently freed small chunks.  Fastbins
-
     are not doubly linked.  It is faster to single-link them, and
-
     since chunks are never removed from the middles of these lists,
-
     double linking is not necessary. Also, unlike regular bins, they
-
     are not even processed in FIFO order (they use faster LIFO) since
-
     ordering doesn't much matter in the transient contexts in which
-
     fastbins are normally used.
 
     Chunks in fastbins keep their inuse bit set, so they cannot
-
     be consolidated with other free chunks. malloc_consolidate
-
     releases all chunks in fastbins and consolidates them with
-
     other free chunks.
-
  */
-
-typedef
-
-struct
-
-malloc_chunk
-
-*
-mfastbinptr
-;
+typedef struct malloc_chunk *mfastbinptr;
 
 /*
-
     This is in malloc_state.
-
     /* Fastbins */
-
-
-mfastbinptr
-
-fastbinsY
-[
-
-NFASTBINS
-
-];
-
+    mfastbinptr fastbinsY[ NFASTBINS ];
 */
-
 ```
 
 为了更加高效地利用 fast bin，glibc 采用单向链表对其中的每个 bin 进行组织，并且\*\*每个 bin 采取 LIFO 策略\*\*，最近释放的 `chunk` 会更早地被分配，所以会更加适合于局部性。也就是说，当用户需要的 `chunk` 的大小小于 fastbin 的最大大小时， ptmalloc 会首先判断 fastbin 中相应的 bin 中是否有对应大小的空闲块，如果有的话，就会直接从这个 bin 中获取 chunk。如果没有的话，ptmalloc 才会做接下来的一系列操作。
@@ -1025,11 +488,8 @@ unsorted bin 可以视为空闲 `chunk` 回归其所属 bin 之前的缓冲区�
 
 
 ```
-
 /* The otherwise unindexable 1-bin is used to hold unsorted chunks. */
-
 #define unsorted_chunks(M) (bin_at(M, 1))
-
 ```
 
 unsorted bin 处于我们之前所说的 bin 数组下标 1 处。故而 unsorted bin 只有一个链表。unsorted bin 中的空闲 `chunk` 处于乱序状态，主要有两个来源
@@ -1117,222 +577,48 @@ unlink 用来将一个双向量表(只存储空闲的 `chunk`) 中的一个元�
 
 
 ```
-
 // wapper for int_malloc
-
-void
-
-*
-__libc_malloc
-(
-size_t
-
-bytes
-)
-
-{
-
-
-mstate
-
-ar_ptr
-;
-
-
-void
-
-*
-
-victim
-;
-
-
-// 检查是否有内存分配钩子，如果有，调用钩子并返回.
-
-
-void
-
-*
-(
-*
-hook
-)(
-size_t
-,
-
-const
-
-void
-
-*
-)
-
-=
-
-atomic_forced_read
-(
-__malloc_hook
-);
-
-
-if
-
-(
-__builtin_expect
-(
-hook
-
-!=
-
-NULL
-,
-
-0
-))
-
-
-return
-
-(
-*
-hook
-)(
-bytes
-,
-
-RETURN_ADDRESS
-(
-0
-));
-
+void *__libc_malloc(size_t bytes) {
+    mstate ar_ptr;
+    void * victim;
+    // 检查是否有内存分配钩子，如果有，调用钩子并返回.
+    void *(*hook)(size_t, const void *) = atomic_forced_read(__malloc_hook);
+    if (__builtin_expect(hook != NULL, 0))
+        return (*hook)(bytes, RETURN_ADDRESS(0));
 ```
 
 接着会寻找一个 arena 来试图分配内存。
 
 
 ```
-
-arena_get
-(
-ar_ptr
-,
-
-bytes
-);
-
+    arena_get(ar_ptr, bytes);
 ```
 
 然后调用 `_int_malloc` 函数去申请对应的内存。
 
 
 ```
-
-victim
-
-=
-
-_int_malloc
-(
-ar_ptr
-,
-
-bytes
-);
-
+    victim = _int_malloc(ar_ptr, bytes);
 ```
 
 如果分配失败的话，ptmalloc 会尝试再去寻找一个可用的 arena，并分配内存。
 
 
 ```
-
-/* Retry with another arena only if we were able to find a usable arena
-
+    /* Retry with another arena only if we were able to find a usable arena
        before.  */
-
-
-if
-
-(
-!
-victim
-
-&&
-
-ar_ptr
-
-!=
-
-NULL
-)
-
-{
-
-
-LIBC_PROBE
-(
-memory_malloc_retry
-,
-
-1
-,
-
-bytes
-);
-
-
-ar_ptr
-
-=
-
-arena_get_retry
-(
-ar_ptr
-,
-
-bytes
-);
-
-
-victim
-
-=
-
-_int_malloc
-(
-ar_ptr
-,
-
-bytes
-);
-
-
-}
-
+    if (!victim && ar_ptr != NULL) {
+        LIBC_PROBE(memory_malloc_retry, 1, bytes);
+        ar_ptr = arena_get_retry(ar_ptr, bytes);
+        victim = _int_malloc(ar_ptr, bytes);
+    }
 ```
 
 如果申请到了 arena，那么在退出之前还得解锁。
 
 
 ```
-
-if
-
-(
-ar_ptr
-
-!=
-
-NULL
-)
-
-__libc_lock_unlock
-(
-ar_ptr
-->
-mutex
-);
-
+    if (ar_ptr != NULL) __libc_lock_unlock(ar_ptr->mutex);
 ```
 
 判断目前的状态是否满足以下条件
@@ -1343,49 +629,16 @@ mutex
 
 
 ```
-
-assert
-(
-!
-victim
-
-||
-
-chunk_is_mmapped
-(
-mem2chunk
-(
-victim
-))
-
-||
-
-
-ar_ptr
-
-==
-
-arena_for_chunk
-(
-mem2chunk
-(
-victim
-)));
-
+    assert(!victim || chunk_is_mmapped(mem2chunk(victim)) ||
+           ar_ptr == arena_for_chunk(mem2chunk(victim)));
 ```
 
 最后返回内存。
 
 
 ```
-
-return
-
-victim
-;
-
+    return victim;
 }
-
 ```
 
 
@@ -1453,33 +706,12 @@ tcache 引入了两个新的结构体，`tcache_entry` 和 `tcache_perthread_str
 
 
 ```
-
 /* We overlay this structure on the user-data portion of a chunk when
-
    the chunk is stored in the per-thread cache.  */
-
-typedef
-
-struct
-
-tcache_entry
-
+typedef struct tcache_entry
 {
-
-
-struct
-
-tcache_entry
-
-*
-next
-;
-
-}
-
-tcache_entry
-;
-
+  struct tcache_entry *next;
+} tcache_entry;
 ```
 
 `tcache_entry` 用于链接空闲的 chunk 结构体，其中的 `next` 指针指向下一个大小相同的 chunk。
@@ -1495,64 +727,20 @@ tcache_entry
 
 
 ```
-
 /* There is one of these for each thread, which contains the
-
    per-thread cache (hence "tcache_perthread_struct").  Keeping
-
    overall size low is mildly important.  Note that COUNTS and ENTRIES
-
    are redundant (we could have just counted the linked list each
-
    time), this is for performance reasons.  */
-
-typedef
-
-struct
-
-tcache_perthread_struct
-
+typedef struct tcache_perthread_struct
 {
-
-
-char
-
-counts
-[
-TCACHE_MAX_BINS
-];
-
-
-tcache_entry
-
-*
-entries
-[
-TCACHE_MAX_BINS
-];
-
-}
-
-tcache_perthread_struct
-;
-
+  char counts[TCACHE_MAX_BINS];
+  tcache_entry *entries[TCACHE_MAX_BINS];
+} tcache_perthread_struct;
 
 # define TCACHE_MAX_BINS                64
 
-static
-
-__thread
-
-tcache_perthread_struct
-
-*
-tcache
-
-=
-
-NULL
-;
-
+static __thread tcache_perthread_struct *tcache = NULL;
 ```
 
 每个 thread 都会维护一个 `tcache_perthread_struct`，它是整个 tcache 的管理结构，一共有 `TCACHE_MAX_BINS` 个计数器和 `TCACHE_MAX_BINS`项 tcache\_entry，其中

@@ -208,5 +208,3 @@ uv tree
 - [ ] WSL 自己的 Python 虚拟环境已建立，程序运行与依赖导入成功。
 - [ ] 已建立 `~/code/hello-wsl`。
 - [ ] VS Code 左下角显示 WSL。
-
-下一篇：[04 账号与代码同步](../04-accounts-git-github.md)。

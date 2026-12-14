@@ -613,885 +613,113 @@ $$
 
 
 ```
-
-from
-
-collections
-
-import
-
-deque
-
-from
-
-typing
-
-import
-
-List
-,
-
-Callable
-,
-
-Tuple
-,
-
-Optional
-
-def
-
-euclidean
-(
-a
-:
-
-List
-[
-float
-],
-b
-:
-
-List
-[
-float
-])
-->
-float
-:
-
-
-"""欧式距离，sqrt(sum((a_i-b_i)^2))"""
-
-
-s
-
-=
-
-0.0
-
-
-for
-
-a_i
-,
-
-b_i
-
-in
-
-zip
-(
-a
-,
-
-b
-):
-
-
-d
-
-=
-
-a_i
-
--
-
-b_i
-
-
-s
-
-+=
-
-d
-
-*
-
-d
-
-
-return
-
-s
-
-**
-
-0.5
-
-def
-
-dbscan
-(
-
-
-X
-:
-
-List
-[
-List
-[
-float
-]],
-
-
-# 样本列表，长度n，每个样本都是d维向量
-
-
-eps
-:
-
-float
-,
-
-
-# 邻域半径
-
-
-min_pts
-:
-
-int
-,
-
-#MinPts
-
-
-dist
-:
-
-Optional
-[
-Callable
-[[
-List
-[
-float
-],
-
-List
-[
-float
-]],
-
-float
-]]
-
-=
-
-None
-
-
-# 欧氏距离函数
-
-)
-
-->
-
-Tuple
-[
-List
-[
-int
-],
-
-List
-[
-List
-[
-int
-]]]:
-
-
-"""
-
-    输出:
-
-        labels: 长度n的簇标签,-1表示噪声
-
-        clusters: 簇中点的索引列表（每个簇一个索引数组）
-
+from collections import deque
+from typing import List, Callable, Tuple, Optional
+
+def euclidean(a: List[float],b: List[float])->float:
+    """欧式距离，sqrt(sum((a_i-b_i)^2))"""
+    s = 0.0
+    for a_i, b_i in zip(a, b):
+        d = a_i - b_i
+        s += d * d
+    return s ** 0.5
+
+def dbscan(
+    X: List[List[float]],   # 样本列表，长度n，每个样本都是d维向量
+    eps: float, # 邻域半径
+    min_pts: int,   #MinPts
+    dist: Optional[Callable[[List[float], List[float]], float]] = None  # 欧氏距离函数
+) -> Tuple[List[int], List[List[int]]]:
     """
-
-
-if
-
-dist
-
-is
-
-None
-:
-
-
-dist
-
-=
-
-euclidean
-
-
-n
-
-=
-
-len
-(
-X
-)
-
-
-if
-
-n
-
-==
-
-0
-:
-
-
-return
-
-[],
-
-[]
-
-
-#======Step1:预计算ε-邻域 N_eps(xj)，2-7行=====
-
-
-neighbors
-:
-
-List
-[
-List
-[
-int
-]]
-
-=
-
-[[]
-
-for
-
-_
-
-in
-
-range
-(
-n
-)]
-
-
-for
-
-i
-
-in
-
-range
-(
-n
-):
-
-
-x_i
-
-=
-
-X
-[
-i
-]
-
-
-for
-
-j
-
-in
-
-range
-(
-n
-):
-
-
-
-# dist(x_i,x_j) <= eps ==> j 在 i 的邻域内
-
-
-if
-
-(
-dist
-(
-x_i
-,
-
-X
-[
-j
-]))
-
-<=
-
-eps
-:
-
-
-neighbors
-[
-i
-]
-.
-append
-(
-j
-)
-
-
-#========Step2:找核心对象集合 Ω=====
-
-
-core
-
-=
-
-[
-False
-]
-
-*
-
-n
-
-
-core_set
-
-=
-
-set
-()
-
-
-for
-
-i
-
-in
-
-range
-(
-n
-):
-
-
-if
-
-len
-(
-neighbors
-[
-i
-])
-
->=
-
-min_pts
-:
-
-
-core
-[
-i
-]
-
-=
-
-True
-
-
-core_set
-.
-add
-(
-i
-)
-
-
-#=======Step3:初始化========
-
-
-UNVISITED
-
-=
-
--
-2
-
-
-# 尚未访问
-
-
-NOISE
-
-=
-
--
-1
-
-
-# 噪声
-
-
-labels
-
-=
-
-[
-UNVISITED
-]
-
-*
-
-n
-
-
-clusters
-:
-
-List
-[
-List
-[
-int
-]]
-
-=
-
-[]
-
-
-
-# 外层：while Ω != ∅：每次从 Ω 取一个核心对象当种子，生成一个簇
-
-
-cluster_id
-
-=
-
-0
-
-
-while
-
-core_set
-:
-
-
-
-# 选一个核心对象当seed
-
-
-seed
-
-=
-
-next
-(
-iter
-(
-core_set
-))
-
-
-
-# r_old记录本轮生成簇之前未访问的集合
-
-
-queue
-
-=
-
-deque
-([
-seed
-])
-
-
-
-# 把 seed 先放进当前簇
-
-
-labels
-[
-seed
-]
-
-=
-
-cluster_id
-
-
-current_cluster
-
-=
-
-[
-seed
-]
-
-
-
-# BFS扩展
-
-
-while
-
-queue
-:
-
-
-q
-
-=
-
-queue
-.
-popleft
-()
-
-
-
-# 只有核心对象才会扩展邻域
-
-
-if
-
-core
-[
-q
-]:
-
-
-
-# Δ = N_eps(q) ∩ Γ ：q 的邻域里尚未访问的点
-
-
-for
-
-p
-
-in
-
-neighbors
-[
-q
-]:
-
-
-if
-
-labels
-[
-p
-]
-
-==
-
-UNVISITED
-:
-
-
-
-# 标记p归入当前簇，并加入队列继续扩展
-
-
-labels
-[
-p
-]
-
-=
-
-cluster_id
-
-
-current_cluster
-.
-append
-(
-p
-)
-
-
-queue
-.
-append
-(
-p
-)
-
-
-elif
-
-labels
-[
-p
-]
-
-==
-
-NOISE
-:
-
-
-labels
-[
-p
-]
-
-=
-
-cluster_id
-
-
-current_cluster
-.
-append
-(
-p
-)
-
-
-
-# 一个簇扩展完成:记录簇
-
-
-clusters
-.
-append
-(
-current_cluster
-)
-
-
-
-# 从 Ω 去掉已经归入该簇的核心对象（图 9.9 第 23 行 Ω = Ω \ Ck）
-
-
-for
-
-idx
-
-in
-
-current_cluster
-:
-
-
-if
-
-idx
-
-in
-
-core_set
-:
-
-
-core_set
-.
-remove
-(
-idx
-)
-
-
-cluster_id
-
-+=
-
-1
-
-
-#=====Step4:剩余未访问的标记为噪声====
-
-
-for
-
-i
-
-in
-
-range
-(
-n
-):
-
-
-if
-
-labels
-[
-i
-]
-
-==
-
-UNVISITED
-:
-
-
-labels
-[
-i
-]
-
-==
-
-NOISE
-
-
-return
-
-labels
-,
-clusters
-
+    输出:
+        labels: 长度n的簇标签,-1表示噪声
+        clusters: 簇中点的索引列表（每个簇一个索引数组）
+    """
+    if dist is None:
+        dist = euclidean
+
+    n = len(X)
+    if n == 0:
+        return [], []
+
+    #======Step1:预计算ε-邻域 N_eps(xj)，2-7行=====
+    neighbors: List[List[int]] = [[] for _ in range(n)]
+    for i in range(n):
+        x_i = X[i]
+        for j in range(n):
+            # dist(x_i,x_j) <= eps ==> j 在 i 的邻域内
+            if (dist(x_i, X[j])) <= eps:
+                neighbors[i].append(j)
+
+    #========Step2:找核心对象集合 Ω=====
+    core = [False] * n
+    core_set = set()
+    for i in range(n):
+        if len(neighbors[i]) >= min_pts:
+            core[i] = True
+            core_set.add(i)
+
+    #=======Step3:初始化========
+    UNVISITED = -2  # 尚未访问
+    NOISE = -1  # 噪声
+    labels = [UNVISITED] * n
+    clusters: List[List[int]] = []
+
+    # 外层：while Ω != ∅：每次从 Ω 取一个核心对象当种子，生成一个簇
+    cluster_id = 0
+    while core_set:
+        # 选一个核心对象当seed
+        seed = next(iter(core_set))
+
+        # r_old记录本轮生成簇之前未访问的集合
+        queue = deque([seed])
+        # 把 seed 先放进当前簇
+        labels[seed] = cluster_id
+        current_cluster = [seed]
+        # BFS扩展
+        while queue:
+            q = queue.popleft()
+            # 只有核心对象才会扩展邻域
+            if core[q]:
+                # Δ = N_eps(q) ∩ Γ ：q 的邻域里尚未访问的点
+                for p in neighbors[q]:
+                    if labels[p] == UNVISITED:
+                        # 标记p归入当前簇，并加入队列继续扩展
+                        labels[p] = cluster_id
+                        current_cluster.append(p)
+                        queue.append(p)
+                    elif labels[p] == NOISE:
+                        labels[p] = cluster_id
+                        current_cluster.append(p)
+        # 一个簇扩展完成:记录簇
+        clusters.append(current_cluster)
+
+        # 从 Ω 去掉已经归入该簇的核心对象（图 9.9 第 23 行 Ω = Ω \ Ck）
+        for idx in current_cluster:
+            if idx in core_set:
+                core_set.remove(idx)
+
+        cluster_id += 1
+    #=====Step4:剩余未访问的标记为噪声====
+    for i in range(n):
+        if labels[i] == UNVISITED:
+            labels[i] == NOISE
+
+    return labels,clusters
 
 # demo演示
-
-if
-
-__name__
-
-==
-
-"__main__"
-:
-
-
-X
-
-=
-
-[
-
-
-[
-0.40
-,
-
-0.23
-],
-
-[
-0.41
-,
-
-0.24
-],
-
-[
-0.39
-,
-
-0.22
-],
-
-
-[
-0.75
-,
-
-0.45
-],
-
-[
-0.76
-,
-
-0.46
-],
-
-[
-0.74
-,
-
-0.44
-],
-
-
-[
-0.20
-,
-
-0.10
-]
-
-
-]
-
-
-eps
-
-=
-
-0.03
-
-
-min_pts
-
-=
-
-3
-
-
-labels
-,
-clusters
-=
-dbscan
-(
-X
-,
-eps
-,
-min_pts
-)
-
-
-print
-(
-"eps:"
-,
-eps
-)
-
-
-print
-(
-"labels:"
-,
-labels
-)
-
-
-print
-(
-"clusters:"
-,
-clusters
-)
-
+if __name__ == "__main__":
+    X = [
+        [0.40, 0.23], [0.41, 0.24], [0.39, 0.22],
+        [0.75, 0.45], [0.76, 0.46], [0.74, 0.44],
+        [0.20, 0.10]
+    ]
+    eps = 0.03
+    min_pts = 3
+    labels,clusters=dbscan(X,eps,min_pts)
+    print("eps:",eps)
+    print("labels:",labels)
+    print("clusters:",clusters)
 ```
 
 ![image-20260219175351851](../../../images/image-20260219175351851.png)
@@ -1536,1373 +764,157 @@ $$
 
 
 ```
-
-from
-
-typing
-
-import
-
-List
-,
-
-Callable
-,
-
-Tuple
-,
-
-Literal
-,
-
-Optional
-
-import
-
-math
-
-Linkage
-
-=
-
-Literal
-[
-"single"
-,
-
-"complete"
-,
-
-"average"
-]
-
-def
-
-euclidean
-(
-a
-:
-
-List
-[
-float
-],
-
-b
-:
-
-List
-[
-float
-])
-
-->
-
-float
-:
-
-
-"""欧式距离"""
-
-
-s
-
-=
-
-0.0
-
-
-for
-
-a_i
-,
-
-b_i
-
-in
-
-zip
-(
-a
-,
-
-b
-):
-
-
-d
-
-=
-
-a_i
-
--
-
-b_i
-
-
-s
-
-+=
-
-d
-
-*
-
-d
-
-
-return
-
-math
-.
-sqrt
-(
-s
-)
-
-def
-
-agnes
-(
-
-
-X
-:
-
-List
-[
-List
-[
-float
-]],
-
-
-# 样本列表，n个样本，每个是d维向量
-
-
-k
-:
-
-int
-,
-
-
-# 目标簇数
-
-
-linkage
-:
-
-Linkage
-
-=
-
-"complete"
-,
-
-
-dist
-:
-
-Optional
-[
-Callable
-[[
-List
-[
-float
-],
-
-List
-[
-float
-]],
-
-float
-]]
-
-=
-
-None
-,
-
-)
-
-->
-
-Tuple
-[
-List
-[
-List
-[
-int
-]],
-
-List
-[
-Tuple
-[
-int
-,
-
-int
-,
-
-float
-,
-
-int
-]]]:
-
-
-if
-
-dist
-
-is
-
-None
-:
-
-
-dist
-
-=
-
-euclidean
-
-
-n
-
-=
-
-len
-(
-X
-)
-
-
-if
-
-not
-
-(
-1
-
-<=
-
-k
-
-<=
-
-n
-):
-
-
-raise
-
-ValueError
-(
-f
-"k must be in [1,
-{
-n
-}
-],got
-{
-k
-}
-"
-)
-
-
-
-# ========Step1:初始化，每个样本一个簇=====
-
-
-
-# clusters:当前活跃簇
-
-
-clusters
-:
-
-List
-[
-List
-[
-int
-]]
-
-=
-
-[[
-i
-]
-
-for
-
-i
-
-in
-
-range
-(
-n
-)]
-
-
-
-# 为了记录合并历史，给每个簇一个稳定ID
-
-
-active_ids
-:
-
-List
-[
-int
-]
-
-=
-
-list
-(
-range
-(
-n
-))
-
-
-next_cluster_id
-
-=
-
-n
-
-
-
-# =======Step2:预计算点间距离矩阵=======
-
-
-
-# pdist[i][j] = dist(X[i],X[j])
-
-
-pdist
-
-=
-
-[[
-0.0
-]
-
-*
-
-n
-
-for
-
-_
-
-in
-
-range
-(
-n
-)]
-
-
-for
-
-i
-
-in
-
-range
-(
-n
-):
-
-
-for
-
-j
-
-in
-
-range
-(
-i
-
-+
-
-1
-,
-
-n
-):
-
-
-d
-
-=
-
-dist
-(
-X
-[
-i
-],
-
-X
-[
-j
-])
-
-
-pdist
-[
-i
-][
-j
-]
-
-=
-
-d
-
-
-pdist
-[
-j
-][
-i
-]
-
-=
-
-d
-
-
-
-# =======Step3: 定义簇间距离d(C_i,C_j)
-
-
-def
-
-clusters_distance
-(
-ci
-:
-
-List
-[
-int
-],
-
-cj
-:
-
-List
-[
-int
-])
-
-->
-
-float
-:
-
-
-"""
-
-        计算簇c_i与簇c_j的距离
-
+from typing import List, Callable, Tuple, Literal, Optional
+import math
+
+Linkage = Literal["single", "complete", "average"]
+
+
+def euclidean(a: List[float], b: List[float]) -> float:
+    """欧式距离"""
+    s = 0.0
+    for a_i, b_i in zip(a, b):
+        d = a_i - b_i
+        s += d * d
+    return math.sqrt(s)
+
+
+def agnes(
+    X: List[List[float]],  # 样本列表，n个样本，每个是d维向量
+    k: int,  # 目标簇数
+    linkage: Linkage = "complete",
+    dist: Optional[Callable[[List[float], List[float]], float]] = None,
+) -> Tuple[List[List[int]], List[Tuple[int, int, float, int]]]:
+    if dist is None:
+        dist = euclidean
+
+    n = len(X)
+    if not (1 <= k <= n):
+        raise ValueError(f"k must be in [1,{n}],got {k}")
+
+    # ========Step1:初始化，每个样本一个簇=====
+    # clusters:当前活跃簇
+    clusters: List[List[int]] = [[i] for i in range(n)]
+
+    # 为了记录合并历史，给每个簇一个稳定ID
+    active_ids: List[int] = list(range(n))
+    next_cluster_id = n
+
+    # =======Step2:预计算点间距离矩阵=======
+    # pdist[i][j] = dist(X[i],X[j])
+
+    pdist = [[0.0] * n for _ in range(n)]
+    for i in range(n):
+        for j in range(i + 1, n):
+            d = dist(X[i], X[j])
+            pdist[i][j] = d
+            pdist[j][i] = d
+
+    # =======Step3: 定义簇间距离d(C_i,C_j)
+
+    def clusters_distance(ci: List[int], cj: List[int]) -> float:
         """
-
-
-if
-
-linkage
-
-==
-
-"single"
-:
-
-
-best
-
-=
-
-float
-(
-"inf"
-)
-
-
-for
-
-x
-
-in
-
-ci
-:
-
-
-row
-
-=
-
-pdist
-[
-x
-]
-
-
-for
-
-z
-
-in
-
-cj
-:
-
-
-if
-
-row
-[
-z
-]
-
-<
-
-best
-:
-
-
-best
-
-=
-
-row
-[
-z
-]
-
-
-return
-
-best
-
-
-if
-
-linkage
-
-==
-
-"complete"
-:
-
-
-best
-
-=
-
-0.0
-
-
-for
-
-x
-
-in
-
-ci
-:
-
-
-row
-
-=
-
-pdist
-[
-x
-]
-
-
-for
-
-z
-
-in
-
-cj
-:
-
-
-if
-
-row
-[
-z
-]
-
->
-
-best
-:
-
-
-best
-
-=
-
-row
-[
-z
-]
-
-
-return
-
-best
-
-
-if
-
-linkage
-
-==
-
-"average"
-:
-
-
-s
-
-=
-
-0.0
-
-
-for
-
-x
-
-in
-
-ci
-:
-
-
-row
-
-=
-
-pdist
-[
-x
-]
-
-
-for
-
-z
-
-in
-
-cj
-:
-
-
-s
-
-+=
-
-row
-[
-z
-]
-
-
-return
-
-s
-
-/
-
-(
-len
-(
-ci
-)
-
-*
-
-len
-(
-cj
-))
-
-
-raise
-
-ValueError
-(
-f
-"Unknow linkage:
-{
-linkage
-}
-"
-)
-
-
-
-# -------Step4:初始化簇间距离矩阵-----
-
-
-q
-
-=
-
-n
-
-
-# 当前簇数
-
-
-M
-
-=
-
-[[
-float
-(
-"inf"
-)]
-
-*
-
-q
-
-for
-
-_
-
-in
-
-range
-(
-q
-)]
-
-
-for
-
-i
-
-in
-
-range
-(
-q
-):
-
-
-for
-
-j
-
-in
-
-range
-(
-i
-
-+
-
-1
-,
-
-q
-):
-
-
-d
-
-=
-
-clusters_distance
-(
-clusters
-[
-i
-],
-
-clusters
-[
-j
-])
-
-
-M
-[
-i
-][
-j
-]
-
-=
-
-d
-
-
-M
-[
-j
-][
-i
-]
-
-=
-
-d
-
-
-merges
-:
-
-List
-[
-Tuple
-[
-int
-,
-
-int
-,
-
-float
-,
-
-int
-]]
-
-=
-
-[]
-
-
-
-# =======Step5:主循环，反复合并最近两簇========
-
-
-while
-
-q
-
->
-
-k
-:
-
-
-
-# (a) 找距离最近的一对簇 (i*, j*)
-
-
-best
-
-=
-
-float
-(
-"inf"
-)
-
-
-i_star
-
-=
-
--
-1
-
-
-j_star
-
-=
-
--
-1
-
-
-for
-
-i
-
-in
-
-range
-(
-q
-):
-
-
-for
-
-j
-
-in
-
-range
-(
-i
-
-+
-
-1
-,
-
-q
-):
-
-
-if
-
-M
-[
-i
-][
-j
-]
-
-<
-
-best
-:
-
-
-best
-
-=
-
-M
-[
-i
-][
-j
-]
-
-
-i_star
-,
-
-j_star
-
-=
-
-i
-,
-
-j
-
-
-
-# (b) 记录合并历史（用于树状图）
-
-
-id_a
-
-=
-
-active_ids
-[
-i_star
-]
-
-
-id_b
-
-=
-
-active_ids
-[
-j_star
-]
-
-
-new_size
-
-=
-
-len
-(
-clusters
-[
-i_star
-])
-
-+
-
-len
-(
-clusters
-[
-j_star
-])
-
-
-merges
-.
-append
-((
-id_a
-,
-
-id_b
-,
-
-best
-,
-
-new_size
-))
-
-
-
-# (c) 合并簇：Ci* = Ci* ∪ Cj*
-
-
-clusters
-[
-i_star
-]
-.
-extend
-(
-clusters
-[
-j_star
-])
-
-
-
-# 合并后簇的ID 更新为新的内部节点ID
-
-
-active_ids
-[
-i_star
-]
-
-=
-
-next_cluster_id
-
-
-next_cluster_id
-
-+=
-
-1
-
-
-
-# (d) 删除簇 j_star（对应图 9.11 删除矩阵第 j* 行列）
-
-
-clusters
-.
-pop
-(
-j_star
-)
-
-
-active_ids
-.
-pop
-(
-j_star
-)
-
-
-
-# 同步删除距离矩阵 M 的第 j_star 行与列
-
-
-M
-.
-pop
-(
-j_star
-)
-
-
-for
-
-row
-
-in
-
-M
-:
-
-
-row
-.
-pop
-(
-j_star
-)
-
-
-q
-
--=
-
-1
-
-
-# 当前簇数减少 1
-
-
-
-# (e) 更新：重新计算合并后簇 i_star 与其他簇的距离
-
-
-for
-
-j
-
-in
-
-range
-(
-q
-):
-
-
-if
-
-j
-
-==
-
-i_star
-:
-
-
-M
-[
-i_star
-][
-j
-]
-
-=
-
-float
-(
-"inf"
-)
-
-
-else
-:
-
-
-d
-
-=
-
-clusters_distance
-(
-clusters
-[
-i_star
-],
-
-clusters
-[
-j
-])
-
-
-M
-[
-i_star
-][
-j
-]
-
-=
-
-d
-
-
-M
-[
-j
-][
-i_star
-]
-
-=
-
-d
-
-
-
-# 输出最终簇划分（样本索引列表） + 合并历史
-
-
-return
-
-clusters
-,
-
-merges
+        计算簇c_i与簇c_j的距离
+        """
+        if linkage == "single":
+            best = float("inf")
+            for x in ci:
+                row = pdist[x]
+                for z in cj:
+                    if row[z] < best:
+                        best = row[z]
+            return best
+
+        if linkage == "complete":
+            best = 0.0
+            for x in ci:
+                row = pdist[x]
+                for z in cj:
+                    if row[z] > best:
+                        best = row[z]
+            return best
+
+        if linkage == "average":
+            s = 0.0
+            for x in ci:
+                row = pdist[x]
+                for z in cj:
+                    s += row[z]
+            return s / (len(ci) * len(cj))
+
+        raise ValueError(f"Unknow linkage: {linkage}")
+
+    # -------Step4:初始化簇间距离矩阵-----
+    q = n  # 当前簇数
+    M = [[float("inf")] * q for _ in range(q)]
+    for i in range(q):
+        for j in range(i + 1, q):
+            d = clusters_distance(clusters[i], clusters[j])
+            M[i][j] = d
+            M[j][i] = d
+    merges: List[Tuple[int, int, float, int]] = []
+
+    # =======Step5:主循环，反复合并最近两簇========
+    while q > k:
+        # (a) 找距离最近的一对簇 (i*, j*)
+        best = float("inf")
+        i_star = -1
+        j_star = -1
+        for i in range(q):
+            for j in range(i + 1, q):
+                if M[i][j] < best:
+                    best = M[i][j]
+                    i_star, j_star = i, j
+
+        # (b) 记录合并历史（用于树状图）
+        id_a = active_ids[i_star]
+        id_b = active_ids[j_star]
+        new_size = len(clusters[i_star]) + len(clusters[j_star])
+        merges.append((id_a, id_b, best, new_size))
+
+        # (c) 合并簇：Ci* = Ci* ∪ Cj*
+        clusters[i_star].extend(clusters[j_star])
+
+        # 合并后簇的ID 更新为新的内部节点ID
+        active_ids[i_star] = next_cluster_id
+        next_cluster_id += 1
+
+        # (d) 删除簇 j_star（对应图 9.11 删除矩阵第 j* 行列）
+        clusters.pop(j_star)
+        active_ids.pop(j_star)
+
+        # 同步删除距离矩阵 M 的第 j_star 行与列
+        M.pop(j_star)
+        for row in M:
+            row.pop(j_star)
+
+        q -= 1  # 当前簇数减少 1
+
+        # (e) 更新：重新计算合并后簇 i_star 与其他簇的距离
+        for j in range(q):
+            if j == i_star:
+                M[i_star][j] = float("inf")
+            else:
+                d = clusters_distance(clusters[i_star], clusters[j])
+                M[i_star][j] = d
+                M[j][i_star] = d
+
+    # 输出最终簇划分（样本索引列表） + 合并历史
+    return clusters, merges
 
 
 # ------------------- 小示例 -------------------
-
-if
-
-__name__
-
-==
-
-"__main__"
-:
-
-
-X
-
-=
-
-[
-
-
-[
-0.40
-,
-
-0.23
-],
-
-
-[
-0.41
-,
-
-0.24
-],
-
-
-[
-0.39
-,
-
-0.22
-],
-
-
-# 一团
-
-
-[
-0.75
-,
-
-0.45
-],
-
-
-[
-0.76
-,
-
-0.46
-],
-
-
-[
-0.74
-,
-
-0.44
-],
-
-
-# 另一团
-
-
-[
-0.20
-,
-
-0.10
-],
-
-
-# 远点
-
-
-]
-
-
-clusters
-,
-
-merges
-
-=
-
-agnes
-(
-X
-,
-
-k
-=
-2
-,
-
-linkage
-=
-"complete"
-)
-
-
-print
-(
-"clusters:"
-,
-
-clusters
-)
-
-
-print
-(
-"merges (first 5):"
-,
-
-merges
-[:
-5
-])
-
+if __name__ == "__main__":
+    X = [
+        [0.40, 0.23],
+        [0.41, 0.24],
+        [0.39, 0.22],  # 一团
+        [0.75, 0.45],
+        [0.76, 0.46],
+        [0.74, 0.44],  # 另一团
+        [0.20, 0.10],  # 远点
+    ]
+    clusters, merges = agnes(X, k=2, linkage="complete")
+    print("clusters:", clusters)
+    print("merges (first 5):", merges[:5])
 ```

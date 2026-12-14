@@ -96,364 +96,55 @@ $$
 
 
 ```
-
-Xtr
-,
-
-Ytr
-,
-
-Xte
-,
-
-Yte
-
-=
-
-load_CIRFAR10
-(
-'data/cifar10/'
-)
-
-
-# a magic function provided
-
-
+Xtr, Ytr, Xte, Yte = load_CIRFAR10('data/cifar10/') # a magic function provided
 # flatten out all images to be one-dimensional
-
-Xtr_rows
-
-=
-
-Xtr
-.
-reshape
-(
-Xtr
-.
-shape
-[
-0
-],
-
-32
-
-*
-
-32
-
-*
-
-3
-)
-
-
-# Xtr_rows becomes 50,000 * 3072
-
-Xte_rows
-
-=
-
-Xte
-.
-reshape
-(
-Xte
-.
-shape
-[
-0
-],
-
-32
-
-*
-
-32
-
-*
-
-3
-)
-
-
-# Xte_rows becomes 10,000 * 3072
-
+Xtr_rows = Xtr.reshape(Xtr.shape[0], 32 * 32 * 3)   # Xtr_rows becomes 50,000 * 3072
+Xte_rows = Xte.reshape(Xte.shape[0], 32 * 32 * 3) # Xte_rows becomes 10,000 * 3072
 ```
 
 现在我们得到了所有图片的数据，并把它们拉长为行向量。接下来我们训练和评估分类器
 
 
 ```
-
-nn
-
-=
-
-NearestNeighbor
-()
-
-
-# 创建一个最近邻分类器对象
-
-nn
-.
-train
-(
-Xtr_rows
-,
-
-Ytr
-)
-
-
-# 根据训练图像和标签，训练分类器
-
-Yte_predict
-
-=
-
-nn
-.
-predict
-(
-Xte_rows
-)
-
-
-# 根据测试图像预测标签
-
-
+nn = NearestNeighbor()  # 创建一个最近邻分类器对象
+nn.train(Xtr_rows, Ytr) # 根据训练图像和标签，训练分类器
+Yte_predict = nn.predict(Xte_rows)  # 根据测试图像预测标签
 # 打印出来正确预测平均值作为分类准确性
-
-print
-
-"accuracy:
-%f
-"
-
-%
-
-(
-
-np
-.
-mean
-(
-Yte_predict
-
-==
-
-Yte
-)
-
-)
-
+print "accuracy: %f" % ( np.mean(Yte_predict == Yte) )
 ```
 
 使用准确率（accuracy）作为评估标准是很常见的，它描述了预测正确的得分。请注意以后我们实现的所有分类器必须使用这个常用API： `train(x,y)` 函数。这个函数使用训练集的数据和标签来进行训练。从内部来看，类应该实现一些关于标签和标签如何被预测的模型。同时有一个 `predict(X)` 函数，它的作用就是预测新输入数据的标签。当然，我们现在忽略了一些东西——分类器的实现。下面是使用 $L_1$ 距离的最近邻分类器的实现讨论：
 
 
 ```
+import numpy as np
 
-import
+class NearestNeighbor(object):
+    def __init__(self):
+        pass
 
-numpy
-
-as
-
-np
-
-class
-
-NearestNeighbor
-(
-object
-):
-
-
-def
-
-__init__
-(
-self
-):
-
-
-pass
-
-
-def
-
-train
-(
-self
-,
-
-X
-,
-
-y
-):
-
-
-"""
-
+    def train(self, X, y):
+        """
         X: (N, D) training data
-
         y: (N,) training labels
-
         """
+        self.Xtr = X
+        self.ytr = y
 
-
-self
-.
-Xtr
-
-=
-
-X
-
-
-self
-.
-ytr
-
-=
-
-y
-
-
-def
-
-predict
-(
-self
-,
-
-X
-):
-
-
-"""
-
+    def predict(self, X):
+        """
         X: (M, D) test data
-
         returns: (M,) predicted labels
-
         """
+        num_test = X.shape[0]
+        Ypred = np.zeros(num_test, dtype=self.ytr.dtype)
 
+        for i in range(num_test):
+            distances = np.sum(np.abs(self.Xtr - X[i, :]), axis=1)  # (N,)
+            min_index = np.argmin(distances)
+            Ypred[i] = self.ytr[min_index]
 
-num_test
-
-=
-
-X
-.
-shape
-[
-0
-]
-
-
-Ypred
-
-=
-
-np
-.
-zeros
-(
-num_test
-,
-
-dtype
-=
-self
-.
-ytr
-.
-dtype
-)
-
-
-for
-
-i
-
-in
-
-range
-(
-num_test
-):
-
-
-distances
-
-=
-
-np
-.
-sum
-(
-np
-.
-abs
-(
-self
-.
-Xtr
-
--
-
-X
-[
-i
-,
-
-:]),
-
-axis
-=
-1
-)
-
-
-# (N,)
-
-
-min_index
-
-=
-
-np
-.
-argmin
-(
-distances
-)
-
-
-Ypred
-[
-i
-]
-
-=
-
-self
-.
-ytr
-[
-min_index
-]
-
-
-return
-
-Ypred
-
+        return Ypred
 ```
 
 如果运行这个代码，会发现这个分类器在 CIFAR-10 的准确率只有 38.6%。比随机猜测的 10% 高了很多，但比人类的识别水平（[推测约为94%](https://karpathy.github.io/2011/04/27/manually-classifying-cifar10/)）或卷积神经网络的95% 差多了。（可以在这里看CIFAR-10的 [Kaggle 竞赛排行榜](https://www.kaggle.com/c/cifar-10/leaderboard))
@@ -468,40 +159,7 @@ $$
 
 
 ```
-
-distances
-
-=
-
-np
-.
-sqrt
-(
-np
-.
-sum
-(
-np
-.
-squqre
-(
-self
-.
-Xtr
-
--
-
-X
-[
-i
-,:]),
-axis
-
-=
-
-1
-))
-
+distances = np.sqrt(np.sum(np.squqre(self.Xtr - X[i,:]),axis = 1))
 ```
 
 这里虽然使用了 `np.sqrt` ，但是在实际中可能不用。因为求平方根是一个单调函数，它对不同距离的绝对值求平方根虽然改变了数值大小，但依然保持了不同距离大小的顺序。所以用不用都能对像素差异的大小进行正确比较。如果将这个模型用于 CIFAR-10 数据集，将可以得到 35.4% 的准确率（略低于 L1 距离的结果）
@@ -514,648 +172,74 @@ axis
 
 
 ```
-
-
 # nn.py
+import numpy as np
+from data_utils import load_CIRFA10
 
-import
+class NearestNeighbor(object):
+def __init__(self) -> None:
+    pass
 
-numpy
+def train(self, X, y):
+    self.Xtr = X
+    self.ytr = y
 
-as
+def predict(self, X):
+    num_test = X.shape[0]
+    Ypred = np.zeros(num_test, dtype=self.ytr.dtype)
 
-np
+    for i in range(num_test):
+        distances = np.sum(np.abs(self.Xtr - X[i,:]), axis = 1)
+        min_index = np.argmin(distances)
+        Ypred[i] = self.ytr[min_index]
+    return Ypred
 
-from
+def main():
+    Xtr, Ytr, Xte, Yte = load_CIRFA10('cifar-10-batches-py')
+    Xtr_rows = Xtr.reshape(Xtr.shape[0], 32 * 32 * 3)
+    Xte_rows = Xte.reshape(Xte.shape[0], 32 * 32 * 3)
 
-data_utils
+nn = NearestNeighbor()
+nn.train(Xtr_rows[:2000], Ytr[:2000])
+Yte_predict = nn.predict(Xte_rows[:200])
 
-import
+print ("accuracy: %f" % (np.mean(Yte_predict == Yte[:200])))
 
-load_CIRFA10
 
-class
-
-NearestNeighbor
-(
-object
-):
-
-def
-
-__init__
-(
-self
-)
-
-->
-
-None
-:
-
-
-pass
-
-def
-
-train
-(
-self
-,
-
-X
-,
-
-y
-):
-
-
-self
-.
-Xtr
-
-=
-
-X
-
-
-self
-.
-ytr
-
-=
-
-y
-
-def
-
-predict
-(
-self
-,
-
-X
-):
-
-
-num_test
-
-=
-
-X
-.
-shape
-[
-0
-]
-
-
-Ypred
-
-=
-
-np
-.
-zeros
-(
-num_test
-,
-
-dtype
-=
-self
-.
-ytr
-.
-dtype
-)
-
-
-for
-
-i
-
-in
-
-range
-(
-num_test
-):
-
-
-distances
-
-=
-
-np
-.
-sum
-(
-np
-.
-abs
-(
-self
-.
-Xtr
-
--
-
-X
-[
-i
-,:]),
-
-axis
-
-=
-
-1
-)
-
-
-min_index
-
-=
-
-np
-.
-argmin
-(
-distances
-)
-
-
-Ypred
-[
-i
-]
-
-=
-
-self
-.
-ytr
-[
-min_index
-]
-
-
-return
-
-Ypred
-
-def
-
-main
-():
-
-
-Xtr
-,
-
-Ytr
-,
-
-Xte
-,
-
-Yte
-
-=
-
-load_CIRFA10
-(
-'cifar-10-batches-py'
-)
-
-
-Xtr_rows
-
-=
-
-Xtr
-.
-reshape
-(
-Xtr
-.
-shape
-[
-0
-],
-
-32
-
-*
-
-32
-
-*
-
-3
-)
-
-
-Xte_rows
-
-=
-
-Xte
-.
-reshape
-(
-Xte
-.
-shape
-[
-0
-],
-
-32
-
-*
-
-32
-
-*
-
-3
-)
-
-nn
-
-=
-
-NearestNeighbor
-()
-
-nn
-.
-train
-(
-Xtr_rows
-[:
-2000
-],
-
-Ytr
-[:
-2000
-])
-
-Yte_predict
-
-=
-
-nn
-.
-predict
-(
-Xte_rows
-[:
-200
-])
-
-print
-
-(
-"accuracy:
-%f
-"
-
-%
-
-(
-np
-.
-mean
-(
-Yte_predict
-
-==
-
-Yte
-[:
-200
-])))
-
-if
-
-__name__
-
-==
-
-"__main__"
-:
-
-
-main
-()
-
+if __name__ == "__main__":
+    main()
 ```
 
 
 ```
-
-
 # data_utils.py
-
-import
-
-os
-
-import
-
-pickle
-
-import
-
-numpy
-
-as
-
-np
-
-def
-
-load_CIFAR_batch
-(
-filename
-):
-
-
-with
-
-open
-(
-filename
-,
-
-"rb"
-)
-
-as
-
-f
-:
-
-
-datadict
-
-=
-
-pickle
-.
-load
-(
-f
-,
-
-encoding
-=
-"bytes"
-)
-
-
-X
-
-=
-
-datadict
-[
-b
-"data"
-]
-
-
-y
-
-=
-
-datadict
-[
-b
-"labels"
-]
-
-
-X
-
-=
-
-X
-.
-reshape
-(
-10000
-,
-
-3
-,
-
-32
-,
-
-32
-)
-.
-transpose
-(
-0
-,
-
-2
-,
-
-3
-,
-
-1
-)
-
-
-y
-
-=
-
-np
-.
-array
-(
-y
-,
-
-dtype
-=
-np
-.
-int64
-)
-
-
-return
-
-X
-,
-
-y
-
-def
-
-load_CIRFA10
-(
-root
-):
-
-
-xs
-,
-
-ys
-
-=
-
-[],
-
-[]
-
-
-for
-
-i
-
-in
-
-range
-(
-1
-,
-
-6
-):
-
-
-f
-
-=
-
-os
-.
-path
-.
-join
-(
-root
-,
-
-f
-"data_batch_
-{
-i
-}
-"
-)
-
-
-X
-,
-
-y
-
-=
-
-load_CIFAR_batch
-(
-f
-)
-
-
-xs
-.
-append
-(
-X
-)
-
-
-ys
-.
-append
-(
-y
-)
-
-
-Xtr
-
-=
-
-np
-.
-concatenate
-(
-xs
-,
-
-axis
-=
-0
-)
-
-
-Ytr
-
-=
-
-np
-.
-concatenate
-(
-ys
-,
-
-axis
-=
-0
-)
-
-
-Xte
-,
-
-Yte
-
-=
-
-load_CIFAR_batch
-(
-os
-.
-path
-.
-join
-(
-root
-,
-
-"test_batch"
-))
-
-
-return
-
-Xtr
-,
-
-Ytr
-,
-
-Xte
-,
-
-Yte
-
+import os
+import pickle
+import numpy as np
+
+def load_CIFAR_batch(filename):
+    with open(filename, "rb") as f:
+        datadict = pickle.load(f, encoding="bytes")
+        X = datadict[b"data"]
+        y = datadict[b"labels"]
+
+        X = X.reshape(10000, 3, 32, 32).transpose(0, 2, 3, 1)
+        y = np.array(y, dtype=np.int64)
+        return X, y
+
+def load_CIRFA10(root):
+    xs, ys = [], []
+    for i in range(1, 6):
+       f = os.path.join(root, f"data_batch_{i}")
+       X, y = load_CIFAR_batch(f)
+       xs.append(X)
+       ys.append(y)
+
+    Xtr = np.concatenate(xs, axis=0)
+    Ytr = np.concatenate(ys, axis=0)
+
+    Xte, Yte = load_CIFAR_batch(os.path.join(root, "test_batch"))
+    return Xtr, Ytr, Xte, Yte
 ```
 
 
@@ -1176,467 +260,53 @@ Yte
 查看knn代码
 
 ```
+import numpy as np
+from data_utils import load_CIRFA10
 
-import
+class NearestNeighbor(object):
+    def __init__(self, k = 5):
+        self.k = k
 
-numpy
 
-as
+    def train(self, X, y):
+        self.Xtr = X
+        self.ytr = y
 
-np
+    def predict(self, X):
+        num_test = X.shape[0]
+        Ypred = np.zeros(num_test, dtype=self.ytr.dtype)
 
-from
+        k = int(self.k)
+        if k <= 0:
+            raise ValueError("k must be >= 1")
+        if k > self.Xtr.shape[0]:
+            raise ValueError("k cannot be larger than number of training smaples")
 
-data_utils
+        for i in range(num_test):
+            distances = np.sum(np.abs(self.Xtr - X[i, :]), axis=1)
 
-import
+            knn_idx = np.argpartition(distances, k - 1)[:k]
+            knn_labels = self.ytr[knn_idx]
 
-load_CIRFA10
+            Ypred[i] = np.bincount(knn_labels, minlength = 10).argmax()
+        return Ypred
 
-class
 
-NearestNeighbor
-(
-object
-):
+def main():
+    Xtr, Ytr, Xte, Yte = load_CIRFA10("cifar-10-batches-py")
+    Xtr_rows = Xtr.reshape(Xtr.shape[0], 32 * 32 * 3)
+    Xte_rows = Xte.reshape(Xte.shape[0], 32 * 32 * 3)
 
+    for i in range(1, 10):
+        knn = NearestNeighbor(k=i)
+        knn.train(Xtr_rows[:10000], Ytr[:10000])
+        Yte_predict = knn.predict(Xte_rows[:500])
 
-def
+        print("%d 精度为: %f" % (knn.k, np.mean(Yte_predict == Yte[:500])))
 
-__init__
-(
-self
-,
 
-k
-
-=
-
-5
-):
-
-
-self
-.
-k
-
-=
-
-k
-
-
-def
-
-train
-(
-self
-,
-
-X
-,
-
-y
-):
-
-
-self
-.
-Xtr
-
-=
-
-X
-
-
-self
-.
-ytr
-
-=
-
-y
-
-
-def
-
-predict
-(
-self
-,
-
-X
-):
-
-
-num_test
-
-=
-
-X
-.
-shape
-[
-0
-]
-
-
-Ypred
-
-=
-
-np
-.
-zeros
-(
-num_test
-,
-
-dtype
-=
-self
-.
-ytr
-.
-dtype
-)
-
-
-k
-
-=
-
-int
-(
-self
-.
-k
-)
-
-
-if
-
-k
-
-<=
-
-0
-:
-
-
-raise
-
-ValueError
-(
-"k must be >= 1"
-)
-
-
-if
-
-k
-
->
-
-self
-.
-Xtr
-.
-shape
-[
-0
-]:
-
-
-raise
-
-ValueError
-(
-"k cannot be larger than number of training smaples"
-)
-
-
-for
-
-i
-
-in
-
-range
-(
-num_test
-):
-
-
-distances
-
-=
-
-np
-.
-sum
-(
-np
-.
-abs
-(
-self
-.
-Xtr
-
--
-
-X
-[
-i
-,
-
-:]),
-
-axis
-=
-1
-)
-
-
-knn_idx
-
-=
-
-np
-.
-argpartition
-(
-distances
-,
-
-k
-
--
-
-1
-)[:
-k
-]
-
-
-knn_labels
-
-=
-
-self
-.
-ytr
-[
-knn_idx
-]
-
-
-Ypred
-[
-i
-]
-
-=
-
-np
-.
-bincount
-(
-knn_labels
-,
-
-minlength
-
-=
-
-10
-)
-.
-argmax
-()
-
-
-return
-
-Ypred
-
-def
-
-main
-():
-
-
-Xtr
-,
-
-Ytr
-,
-
-Xte
-,
-
-Yte
-
-=
-
-load_CIRFA10
-(
-"cifar-10-batches-py"
-)
-
-
-Xtr_rows
-
-=
-
-Xtr
-.
-reshape
-(
-Xtr
-.
-shape
-[
-0
-],
-
-32
-
-*
-
-32
-
-*
-
-3
-)
-
-
-Xte_rows
-
-=
-
-Xte
-.
-reshape
-(
-Xte
-.
-shape
-[
-0
-],
-
-32
-
-*
-
-32
-
-*
-
-3
-)
-
-
-for
-
-i
-
-in
-
-range
-(
-1
-,
-
-10
-):
-
-
-knn
-
-=
-
-NearestNeighbor
-(
-k
-=
-i
-)
-
-
-knn
-.
-train
-(
-Xtr_rows
-[:
-10000
-],
-
-Ytr
-[:
-10000
-])
-
-
-Yte_predict
-
-=
-
-knn
-.
-predict
-(
-Xte_rows
-[:
-500
-])
-
-
-print
-(
-"
-%d
- 精度为:
-%f
-"
-
-%
-
-(
-knn
-.
-k
-,
-
-np
-.
-mean
-(
-Yte_predict
-
-==
-
-Yte
-[:
-500
-])))
-
-if
-
-__name__
-
-==
-
-"__main__"
-:
-
-
-main
-()
-
+if __name__ == "__main__":
+    main()
 ```
 
 ![img](../../../images/knnresults.png)
@@ -1656,186 +326,27 @@ k-NN 分类器需要设置 *k* 值，但选哪个更合适呢？此外，我们�
 
 
 ```
-
-
 # assume we have Xtr_rows, Ytr, Xte_rows, Yte as before
-
-
 # recall Xtr_rows is 50,000 x 3072 matrix
-
-Xval_rows
-
-=
-
-Xtr_rows
-[:
-1000
-,
-
-:]
-
-
-# take first 1000 for validation
-
-Yval
-
-=
-
-Ytr
-[:
-1000
-]
-
-Xtr_rows
-
-=
-
-Xtr_rows
-[
-1000
-:,
-
-:]
-
-
-# take last 49,000 for train
-
-Ytr
-
-=
-
-Ytr
-[
-1000
-:]
-
+Xval_rows = Xtr_rows[:1000, :]  # take first 1000 for validation
+Yval = Ytr[:1000]
+Xtr_rows = Xtr_rows[1000:, :]   # take last 49,000 for train
+Ytr = Ytr[1000:]
 
 # find hyperparameters that work best on the validation set
+validation_accuracies = []
+for k in [1, 3, 5, 10, 20, 50, 100]:
 
-validation_accuracies
+  # use a particual value of k and evaluation on validation data
+  nn = NearestNeighbot()
+  nn.train(Xtr_rows, Ytr)
+  # here we assume a modified NearestNeighbor class that can take a k as input
+  Yval_predict = nn.predict(Xval_rows, k = k)
+  acc = np.mean(Yval_predict == Yval)
+  print("accuracy: %f" % (acc,))
 
-=
-
-[]
-
-for
-
-k
-
-in
-
-[
-1
-,
-
-3
-,
-
-5
-,
-
-10
-,
-
-20
-,
-
-50
-,
-
-100
-]:
-
-
-
-# use a particual value of k and evaluation on validation data
-
-
-nn
-
-=
-
-NearestNeighbot
-()
-
-
-nn
-.
-train
-(
-Xtr_rows
-,
-
-Ytr
-)
-
-
-
-# here we assume a modified NearestNeighbor class that can take a k as input
-
-
-Yval_predict
-
-=
-
-nn
-.
-predict
-(
-Xval_rows
-,
-
-k
-
-=
-
-k
-)
-
-
-acc
-
-=
-
-np
-.
-mean
-(
-Yval_predict
-
-==
-
-Yval
-)
-
-
-print
-(
-"accuracy:
-%f
-"
-
-%
-
-(
-acc
-,))
-
-
-
-# keep track of what works on the validation set
-
-
-validation_accuracies
-.
-append
-((
-k
-,
-
-acc
-))
-
+  # keep track of what works on the validation set
+  validation_accuracies.append((k, acc))
 ```
 
 程序的最后，我们可以做图分析哪个 k 效果最好。然后用这个 k 值来跑真正的测试集，并作出对算法的评价
