@@ -48,7 +48,8 @@ markdown_extensions:
       pygments_lang_class: true
       use_pygments: true
   - pymdownx.inlinehilite
-  - pymdownx.mark
+  - pymdownx.mark:
+      smart_mark: false
   - pymdownx.arithmatex:
       generic: true
   - pymdownx.details
@@ -89,9 +90,14 @@ nav:
       - 扩展文件系统: mysys/06/index.md
   - AI篇:
       - 前言: LLMZtH/pre/index.md
+      - AI 学习索引: courses/ai/index.md
       - AI细碎知识:
           - Agent: LLMZtH/Agent/index.md
+          - Agent Swarm（Kimi K2.5）: courses/ai/agent/swarm.md
           - RAG: LLMZtH/RAG/index.md
+          - RAG · 向量数据库索引: courses/ai/rag/indexing.md
+          - RAG · 检索优化: courses/ai/rag/optimization.md
+          - 徐宗本 · 大模型极限理论: courses/ai/llm-limits.md
           - LLM防火墙: LLMZtH/LLMWAF/index.md
           - LLM安全Top10: LLMZtH/LLMT10/index.md
       - ML学习笔记:
@@ -106,8 +112,33 @@ nav:
           - 第十章 降维与度量学习: LLMZtH/ML/10/index.md
           - 第十一章 特征选择与稀疏学习: LLMZtH/ML/11/index.md
           - 后记: LLMZtH/ML/12/index.md
-      - RL学习笔记:
-          - "1": LLMZtH/RL/1/index.md
+      - 强化学习:
+          - 学习路线: LLMZtH/RL/1/index.md
+          - 基础方法:
+              - 基础方法导读: courses/rl/index.md
+              - 01 强化学习概要: courses/rl/01.md
+              - 02 动态规划: courses/rl/02.md
+              - 04 时序差分: courses/rl/04.md
+              - 05 表格型求解方法: courses/rl/05.md
+              - 06 函数逼近与同轨策略预测: courses/rl/06.md
+          - 发展史与算法:
+              - 发展史与算法导读: courses/ai/rl/index.md
+              - 01 奠基与经典强化学习: courses/ai/rl/history-1.md
+              - 02 深度强化学习与 RLHF: courses/ai/rl/history-2.md
+              - 03 大模型时代的强化学习: courses/ai/rl/history-3.md
+              - MDP 与贝尔曼方程: courses/ai/rl/mdp.md
+              - 从 Q-learning 到 DQN: courses/ai/rl/dqn.md
+      - GPU 与并行计算:
+          - 学习导航: courses/gpu/index.md
+          - 01 从显卡到通用计算: courses/gpu/01.md
+          - 02 芯片结构与线程执行: courses/gpu/02.md
+          - 03 内存层级与显存: courses/gpu/03.md
+          - 04 线程、线程块与内核: courses/gpu/04.md
+          - 05 CUDA 与编程接口: courses/gpu/05.md
+          - 06 性能分析: courses/gpu/06.md
+          - 07 AI 与图形学: courses/gpu/07.md
+          - 08 调试与实践: courses/gpu/08.md
+          - 09 术语表与常见误区: courses/gpu/09.md
       - DL学习笔记:
           - 前言: LLMZtH/DL/1/index.md
           - 图像识别翻译: LLMZtH/DL/images-class/index.md
@@ -118,6 +149,7 @@ nav:
           - 反向传播-翻译: LLMZtH/DL/Backprop/index.md
   - 校内篇:
       - 前言: study/pre/index.md
+      - 课程索引: courses/index.md
       - 数字逻辑: study/eda/index.md
       - 大学物理:
           - 十二、十三章: study/dw/index.md
@@ -149,6 +181,75 @@ nav:
           - 作业: study/db/db_homework/index.md
           - 笔记: study/db/db/index.md
           - 期末试卷解析: study/db/review.md
+      - 算法设计与分析:
+          - 开卷导航: courses/algorithms/index.md
+          - 01 基本概念: courses/algorithms/01.md
+          - 02 排序: courses/algorithms/02.md
+          - 03 递归: courses/algorithms/03.md
+          - 04 分治: courses/algorithms/04.md
+          - 05 动态规划: courses/algorithms/05.md
+          - 06 贪心算法: courses/algorithms/06.md
+          - 07 图算法: courses/algorithms/07.md
+          - 08 回溯与分支限界: courses/algorithms/08.md
+          - 09 匹配与指派: courses/algorithms/09.md
+          - 10 综合题练习: courses/algorithms/10.md
+          - 11 考前速查与自测: courses/algorithms/11.md
+      - 计算机网络:
+          - 学习导航: courses/networks/index.md
+          - 01 概述: courses/networks/01.md
+          - 02 物理层: courses/networks/02.md
+          - 03 数据链路层: courses/networks/03.md
+          - 04 网络层: courses/networks/04.md
+          - 05 运输层: courses/networks/05.md
+          - 06 应用层: courses/networks/06.md
+          - 07 网络安全: courses/networks/07.md
+          - 08 互联网上的音频与视频服务: courses/networks/08.md
+          - 09 无线网络和移动网络: courses/networks/09.md
+      - 操作系统实验 · xv6:
+          - 学习导航: courses/xv6/index.md
+          - 01 实验环境与 xv6 启动: courses/xv6/01.md
+          - 02 Unix 工具、管道与文件系统: courses/xv6/02.md
+          - 03 系统调用与内存安全: courses/xv6/03.md
+          - 04 Sv39 页表与共享页: courses/xv6/04.md
+      - 嵌入式系统复习: courses/embedded/index.md
+      - 信息隐藏技术:
+          - 学习导航: courses/information-hiding/index.md
+          - 01 课程框架与数字图像基础: courses/information-hiding/01.md
+          - 02 空域隐写：LSB、QIM与二值图像: courses/information-hiding/02.md
+          - 03 变换域隐写与JPEG编码: courses/information-hiding/03.md
+          - 04 信息隐藏性能评价与安全性: courses/information-hiding/04.md
+          - 05 实验一：MATLAB与图像基本操作: courses/information-hiding/05.md
+          - 06 实验一：基本图像信息隐藏方法: courses/information-hiding/06.md
+      - 系统安全与可信计算:
+          - 学习导航: courses/trusted-computing/index.md
+          - 01 渗透测试概念、流程与信息收集: courses/trusted-computing/01.md
+          - 02 主机发现、指纹识别与漏洞扫描: courses/trusted-computing/02.md
+          - 03 Metasploit、Web安全与智能测试平台: courses/trusted-computing/03.md
+          - 04 软件漏洞与内存安全机制: courses/trusted-computing/04.md
+          - 05 模糊测试、程序插桩与覆盖反馈: courses/trusted-computing/05.md
+          - 06 隔离靶机实验与漏洞验证复盘: courses/trusted-computing/06.md
+      - 软件安全:
+          - 学习导航: courses/software-security/index.md
+          - 01 软件安全概述: courses/software-security/01.md
+          - 02 软件安全基础: courses/software-security/02.md
+          - 03 软件缺陷与漏洞机理概述: courses/software-security/03.md
+          - 04 典型软件漏洞机理分析: courses/software-security/04.md
+          - 05 软件漏洞的利用和发现: courses/software-security/05.md
+          - 06 Windows系统安全机制及漏洞防护技术: courses/software-security/06.md
+          - 07 构建安全的软件: courses/software-security/07.md
+          - 08 恶意代码及其分类: courses/software-security/08.md
+          - 第九章 · 恶意代码机理:
+              - 09 恶意代码机理分析: courses/software-security/09.md
+              - 09a 计算机病毒与文件感染机制: courses/software-security/09a.md
+              - 09b 网络蠕虫与木马机制: courses/software-security/09b.md
+              - 09c Rootkit机制与可信观察: courses/software-security/09c.md
+              - 09d 手机恶意软件机制与防护: courses/software-security/09d.md
+          - 10 病毒检测技术及检测对抗技术: courses/software-security/10.md
+          - 11 恶意软件样本捕获与分析: courses/software-security/11.md
+          - 12 软件知识产权保护技术: courses/software-security/12.md
+          - 13 软件自我保护技术: courses/software-security/13.md
+          - 14 PE格式静态实验: courses/software-security/14.md
+          - 15 自主安全探索智能体研讨提案: courses/software-security/15.md
       - 计算机设计实验入门指引: study/cs_e/index.md
       - 汇编语言与接口设计:
           - 笔记: study/huibian/index.md

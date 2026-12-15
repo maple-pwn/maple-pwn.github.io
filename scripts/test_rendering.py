@@ -26,6 +26,11 @@ class MarkdownRendering(unittest.TestCase):
         self.assertEqual([t.text for t in article.iter("strong")], ["重点（示例）", "第二处"])
         self.assertEqual(article.findtext("p/code"), "a ** b")
 
+    def test_highlight_inside_chinese_text(self):
+        article = self.render("记住==这一段==内容。比较运算写作 `a == b`。")
+        self.assertEqual(article.findtext("p/mark"), "这一段")
+        self.assertEqual(article.findtext("p/code"), "a == b")
+
     def test_mermaid_in_a_multiparagraph_tip(self):
         article = self.render("""!!! tip
     **第一段**

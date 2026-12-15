@@ -2,7 +2,13 @@
 
 这是 [oldmaple.top](https://oldmaple.top/) 的可编辑 MkDocs 工程。文章放在 `docs/`，导航由 `mkdocs.yml` 中的 `nav` 控制，模板在 `overrides/`。修改 Markdown 后再构建即可，`site/` 是可重新生成的发布目录。
 
-本分支 `restore/fast` 是当前工作版，在原版基础上优化了加载速度，修复了图表、加粗、提示框和折叠框。移除 pwn 篇的四篇文章后，共有 128 个 Markdown 页面，其余文章的网址不变。原版 `restore/blog` 可精确复现 2026-10-26 的发布文件。具体测量见 [加载速度检查](PERFORMANCE.md)。
+当前工作版共 218 个 Markdown 页面，已优化加载速度，修复了图表、加粗、提示框和折叠框。原有文章中除已移除的四篇外，网址均保持不变。原版 `restore/blog` 可精确复现 2026-10-26 的发布文件。具体测量见 [加载速度检查](PERFORMANCE.md)。
+
+## 课程笔记
+
+[课程索引](docs/courses/index.md)按主题列出 10 个分类，收录 89 篇笔记。AI 学习、强化学习与 GPU 在「AI 篇」，其余课程和总索引在「校内篇」。强化学习分为[基础方法](docs/courses/rl/index.md)和[发展史与算法推导](docs/courses/ai/rl/index.md)两组。
+
+新增章节时，同时更新课程目录和 `mkdocs.yml`。跨章引用用相对路径，可在标题后写 `{#topic-01}`，再从同目录的另一篇笔记用 `[章节名](01.md#topic-01)` 跳转。修改标题时保留已有锚点，以免旧链接失效。课程配图放在对应目录的 `images/` 中。
 
 ## 本地预览
 
@@ -54,9 +60,9 @@ python3 -m venv .venv
 .venv/bin/python scripts/check_site.py
 ```
 
-第一条命令用当前配置测试加粗、图表和嵌套提示框。构建后的检查程序会核对站内文件、图片加载设置、MathJax 和 Mermaid 的使用范围。正文配图在构建时设置延迟加载和原始宽高。若希望某张图片立即显示，可显式设置 `loading="eager"`。
+第一条命令用当前配置测试加粗、中文高亮、图表和嵌套提示框。构建后的检查程序会核对站内文件、正文链接的目标章节、图片加载设置、MathJax 和 Mermaid 的使用范围。正文配图在构建时设置延迟加载和原始宽高。若希望某张图片立即显示，可显式设置 `loading="eager"`。
 
-`scripts/archived_images.json` 记录了 15 张外链配图对应的来源。首页先展示带日期的本地热力图，在线服务响应后会更新。Giscus 在评论区接近视口后才启动，仍使用原来的仓库、分类和路径映射。
+`scripts/archived_images.json` 记录了 35 张外链配图对应的来源。首页先展示带日期的本地热力图，在线服务响应后会更新。Giscus 在评论区接近视口后才启动，仍使用原来的仓库、分类和路径映射。
 
 公式使用 npm 包 `mathjax@3.2.2`，依赖已放入 `docs/resources/mathjax/`，本地构建无需 npm。保留了原包的 LICENSE、`es5/tex-mml-chtml.js`、`es5/ui/lazy.js`、`es5/input/tex/extensions/` 和 `es5/output/chtml/fonts/woff-v2/`。更新资源时应一起更新脚本、扩展和字体。
 
