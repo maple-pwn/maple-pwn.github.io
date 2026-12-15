@@ -9,7 +9,7 @@
 
 - pwn
 - ML
-- [校内课程](courses/index.md)
+- 校内课程
 
 
 ## 关于本站
