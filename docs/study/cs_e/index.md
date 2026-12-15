@@ -89,7 +89,7 @@
 
 这里有两步要做
 
-\*\*第一步：\*\*点击第一行的 `Browse`，找到你刚刚解压的 `CODExp` 文件夹，选择你需要的CPU资源文件（这里用单周期CPU为例，即 `CODExp -> demo -> sccpu_sim -> source`)，然后全选，点击 `打开` ，如下图所示
+**第一步：**点击第一行的 `Browse`，找到你刚刚解压的 `CODExp` 文件夹，选择你需要的CPU资源文件（这里用单周期CPU为例，即 `CODExp -> demo -> sccpu_sim -> source`)，然后全选，点击 `打开` ，如下图所示
 
 ![image-20260304231932903](../../images/image-20260304231932903.png)
 
@@ -211,32 +211,32 @@ for {set i 0} {$i < 32} {incr i} {
 }
 ```
 
-Debug环节
+!!! note "Debug环节"
 
-笔者的室友在运行这个指令的时候出现了如下报错：
-
-
-```python
-for {set i 0} {$i < 32} {incr i} {
-    echo [format "x%0d = %s" $i [examine -hex /sccomp_tb/sccomp/U_SCCPU/U_RF/rf($i)]]
-}
-
-# evaluating expression "rf(0)"
-# No object found matching "rf".
-# ** Error: (vish-4014) No objects found matching '/sccomp_tb/sccomp/U_SCCPU/U_RF/rf(0)'.
-```
-
-这个是由于仿真优化把内部 memory 隐藏了，按顺序执行下面的指令就可以了
+    笔者的室友在运行这个指令的时候出现了如下报错：
 
 
-```
-# 先重新启动，保留内部对象可见性
-vsim -voptargs=+acc work.sccomp_tb
-# 确认路径下有哪些信号
-find signals /sccomp_tb/sccomp/U_SCCPU/U_RF/*
-# 再读寄存器数组进行测试
-examine -hex /sccomp_tb/sccomp/U_SCCPU/U_RF/rf(5)
-```
+    ```python
+    for {set i 0} {$i < 32} {incr i} {
+        echo [format "x%0d = %s" $i [examine -hex /sccomp_tb/sccomp/U_SCCPU/U_RF/rf($i)]]
+    }
+
+    # evaluating expression "rf(0)"
+    # No object found matching "rf".
+    # ** Error: (vish-4014) No objects found matching '/sccomp_tb/sccomp/U_SCCPU/U_RF/rf(0)'.
+    ```
+
+    这个是由于仿真优化把内部 memory 隐藏了，按顺序执行下面的指令就可以了
+
+
+    ```
+    # 先重新启动，保留内部对象可见性
+    vsim -voptargs=+acc work.sccomp_tb
+    # 确认路径下有哪些信号
+    find signals /sccomp_tb/sccomp/U_SCCPU/U_RF/*
+    # 再读寄存器数组进行测试
+    examine -hex /sccomp_tb/sccomp/U_SCCPU/U_RF/rf(5)
+    ```
 
 至此，ModelSim所需要的操作都结束了，接下来我们介绍 Rars.jar
 

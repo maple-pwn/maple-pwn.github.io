@@ -145,7 +145,7 @@ array([[ 0.4691, -0.2829, -1.5091, -1.1356],
        [-0.6737,  0.1136, -1.4784,  0.525 ]])
 ```
 
-!!!note
+!!! note
 
     NumPy 数组对整个数组使用一种数据类型，而 pandas DataFrame 对每列使用一种数据类型。当你调用 `DataFrame.to_numpy()` 时，pandas 会找到能够容纳 DataFrame 中所有数据类型的 NumPy 数据类型。如果通用数据类型是 `object` ， `DataFrame.to_numpy()` 将需要复制数据。
     
@@ -227,7 +227,7 @@ Out[23]:
 
 ## 选择
 
-!!!note
+!!! note
 
     虽然标准 Python / NumPy 表达式用于选择和设置很直观，在交互式工作中很方便，但对于生产代码，推荐使用优化的 pandas 数据访问方法， DataFrame.at() 、 DataFrame.iat() 、 DataFrame.loc() 和 DataFrame.iloc() 。
     

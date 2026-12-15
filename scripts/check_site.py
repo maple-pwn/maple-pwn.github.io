@@ -6,6 +6,7 @@ from urllib.parse import unquote, urljoin, urlsplit
 
 SITE = Path(__file__).resolve().parents[1] / "site"
 LOCAL = {"oldmaple.top", "maple-pwn.github.io"}
+DIAGRAM_SCRIPTS = ["mermaid.min.js", "diagrams.js"]
 
 
 class CheckPage(HTMLParser):
@@ -14,6 +15,8 @@ class CheckPage(HTMLParser):
         self.url = "/" + path.relative_to(SITE).as_posix()
         self.errors = []
         self.math = self.renderer = False
+        self.diagrams = 0
+        self.diagram_scripts = []
         self.images = 0
         self.article = False
 
@@ -28,10 +31,19 @@ class CheckPage(HTMLParser):
             self.images += 1
             if attrs.get("loading") not in {"lazy", "eager"}:
                 self.fail("missing image loading policy")
-        if "arithmatex" in attrs.get("class", "").split():
+        classes = attrs.get("class", "").split()
+        if "arithmatex" in classes:
             self.math = True
-        if tag == "script" and "tex-mml-chtml.js" in attrs.get("src", ""):
-            self.renderer = True
+        if self.article and "mermaid" in classes:
+            if tag != "div":
+                self.fail("expected a div for the local Mermaid renderer")
+            self.diagrams += 1
+        if tag == "script" and attrs.get("src"):
+            name = Path(urlsplit(attrs["src"]).path).name
+            if name == "tex-mml-chtml.js":
+                self.renderer = True
+            if name in DIAGRAM_SCRIPTS:
+                self.diagram_scripts.append(name)
 
         for attribute in ("src", "href", "data-pdf-file"):
             value = attrs.get(attribute)
@@ -58,7 +70,7 @@ def main():
         raise SystemExit("Run mkdocs build --strict first.")
     errors = []
     documents = list(SITE.rglob("*.html"))
-    images = math = 0
+    images = math = diagrams = 0
     for path in documents:
         page = CheckPage(path)
         page.feed(path.read_text(encoding="utf-8"))
@@ -66,15 +78,19 @@ def main():
         errors.extend(page.errors)
         if page.math != page.renderer:
             errors.append(f"{page.url}: MathJax does not match page content")
+        if page.diagram_scripts != (DIAGRAM_SCRIPTS if page.diagrams else []):
+            errors.append(f"{page.url}: check Mermaid scripts and loading order")
         images += page.images
         math += page.math
+        diagrams += page.diagrams
     for path in (SITE / "resources/css").glob("*.css"):
         for line in path.read_text(encoding="utf-8").splitlines():
             if "@import" in line and "//" in line:
                 errors.append(f"{path.name}: external stylesheet import")
     if errors:
         raise SystemExit("\n".join(errors))
-    print(f"OK: {len(documents)} HTML files, {images} article images, {math} math pages.")
+    print(f"OK: {len(documents)} HTML files, {images} article images, "
+          f"{math} math pages, {diagrams} Mermaid diagrams.")
 
 
 if __name__ == "__main__":

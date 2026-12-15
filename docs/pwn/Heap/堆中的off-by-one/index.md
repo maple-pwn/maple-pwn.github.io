@@ -104,7 +104,7 @@ DWORD 0x41424344
         malloc_printerr ("corrupted size vs. prev_size while consolidating");
 ```
 
-由于我们难以控制一个真实 chunk 的 size 字段，所以传统的 off-by-null 方法失效。但是，只需要\*\*满足被 unlink 的 chunk 和下一个 chunk 相连，所以仍然可以伪造 fake\_chunk\*\*。
+由于我们难以控制一个真实 chunk 的 size 字段，所以传统的 off-by-null 方法失效。但是，只需要**满足被 unlink 的 chunk 和下一个 chunk 相连，所以仍然可以伪造 fake\_chunk**。
 
 伪造的方式就是使用 large bin 遗留的 `fd_nextsize` 和 `bk_nextsize` 指针。以 fd\_nextsize 为 fake\_chunk 的 fd，bk\_nextsize 为 fake\_chunk 的 bk，这样我们可以完全控制该 fake\_chunk 的 size 字段（这个过程会破坏原 large bin chunk 的 fd 指针，但是没有关系），同时还可以控制其 fd（通过部分覆写 fd\_nextsize）。通过在后面使用其他的 chunk 辅助伪造，可以通过该检测
 

@@ -157,18 +157,18 @@ $$
 
 刚刚引入了一个函数 $\text{dist}(\cdot,\cdot)$ 表示两样本之间的距离，但是我们并没有解决这个函数的计算，接下来就是关于这个函数的推导
 
-Note
+!!! note
 
-函数 $\text{dist}(\cdot,\cdot)$ 应当满足以下基本性质
+    函数 $\text{dist}(\cdot,\cdot)$ 应当满足以下基本性质
 
-$$
-\begin{align}
-&\text{dist}(x_i,x_j)\ge0\tag{9.14非负性}\\
-&\text{dist}(x_i,x_j)=0\text{当且仅当}x_i=x_j\tag{9.15同一性}\\
-&\text{dist}(x_i,x_j)=\text{dist}(x_j,x_i)\tag{9.16对称性}\\
-&\text{dist}(x_i,x_j)\le\text{dist}(x_i,x_k)+\text{dist}(x_k,x_j)\tag{9.17直递性}
-\end{align}
-$$
+    $$
+    \begin{align}
+    &\text{dist}(x_i,x_j)\ge0\tag{9.14非负性}\\
+    &\text{dist}(x_i,x_j)=0\text{当且仅当}x_i=x_j\tag{9.15同一性}\\
+    &\text{dist}(x_i,x_j)=\text{dist}(x_j,x_i)\tag{9.16对称性}\\
+    &\text{dist}(x_i,x_j)\le\text{dist}(x_i,x_k)+\text{dist}(x_k,x_j)\tag{9.17直递性}
+    \end{align}
+    $$
 
 给定样本 $\boldsymbol{x_i}=(x_{i1};x_{i2};\dots;x_{in})$ ,$\boldsymbol{x_j}=(x_{j1};x_{j2};\dots;x_{jn})$
 

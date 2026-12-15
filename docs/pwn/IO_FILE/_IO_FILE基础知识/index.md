@@ -130,7 +130,7 @@ for (fp = (FILE *) _IO_list_all; fp; fp = fp->_chain) {
 - `_IO_read_end`：input缓冲区的结束地址
 - `_IO_read_base`：input缓冲区的基地址，地址固定
 
-`_IO_read_ptr - _IO_read_base` 就是\*\*缓冲区里已经消耗掉的数据长度\*\*
+`_IO_read_ptr - _IO_read_base` 就是**缓冲区里已经消耗掉的数据长度**
 
 
 ```
@@ -201,7 +201,7 @@ _IO_buf_base                               _IO_buf_end
 
 ### chain
 
-为`_IO_FILE *`类型，存放着一个单链表，用于\*\*串联所有的file stream\*\*（其实就是`_IO_FILE`结构体），表头通过`_IO_list_all`指针访问，注意`_IO_list_all`便是`_IO_FILE_plus *`类型的。结构如下所示
+为`_IO_FILE *`类型，存放着一个单链表，用于**串联所有的file stream**（其实就是`_IO_FILE`结构体），表头通过`_IO_list_all`指针访问，注意`_IO_list_all`便是`_IO_FILE_plus *`类型的。结构如下所示
 
 ![ea5063408b268d86b52ecebe0894e2b9.png](../../images/ea5063408b268d86b52ecebe0894e2b9.png)
 
@@ -249,7 +249,7 @@ struct _IO_FILE_plus//_IO_FILE_plus就是_IO_FILE
 
 结构体在某处或通过偏移关联到一组函数指针（jump table），这些指针决定不同流对象的具体 I/O 行为（例如 putc/underflow/overflow/xsputn/sync 等）。当执行高层 I/O 操作时，glibc 会间接通过这张表调用实现细节。
 
-简单来说，就是一张\*\*存放函数指针的跳转表\*\*，当 libc 要对 `FILE *`做具体操作的时候，它部直接调用某个固定函数，而是通过这张表的对应槽间接跳转到实现函数
+简单来说，就是一张**存放函数指针的跳转表**，当 libc 要对 `FILE *`做具体操作的时候，它部直接调用某个固定函数，而是通过这张表的对应槽间接跳转到实现函数
 
 可以看`_IO_jump_t`结构体定义:
 

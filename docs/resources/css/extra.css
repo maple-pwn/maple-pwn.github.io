@@ -549,6 +549,47 @@ body {
   box-shadow: none;
 }
 
+/* Keep diagram labels readable. Large diagrams scroll inside the article. */
+.md-typeset div.mermaid {
+  max-width: 100%;
+  overflow-x: auto;
+}
+
+.md-typeset div.mermaid:not([data-processed]) {
+  font-family: var(--md-code-font-family);
+  font-size: .85em;
+  white-space: pre;
+}
+
+.md-typeset div.mermaid > svg {
+  display: block;
+  margin-inline: auto;
+}
+
+.md-typeset div.mermaid.fit-width > svg {
+  max-width: 100% !important;
+}
+
+.md-typeset .diagram-size:not([hidden]) {
+  display: block;
+  margin-left: auto;
+  padding: .3em .65em;
+  border: 1px solid var(--line-quiet);
+  border-radius: .3em;
+  color: var(--accent-cool);
+  font-size: .75rem;
+  cursor: pointer;
+}
+
+@media print {
+  .md-typeset .diagram-size:not([hidden]) {
+    display: none;
+  }
+  .md-typeset div.mermaid > svg {
+    max-width: 100% !important;
+  }
+}
+
 /* Code blocks: clearer structure and stronger emphasis */
 .md-typeset pre > code {
   background: var(--code-bg);

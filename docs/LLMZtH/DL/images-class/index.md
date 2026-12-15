@@ -166,81 +166,81 @@ distances = np.sqrt(np.sum(np.squqre(self.Xtr - X[i,:]),axis = 1))
 
 **L1 vs. L2**。比较这两个距离计算方式的区别挺有意思的。事实上，当面对两个不同向量的差异时，L2 距离比 L1 距离更不能容忍。也就是说，L2 距离更倾向于多个中等程度的差异而不是1个巨大差异。L1 和 L2 距离都是在 [p-norm](https://planetmath.org/vectorpnorm) 常用的特殊形式
 
-效果展示
+??? note "效果展示"
 
-由于笔者没有什么算力支持，所以仅截取了前面的部分数据集进行训练和预测，得到了0.18的精度（）,下面是笔者的完整代码
-
-
-```
-# nn.py
-import numpy as np
-from data_utils import load_CIRFA10
-
-class NearestNeighbor(object):
-def __init__(self) -> None:
-    pass
-
-def train(self, X, y):
-    self.Xtr = X
-    self.ytr = y
-
-def predict(self, X):
-    num_test = X.shape[0]
-    Ypred = np.zeros(num_test, dtype=self.ytr.dtype)
-
-    for i in range(num_test):
-        distances = np.sum(np.abs(self.Xtr - X[i,:]), axis = 1)
-        min_index = np.argmin(distances)
-        Ypred[i] = self.ytr[min_index]
-    return Ypred
-
-def main():
-    Xtr, Ytr, Xte, Yte = load_CIRFA10('cifar-10-batches-py')
-    Xtr_rows = Xtr.reshape(Xtr.shape[0], 32 * 32 * 3)
-    Xte_rows = Xte.reshape(Xte.shape[0], 32 * 32 * 3)
-
-nn = NearestNeighbor()
-nn.train(Xtr_rows[:2000], Ytr[:2000])
-Yte_predict = nn.predict(Xte_rows[:200])
-
-print ("accuracy: %f" % (np.mean(Yte_predict == Yte[:200])))
+    由于笔者没有什么算力支持，所以仅截取了前面的部分数据集进行训练和预测，得到了0.18的精度（）,下面是笔者的完整代码
 
 
-if __name__ == "__main__":
-    main()
-```
+    ```
+    # nn.py
+    import numpy as np
+    from data_utils import load_CIRFA10
+
+    class NearestNeighbor(object):
+    def __init__(self) -> None:
+        pass
+
+    def train(self, X, y):
+        self.Xtr = X
+        self.ytr = y
+
+    def predict(self, X):
+        num_test = X.shape[0]
+        Ypred = np.zeros(num_test, dtype=self.ytr.dtype)
+
+        for i in range(num_test):
+            distances = np.sum(np.abs(self.Xtr - X[i,:]), axis = 1)
+            min_index = np.argmin(distances)
+            Ypred[i] = self.ytr[min_index]
+        return Ypred
+
+    def main():
+        Xtr, Ytr, Xte, Yte = load_CIRFA10('cifar-10-batches-py')
+        Xtr_rows = Xtr.reshape(Xtr.shape[0], 32 * 32 * 3)
+        Xte_rows = Xte.reshape(Xte.shape[0], 32 * 32 * 3)
+
+    nn = NearestNeighbor()
+    nn.train(Xtr_rows[:2000], Ytr[:2000])
+    Yte_predict = nn.predict(Xte_rows[:200])
+
+    print ("accuracy: %f" % (np.mean(Yte_predict == Yte[:200])))
 
 
-```
-# data_utils.py
-import os
-import pickle
-import numpy as np
+    if __name__ == "__main__":
+        main()
+    ```
 
-def load_CIFAR_batch(filename):
-    with open(filename, "rb") as f:
-        datadict = pickle.load(f, encoding="bytes")
-        X = datadict[b"data"]
-        y = datadict[b"labels"]
 
-        X = X.reshape(10000, 3, 32, 32).transpose(0, 2, 3, 1)
-        y = np.array(y, dtype=np.int64)
-        return X, y
+    ```
+    # data_utils.py
+    import os
+    import pickle
+    import numpy as np
 
-def load_CIRFA10(root):
-    xs, ys = [], []
-    for i in range(1, 6):
-       f = os.path.join(root, f"data_batch_{i}")
-       X, y = load_CIFAR_batch(f)
-       xs.append(X)
-       ys.append(y)
+    def load_CIFAR_batch(filename):
+        with open(filename, "rb") as f:
+            datadict = pickle.load(f, encoding="bytes")
+            X = datadict[b"data"]
+            y = datadict[b"labels"]
 
-    Xtr = np.concatenate(xs, axis=0)
-    Ytr = np.concatenate(ys, axis=0)
+            X = X.reshape(10000, 3, 32, 32).transpose(0, 2, 3, 1)
+            y = np.array(y, dtype=np.int64)
+            return X, y
 
-    Xte, Yte = load_CIFAR_batch(os.path.join(root, "test_batch"))
-    return Xtr, Ytr, Xte, Yte
-```
+    def load_CIRFA10(root):
+        xs, ys = [], []
+        for i in range(1, 6):
+           f = os.path.join(root, f"data_batch_{i}")
+           X, y = load_CIFAR_batch(f)
+           xs.append(X)
+           ys.append(y)
+
+        Xtr = np.concatenate(xs, axis=0)
+        Ytr = np.concatenate(ys, axis=0)
+
+        Xte, Yte = load_CIFAR_batch(os.path.join(root, "test_batch"))
+        return Xtr, Ytr, Xte, Yte
+    ```
 
 
 ## k-最近邻分类器
@@ -257,59 +257,59 @@ def load_CIRFA10(root):
 
 事实上，你几乎总是用 k-NN 算法。但 *k* 的取值应该如何呢？我们接下来看看这个问题
 
-查看knn代码
+??? note "查看knn代码"
 
-```
-import numpy as np
-from data_utils import load_CIRFA10
+    ```
+    import numpy as np
+    from data_utils import load_CIRFA10
 
-class NearestNeighbor(object):
-    def __init__(self, k = 5):
-        self.k = k
-
-
-    def train(self, X, y):
-        self.Xtr = X
-        self.ytr = y
-
-    def predict(self, X):
-        num_test = X.shape[0]
-        Ypred = np.zeros(num_test, dtype=self.ytr.dtype)
-
-        k = int(self.k)
-        if k <= 0:
-            raise ValueError("k must be >= 1")
-        if k > self.Xtr.shape[0]:
-            raise ValueError("k cannot be larger than number of training smaples")
-
-        for i in range(num_test):
-            distances = np.sum(np.abs(self.Xtr - X[i, :]), axis=1)
-
-            knn_idx = np.argpartition(distances, k - 1)[:k]
-            knn_labels = self.ytr[knn_idx]
-
-            Ypred[i] = np.bincount(knn_labels, minlength = 10).argmax()
-        return Ypred
+    class NearestNeighbor(object):
+        def __init__(self, k = 5):
+            self.k = k
 
 
-def main():
-    Xtr, Ytr, Xte, Yte = load_CIRFA10("cifar-10-batches-py")
-    Xtr_rows = Xtr.reshape(Xtr.shape[0], 32 * 32 * 3)
-    Xte_rows = Xte.reshape(Xte.shape[0], 32 * 32 * 3)
+        def train(self, X, y):
+            self.Xtr = X
+            self.ytr = y
 
-    for i in range(1, 10):
-        knn = NearestNeighbor(k=i)
-        knn.train(Xtr_rows[:10000], Ytr[:10000])
-        Yte_predict = knn.predict(Xte_rows[:500])
+        def predict(self, X):
+            num_test = X.shape[0]
+            Ypred = np.zeros(num_test, dtype=self.ytr.dtype)
 
-        print("%d 精度为: %f" % (knn.k, np.mean(Yte_predict == Yte[:500])))
+            k = int(self.k)
+            if k <= 0:
+                raise ValueError("k must be >= 1")
+            if k > self.Xtr.shape[0]:
+                raise ValueError("k cannot be larger than number of training smaples")
+
+            for i in range(num_test):
+                distances = np.sum(np.abs(self.Xtr - X[i, :]), axis=1)
+
+                knn_idx = np.argpartition(distances, k - 1)[:k]
+                knn_labels = self.ytr[knn_idx]
+
+                Ypred[i] = np.bincount(knn_labels, minlength = 10).argmax()
+            return Ypred
 
 
-if __name__ == "__main__":
-    main()
-```
+    def main():
+        Xtr, Ytr, Xte, Yte = load_CIRFA10("cifar-10-batches-py")
+        Xtr_rows = Xtr.reshape(Xtr.shape[0], 32 * 32 * 3)
+        Xte_rows = Xte.reshape(Xte.shape[0], 32 * 32 * 3)
 
-![img](../../../images/knnresults.png)
+        for i in range(1, 10):
+            knn = NearestNeighbor(k=i)
+            knn.train(Xtr_rows[:10000], Ytr[:10000])
+            Yte_predict = knn.predict(Xte_rows[:500])
+
+            print("%d 精度为: %f" % (knn.k, np.mean(Yte_predict == Yte[:500])))
+
+
+    if __name__ == "__main__":
+        main()
+    ```
+
+    ![img](../../../images/knnresults.png)
 
 
 ## 用于超参数调优的验证集

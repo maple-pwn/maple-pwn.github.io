@@ -8,12 +8,12 @@
 在无hook时代，`house of pig`、`house of kiwi`、`house of emma`中关于IO\_FILE结构体的伪造和IO流的攻击都给出了新的思路。但，
 
 - `house of pig`除了需要劫持IO\_FILE结构体，还需要劫持`tcache_perthread_strcut`结构体或者可以控制任意地址分配
-- `house of kiwi`则至少需要修改\*\*三个\*\*地方的值，`_IO_helper_jumps+0xA0`、`_IO_helper_jumps+0xA8`、`_IO_file_jumps+0x60`处的`_IO_file_sync`指针
-- `house of emma`则至少需要修改\*\*两个\*\*地方的值，`tls`结构体中的`point_guard`，伪造一个IO\_FILE或替换vatable为`xxx_cookie_jumps`的地址
+- `house of kiwi`则至少需要修改**三个**地方的值，`_IO_helper_jumps+0xA0`、`_IO_helper_jumps+0xA8`、`_IO_file_jumps+0x60`处的`_IO_file_sync`指针
+- `house of emma`则至少需要修改**两个**地方的值，`tls`结构体中的`point_guard`，伪造一个IO\_FILE或替换vatable为`xxx_cookie_jumps`的地址
 
-这就导致如果想要使用这些攻击方式，至少需要\*\*两次写\*\*或者\*\*一次写和一次任意地址读\*\*。但在仅一次任意地址写的时候很难利用了
+这就导致如果想要使用这些攻击方式，至少需要**两次写**或者**一次写和一次任意地址读**。但在仅一次任意地址写的时候很难利用了
 
-而`house of apple`便是在仅使用一次`largebin attack`并限制读写次数的条件下进行\*\*FSOP\*\*利用
+而`house of apple`便是在仅使用一次`largebin attack`并限制读写次数的条件下进行**FSOP**利用
 
 
 ## 0x00 利用条件
@@ -123,7 +123,7 @@ G --> Z[返回 c]
 
 最后对`fp->_wide_data`和`_IO_write_ptr`和`_IO_write_end`赋值
 
-**总结来说**，只要控制了`fp->_wide_data`，就可以控制`fp->_wide_data`开始一定范围内的内存值，也就是等同于\*\*任意地址写已知地址\*\*
+**总结来说**，只要控制了`fp->_wide_data`，就可以控制`fp->_wide_data`开始一定范围内的内存值，也就是等同于**任意地址写已知地址**
 
 
 ### 操作

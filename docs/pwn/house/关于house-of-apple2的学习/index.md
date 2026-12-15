@@ -178,7 +178,7 @@ _IO_wfile_underflow_mmap
 
 ### 利用`_IO_wdefault_xsgetn`函数控制程序执行流
 
-\*\*这条链执行的条件是调用到\_IO\_wdefault\_xsgetn时rdx寄存器，也就是第三个参数不为0\*\*如果不满足这个条件，可选用其他链。
+**这条链执行的条件是调用到\_IO\_wdefault\_xsgetn时rdx寄存器，也就是第三个参数不为0**如果不满足这个条件，可选用其他链。
 对`fp`的设置如下：
 - `_flags`设置为`0x800`
 - `vtable`设置为`_IO_wstrn_jumps/_IO_wmem_jumps/_IO_wstr_jumps`地址（加减偏移），使其能成功调用`_IO_wdefault_xsgetn`即可

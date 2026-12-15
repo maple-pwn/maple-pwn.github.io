@@ -173,7 +173,7 @@ p.interactive()
 
 # 自改变shellcode
 
-校赛的`shell_for_shell`打破防了，但学到了一个叫做\*\*自改变shellcode\*\*的shellcode注入方式，理论来说可以实现所有的shellcode免杀，记录一下
+校赛的`shell_for_shell`打破防了，但学到了一个叫做**自改变shellcode**的shellcode注入方式，理论来说可以实现所有的shellcode免杀，记录一下
 
 先贴exp：
 

@@ -33,7 +33,7 @@
 - houst of spirit
 - alloc to stack
 - arbitrary alloc
-前两种侧重利用`free`函数释放\*\*真的chunk或伪造的chunk\*\*，然后再次申请chunk进行攻击
+前两种侧重利用`free`函数释放**真的chunk或伪造的chunk**，然后再次申请chunk进行攻击
 后两种侧重于故意修改fd指针，直接利用`malloc`申请指定位置chunk进行攻击
 **fastbin管理的chunk即使被释放，其next\_chunk的prev\_inuse位也不会被清空**
 
@@ -68,7 +68,7 @@ new(0x70,b'a')
 
 # house\_of\_spirit
 
-在目标位置处伪造fastbin chunk，并将其释放，从而达到分配指定地址的\*\*chunk\*\*的目的
+在目标位置处伪造fastbin chunk，并将其释放，从而达到分配指定地址的**chunk**的目的
 
 
 ### Alloc to Stack
@@ -78,7 +78,7 @@ new(0x70,b'a')
 
 劫持fastbin链表中的chunk的fd指针，把fd指针指向我们想要分配的栈上，从而实现控制栈中的一些关键数据，比如返回地址等
 
-通过该技术可以把fastbin chunk分配到栈中，从而控制返回地址等关键数据。要实现这一点需要劫持fastbin 中 chunk 的 fd 域，把它指到栈上，当然同时\*\*需要栈上存在有满足条件的 size 值\*\*
+通过该技术可以把fastbin chunk分配到栈中，从而控制返回地址等关键数据。要实现这一点需要劫持fastbin 中 chunk 的 fd 域，把它指到栈上，当然同时**需要栈上存在有满足条件的 size 值**
 
 
 ### Arbitrary Alloc
@@ -86,7 +86,7 @@ new(0x70,b'a')
 
 # arbitrary\_alloc
 
-分配的地址从栈上变成其它地方，bss、heap、data、stack等，通过字节错位等方法绕过size域的检验，实现任意地址分配 chunk，最后的效果相当于\*\*任意地址写任意值\*\*
+分配的地址从栈上变成其它地方，bss、heap、data、stack等，通过字节错位等方法绕过size域的检验，实现任意地址分配 chunk，最后的效果相当于**任意地址写任意值**
 
 
 ## unsortedbin attack
@@ -222,7 +222,7 @@ tcache_get (size_t tc_idx)
 
 这两个函数会在`_int_free`和`__libc_malloc`的开头被调用
 其中`tcache_put`当所请求的分配大小不大于$0x408$并且给定大小的`tcachebin`未满时调用
-\*\*一个`tcachebin`中最大的块数`mp_.tcache_count`是 7
+一个`tcachebin`中最大的块数`mp_.tcache_count`是 7
 
-在`tcache_get`中，仅仅检查了\*\*tc\_idx\*\*
+在`tcache_get`中，仅仅检查了**tc\_idx**
 此外，我们可以将tcache当作一个类似于fastbin的单独链表，只是它的check没有fastbin那么复杂，仅仅检查了`tcache->entries[tc_idx] = e->next`

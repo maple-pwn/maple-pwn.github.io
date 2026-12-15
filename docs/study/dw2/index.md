@@ -95,40 +95,40 @@ $$
 !!! note
     例题：设有一无铁芯的螺绕环，单位长度上匝数为每米5000匝，螺绕环的截面积 $S=2\times10^{-3}$，金属导线的两端和电源及可变电阻串联称闭合电路，在环上再绕一线圈A，其匝数N=5匝，电阻为 $R=2\Omega$ ，调节可变电阻R使通过螺绕环的电流I每秒减少20A，求(1)线圈A中产生的感应电动势 $\varepsilon_i$ 及感应电流 $I_i$ ;(2) 2 s内通过线圈 A 的感应电荷量 $q_i$
 
----
+    ---
 
-(1)螺绕环截面积很小，可认为磁场全部集中在环内，而且是均匀磁场，故有
+    (1)螺绕环截面积很小，可认为磁场全部集中在环内，而且是均匀磁场，故有
 
-$$
-B=\mu_0nI
-$$
+    $$
+    B=\mu_0nI
+    $$
 
-线圈A所包围的面积上只有螺绕环的截面部分有磁场，故通过线圈A的磁通量 $\Phi_m$ 为
+    线圈A所包围的面积上只有螺绕环的截面部分有磁场，故通过线圈A的磁通量 $\Phi_m$ 为
 
-$$
-\Phi_m=BS=\mu_0nIS
-$$
+    $$
+    \Phi_m=BS=\mu_0nIS
+    $$
 
-线圈A中的感应电动势为
+    线圈A中的感应电动势为
 
-$$
-\varepsilon_i=-N\dfrac{\mathrm{d}\Phi_m}{\mathrm{d}t}=-\mu_0nNS\dfrac{\mathrm{d}I}{\mathrm{d}t}
-$$
+    $$
+    \varepsilon_i=-N\dfrac{\mathrm{d}\Phi_m}{\mathrm{d}t}=-\mu_0nNS\dfrac{\mathrm{d}I}{\mathrm{d}t}
+    $$
 
-将数值带入，我们可以得到 $\varepsilon_i=1.26\times10^{-3}\mathrm{V}$
+    将数值带入，我们可以得到 $\varepsilon_i=1.26\times10^{-3}\mathrm{V}$
 
-线圈A中感应电流为 $I_i=\dfrac{\varepsilon_i}{R}=6.3\times 10^{-4}\mathrm{A}$
+    线圈A中感应电流为 $I_i=\dfrac{\varepsilon_i}{R}=6.3\times 10^{-4}\mathrm{A}$
 
----
+    ---
 
-(2)在2s内通过线圈A截面的感应电荷量 $q_i$ 为
+    (2)在2s内通过线圈A截面的感应电荷量 $q_i$ 为
 
-$$
-\begin{align}
-q_i&=\int_{t_1}^{t_2}I_i\mathrm{d}t=6.3\times10^{-4}\times2\mathrm{C} \\
-&=1.26\times10^{-3}\mathrm{C}
-\end{align}
-$$
+    $$
+    \begin{align}
+    q_i&=\int_{t_1}^{t_2}I_i\mathrm{d}t=6.3\times10^{-4}\times2\mathrm{C} \\
+    &=1.26\times10^{-3}\mathrm{C}
+    \end{align}
+    $$
 
 
 ### 14.2 动生电动势
@@ -202,24 +202,24 @@ $$
 !!! note
     按照惯例，来一道例题
 
-**例：** 如下图所示，铜棒OA长L=0.5m，处在方向垂直纸面向内的匀强磁场B=0.01T中，沿逆时针方向绕O轴转动，角速度为 $\omega=100\pi\;\mathrm{rad}\cdot\mathrm{s^{-1}}$,求铜棒中的动生电动势，若是半径为 $R=0.5\mathrm{m}$ 的铜盘绕O轴转动，则盘心O点和通判边缘之间的电势差为多少
+    **例：** 如下图所示，铜棒OA长L=0.5m，处在方向垂直纸面向内的匀强磁场B=0.01T中，沿逆时针方向绕O轴转动，角速度为 $\omega=100\pi\;\mathrm{rad}\cdot\mathrm{s^{-1}}$,求铜棒中的动生电动势，若是半径为 $R=0.5\mathrm{m}$ 的铜盘绕O轴转动，则盘心O点和通判边缘之间的电势差为多少
 
-![image-20251030004857361](../../images/image-20251030004857361.png)
+    ![image-20251030004857361](../../images/image-20251030004857361.png)
 
-**解：** 由于铜棒上各段速度大小不同，因此不能直接用 $BLv$ 解决。在铜棒上取一线元 $\mathrm{d}\vec{l}$ ，认为 $\mathrm{d}\vec{l}$ 上速度大小相等，为 $v=\omega l$,则 $\mathrm{d}\vec{l}$ 上产生的动生电动势为
+    **解：** 由于铜棒上各段速度大小不同，因此不能直接用 $BLv$ 解决。在铜棒上取一线元 $\mathrm{d}\vec{l}$ ，认为 $\mathrm{d}\vec{l}$ 上速度大小相等，为 $v=\omega l$,则 $\mathrm{d}\vec{l}$ 上产生的动生电动势为
 
-$$
-\mathrm{d}\varepsilon_i=(\vec{v}\times\vec{B})\cdot\mathrm{d}\vec{l}=vB\mathrm{d}l
-=l\omega B\mathrm{d}l
-$$
+    $$
+    \mathrm{d}\varepsilon_i=(\vec{v}\times\vec{B})\cdot\mathrm{d}\vec{l}=vB\mathrm{d}l
+    =l\omega B\mathrm{d}l
+    $$
 
-其中 $\mathrm{d}\vec{l}$ 方向选在 $\vec{v}\times\vec{B}$ 的方向，则整个铜棒上产生的动生电动势可积分得
+    其中 $\mathrm{d}\vec{l}$ 方向选在 $\vec{v}\times\vec{B}$ 的方向，则整个铜棒上产生的动生电动势可积分得
 
-$$
-\varepsilon_i=\int\mathrm{d}\varepsilon_I=\int_0^Ll\omega B\mathrm{d}l=\dfrac{1}{2}L^2\omega{B}
-$$
+    $$
+    \varepsilon_i=\int\mathrm{d}\varepsilon_I=\int_0^Ll\omega B\mathrm{d}l=\dfrac{1}{2}L^2\omega{B}
+    $$
 
-带入数值即可，O为正极，A为负极
+    带入数值即可，O为正极，A为负极
 
 
 ### 14.3 感生电动势 感生电场
@@ -350,114 +350,114 @@ $$
 !!! note
     **例1** 如图所示，有一个局限在半径为 R 的圆柱形空间的均匀磁场，方向垂直纸面向里，磁场的变化率 $\dfrac{\mathrm{d}B}{\mathrm{d}t}$ 为常数且小于零，求距圆心O为r处的P点的感生电场场强
 
-![image-20251029163634069](../../images/image-20251029163634069.png)
+    ![image-20251029163634069](../../images/image-20251029163634069.png)
 
-**解** 根据磁场对称性可知，空间的感生电场也是对称的，即 $E_i$ 线应该是一系列以O为圆心的同心圆，做半径为r的圆形回路L沿顺时针方向，回路所围面积S的发现垂直纸面向里，分为以下两种情况
+    **解** 根据磁场对称性可知，空间的感生电场也是对称的，即 $E_i$ 线应该是一系列以O为圆心的同心圆，做半径为r的圆形回路L沿顺时针方向，回路所围面积S的发现垂直纸面向里，分为以下两种情况
 
-(1) $0<r\leq R$ 时，P点在圆柱内，则有
+    (1) $0<r\leq R$ 时，P点在圆柱内，则有
 
-$$
-\oint_LE_i\mathrm{d}l=-\int_S\dfrac{\partial B}{\partial t}\cdot\mathrm{d}S
-$$
+    $$
+    \oint_LE_i\mathrm{d}l=-\int_S\dfrac{\partial B}{\partial t}\cdot\mathrm{d}S
+    $$
 
-即
+    即
 
-$$
-2\pi rE_i=\pi r^2\dfrac{\mathrm{d}B}{\mathrm{d}t} \\
-E_i = \dfrac{r}{2}\dfrac{\mathrm{d}B}{\mathrm{d}t}
-$$
+    $$
+    2\pi rE_i=\pi r^2\dfrac{\mathrm{d}B}{\mathrm{d}t} \\
+    E_i = \dfrac{r}{2}\dfrac{\mathrm{d}B}{\mathrm{d}t}
+    $$
 
-$E_i$ 的方向确定：由题意 $\dfrac{\mathrm{d}B}{\mathrm{d}t}<0$，故 $\dfrac{\mathrm{d}B}{\mathrm{d}t}$ 与法线方向相反，即向外
+    $E_i$ 的方向确定：由题意 $\dfrac{\mathrm{d}B}{\mathrm{d}t}<0$，故 $\dfrac{\mathrm{d}B}{\mathrm{d}t}$ 与法线方向相反，即向外
 
-(2) $r＞R$，P点在圆柱外，此时注意到变化磁场的有效面积只存在于R内，即有
+    (2) $r＞R$，P点在圆柱外，此时注意到变化磁场的有效面积只存在于R内，即有
 
-$$
-2\pi r\cdot E_i=\pi R^2\dfrac{\mathrm{d}B}{\mathrm{d}t}
-$$
+    $$
+    2\pi r\cdot E_i=\pi R^2\dfrac{\mathrm{d}B}{\mathrm{d}t}
+    $$
 
-得
+    得
 
-$$
-E_i=\dfrac{R^2}{2r}\dfrac{\mathrm{d}B}{\mathrm{d}t}
-$$
+    $$
+    E_i=\dfrac{R^2}{2r}\dfrac{\mathrm{d}B}{\mathrm{d}t}
+    $$
 
-同样，$E_i$ 线的方向也沿顺时针方向， $E_i$ 随 r 的变化关系如下图
+    同样，$E_i$ 线的方向也沿顺时针方向， $E_i$ 随 r 的变化关系如下图
 
-![image-20251029170333295](../../images/image-20251029170333295.png)
+    ![image-20251029170333295](../../images/image-20251029170333295.png)
 
 !!! note
     **例2** 在半径为 $R$ 的圆柱状空间内存在均匀磁场，且 $\dfrac{dB}{dt}     0$，有一长为 $l$ 的金属棒放在磁场中，位置如图所示。求棒两端的感生电动势。
 
-![image-20251029172442861](../../images/image-20251029172442861.png)
+    ![image-20251029172442861](../../images/image-20251029172442861.png)
 
-**解** 取弓形 $abca$ 为积分回路，绕行方向为顺时针，回路所围面积 $S$ 的法线方向垂直纸面向里，并设 $\theta$ 为三角形 $abO$ 的顶角，则有
+    **解** 取弓形 $abca$ 为积分回路，绕行方向为顺时针，回路所围面积 $S$ 的法线方向垂直纸面向里，并设 $\theta$ 为三角形 $abO$ 的顶角，则有
 
-$$
-\oint_{abca} E_{\text{i}}\cdot dl
- =\int_{ab} E_{\text{i}}\cdot dl
- +\int_{bca} E_{\text{i}}\cdot dl,
-$$
+    $$
+    \oint_{abca} E_{\text{i}}\cdot dl
+     =\int_{ab} E_{\text{i}}\cdot dl
+     +\int_{bca} E_{\text{i}}\cdot dl,
+    $$
 
-而
+    而
 
-$$
-\begin{align}
-\varepsilon_{ab}
- &=\int_{ab} E_{\text{i}}\cdot dl
- =\oint_{abca} E_{\text{i}}\cdot dl
- -\int_{bca} E_{\text{i}}\cdot dl \\
- &=\frac{l}{2}\sqrt{R^2-\left(\frac{l}{2}\right)^2}\frac{dB}{dt}
- \end{align}
-$$
+    $$
+    \begin{align}
+    \varepsilon_{ab}
+     &=\int_{ab} E_{\text{i}}\cdot dl
+     =\oint_{abca} E_{\text{i}}\cdot dl
+     -\int_{bca} E_{\text{i}}\cdot dl \\
+     &=\frac{l}{2}\sqrt{R^2-\left(\frac{l}{2}\right)^2}\frac{dB}{dt}
+     \end{align}
+    $$
 
-方向：从 $a\rightarrow b$，其中
+    方向：从 $a\rightarrow b$，其中
 
-$$
-\begin{align}
-\oint_{abca} E_{\text{i}}\cdot dl
- &=\frac{d\Phi}{dt}
- =-\int_S \frac{\partial B}{\partial t}\cdot dS
- =-S_{abca}\frac{dB}{dt} \\
- &=-\left[
-    \dfrac{\theta}{2\pi}\pi{R^2}-\dfrac{l}{2}\sqrt{R^2-\left({\dfrac{l}{2}}\right)^2}
-    \right]
-    \dfrac{\mathrm{d}B}{\mathrm{d}t}\\
- \oint_{bca}E_i\cdot\mathrm{d}l &=-\dfrac{R}{2}\dfrac{\mathrm{d}B}{\mathrm{d}t}
-    \theta R
-    =-\dfrac{\theta R^2}{2}\dfrac{\mathrm{d}B}{\mathrm{d}t}
- \end{align}
-$$
+    $$
+    \begin{align}
+    \oint_{abca} E_{\text{i}}\cdot dl
+     &=\frac{d\Phi}{dt}
+     =-\int_S \frac{\partial B}{\partial t}\cdot dS
+     =-S_{abca}\frac{dB}{dt} \\
+     &=-\left[
+        \dfrac{\theta}{2\pi}\pi{R^2}-\dfrac{l}{2}\sqrt{R^2-\left({\dfrac{l}{2}}\right)^2}
+        \right]
+        \dfrac{\mathrm{d}B}{\mathrm{d}t}\\
+     \oint_{bca}E_i\cdot\mathrm{d}l &=-\dfrac{R}{2}\dfrac{\mathrm{d}B}{\mathrm{d}t}
+        \theta R
+        =-\dfrac{\theta R^2}{2}\dfrac{\mathrm{d}B}{\mathrm{d}t}
+     \end{align}
+    $$
 
 !!! note
     **例3** 如图所示，在垂直于纸面内非均匀的随时间变化的磁场 $B = kx\cos \omega t$ 中，有一弯成 $\theta$ 角的金属架 $COD$，$OD$ 与 $x$ 轴重合，一导体棒 $MN$ 垂直于 $OD$，并以恒定速度 $v$ 垂直于 $MN$ 沿 $OD$ 方向向右滑动，设 $t = 0$ 时 $x = 0$（即 $t = 0$ 时 $MN$ 在 $x = 0$ 处），求框架内感应电动势的变化规律。
 
-![image-20251029174339650](../../images/image-20251029174339650.png)
+    ![image-20251029174339650](../../images/image-20251029174339650.png)
 
-\*\*解\*\*显然，本例磁场随时间和空间同时变化，导体又运动。根据分析，感应电动势必然既有动生电动势又有感生电动势。
+    **解**显然，本例磁场随时间和空间同时变化，导体又运动。根据分析，感应电动势必然既有动生电动势又有感生电动势。
 
-在图中取面积元 $dS$，则
+    在图中取面积元 $dS$，则
 
-$$
-dS = y,dx = x\tan\theta,dx,
-$$
+    $$
+    dS = y,dx = x\tan\theta,dx,
+    $$
 
-任意时刻 $t$，穿过回路 $OMN$ 总的磁通量为
+    任意时刻 $t$，穿过回路 $OMN$ 总的磁通量为
 
-$$
-\Phi_m = \int_S \vec{B}\cdot d\vec{S} = \int_0^l kx\cos\omega t \cdot x\tan\theta,dx = \frac{1}{3}kx^3\tan\theta\cos\omega t,
-$$
+    $$
+    \Phi_m = \int_S \vec{B}\cdot d\vec{S} = \int_0^l kx\cos\omega t \cdot x\tan\theta,dx = \frac{1}{3}kx^3\tan\theta\cos\omega t,
+    $$
 
-由法拉第电磁感应定律
+    由法拉第电磁感应定律
 
-$$
-\begin{align}
-\varepsilon_i &= -\frac{d\Phi_m}{dt}
-= -\frac{1}{3}k x^3 \tan\theta \cdot (-\omega\sin\omega t) - kx^2 \frac{dx}{dt}\tan\theta \cos\omega t \\
-&= \frac{1}{3}k v t^2 \tan\theta (\omega\sin\omega t - 3\cos\omega t)
-\end{align}
-$$
+    $$
+    \begin{align}
+    \varepsilon_i &= -\frac{d\Phi_m}{dt}
+    = -\frac{1}{3}k x^3 \tan\theta \cdot (-\omega\sin\omega t) - kx^2 \frac{dx}{dt}\tan\theta \cos\omega t \\
+    &= \frac{1}{3}k v t^2 \tan\theta (\omega\sin\omega t - 3\cos\omega t)
+    \end{align}
+    $$
 
-式中，$x = vt$。从结果可以看出，金属框架上总的感应电动势包括第一项感生电动势和第二项动生电动势。
+    式中，$x = vt$。从结果可以看出，金属框架上总的感应电动势包括第一项感生电动势和第二项动生电动势。
 
 ---
 
@@ -539,23 +539,23 @@ $$
 !!! note
     **例** 计算长直螺线管的自感系数。设螺线管长为 $l$，截面积为 $S$，单位长度上的匝数为 $n$。管内充满磁导率为 $\mu$ 的均匀磁介质。
 
-**解**　设长直螺线管内通电流 $I$，并忽略边缘效应，则螺线管内的均匀磁场为
+    **解**　设长直螺线管内通电流 $I$，并忽略边缘效应，则螺线管内的均匀磁场为
 
-$$
-B = \mu n I,
-$$
+    $$
+    B = \mu n I,
+    $$
 
-通过螺线管的全磁通为
+    通过螺线管的全磁通为
 
-$$
-\psi = NBS = nl \cdot \mu n I \cdot S = \mu n^2 V I.
-$$
+    $$
+    \psi = NBS = nl \cdot \mu n I \cdot S = \mu n^2 V I.
+    $$
 
-由式（14-4-1）得
+    由式（14-4-1）得
 
-$$
-L = \frac{\psi}{I} = \mu n^2 V.
-$$
+    $$
+    L = \frac{\psi}{I} = \mu n^2 V.
+    $$
 
 
 #### 互感
@@ -633,45 +633,45 @@ $$
 !!! note
     **例** 两个长度均为 $l$ 的共轴空心长直螺线管，如图所示。外管半径 $R_1$，匝数 $N_1$，自感系数 $L_1$；内管半径 $R_2$，匝数 $N_2$，自感系数 $L_2$。求它们的互感系数 $M$ 及与 $L_1$、$L_2$ 的关系。
 
-![image-20251029215736835](../../images/image-20251029215736835.png)
+    ![image-20251029215736835](../../images/image-20251029215736835.png)
 
-**解** 设外管通有电流 $I_1$ ，则管内的磁感应强度 $B_1$ 为
+    **解** 设外管通有电流 $I_1$ ，则管内的磁感应强度 $B_1$ 为
 
-$$
-B_1=\mu_0{n_1}{I_1}=\mu_0\dfrac{N_1I_1}{l}
-$$
+    $$
+    B_1=\mu_0{n_1}{I_1}=\mu_0\dfrac{N_1I_1}{l}
+    $$
 
-穿过内管的全磁通为
+    穿过内管的全磁通为
 
-$$
-\psi_{21}=N_2B_1S_2=\dfrac{\mu_0N_1N_2I_1}{l}\pi R^2
-$$
+    $$
+    \psi_{21}=N_2B_1S_2=\dfrac{\mu_0N_1N_2I_1}{l}\pi R^2
+    $$
 
-所以
+    所以
 
-$$
-M=M_{21}=\dfrac{\psi_{21}}{I_1}=\dfrac{\mu_0N_1N_2}{l}\pi R_2^2
-$$
+    $$
+    M=M_{21}=\dfrac{\psi_{21}}{I_1}=\dfrac{\mu_0N_1N_2}{l}\pi R_2^2
+    $$
 
-再由上一个例题的结果，即
+    再由上一个例题的结果，即
 
-$$
-L_1=\mu_0n_1^2V_1=\mu_0\dfrac{N_1}{l}\pi R_1^2
-\\
-L_2=\mu_0n_2^2V_2=\mu_0\dfrac{N_2}{l}\pi R_2^2
-$$
+    $$
+    L_1=\mu_0n_1^2V_1=\mu_0\dfrac{N_1}{l}\pi R_1^2
+    \\
+    L_2=\mu_0n_2^2V_2=\mu_0\dfrac{N_2}{l}\pi R_2^2
+    $$
 
-消去 $N_1$ 和 $N_2$，可得
+    消去 $N_1$ 和 $N_2$，可得
 
-$$
-M=\dfrac{R_2}{R_1}\sqrt{L_1L_2}
-$$
+    $$
+    M=\dfrac{R_2}{R_1}\sqrt{L_1L_2}
+    $$
 
-当然，必须指出，此结果是在题设条件下的两个耦合回路得到的。而一般情况下，$M=K\sqrt{L_1L_2}$ ，且 $K\le1$，称 $K$ 为耦合系数
+    当然，必须指出，此结果是在题设条件下的两个耦合回路得到的。而一般情况下，$M=K\sqrt{L_1L_2}$ ，且 $K\le1$，称 $K$ 为耦合系数
 
-只有当 $R_1=R_2$ ，且每个回路的自身全磁通都通过另一个回路（或称为无漏磁）时，才有 $K=1$
+    只有当 $R_1=R_2$ ，且每个回路的自身全磁通都通过另一个回路（或称为无漏磁）时，才有 $K=1$
 
-而在有漏磁的情况下，即使 $R_1=R_2$ 则总存在 $K<1$ ，即 $M<\sqrt{L_1L_2}$
+    而在有漏磁的情况下，即使 $R_1=R_2$ 则总存在 $K<1$ ，即 $M<\sqrt{L_1L_2}$
 
 
 ### 14.5 磁场的能量

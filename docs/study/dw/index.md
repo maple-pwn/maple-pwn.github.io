@@ -44,13 +44,13 @@ $$
 !!! note
     **电场和磁场的类比**
 
-**电流密度 $\vec{j}$** 和 **电位移矢量 $\vec{D}$** 在一定程度上对应
+    **电流密度 $\vec{j}$** 和 **电位移矢量 $\vec{D}$** 在一定程度上对应
 
-| 电动力学（含电流） | 静电学对应 | 数学结构类比 | 含义 |
-| --- | --- | --- | --- |
-| 电流密度 $\vec{j}$ | 电位移矢量 $\vec{D}$ | $I = \int_S \vec{j}\cdot \mathrm{d}\vec{S} ↔ Q = \int_S \vec{D}\cdot \mathrm{d}\vec{S}$ | 都表示“通量密度” |
-| 电流连续方程： $\nabla\cdot\vec{j} = -\dfrac{\partial\rho}{\partial t}$ | 高斯定律：$\nabla\cdot\vec{D} = \rho_f$ | 都揭示“源—汇”关系 | 电流源 ↔ 电荷源 |
-| 材料关系式：$\vec{j} = \sigma\vec{E}$ | 介质关系式：$\vec{D} = \varepsilon\vec{E}$ | 线性介质的响应关系 | 导体 ↔ 介质 |
+    | 电动力学（含电流） | 静电学对应 | 数学结构类比 | 含义 |
+    | --- | --- | --- | --- |
+    | 电流密度 $\vec{j}$ | 电位移矢量 $\vec{D}$ | $I = \int_S \vec{j}\cdot \mathrm{d}\vec{S} ↔ Q = \int_S \vec{D}\cdot \mathrm{d}\vec{S}$ | 都表示“通量密度” |
+    | 电流连续方程： $\nabla\cdot\vec{j} = -\dfrac{\partial\rho}{\partial t}$ | 高斯定律：$\nabla\cdot\vec{D} = \rho_f$ | 都揭示“源—汇”关系 | 电流源 ↔ 电荷源 |
+    | 材料关系式：$\vec{j} = \sigma\vec{E}$ | 介质关系式：$\vec{D} = \varepsilon\vec{E}$ | 线性介质的响应关系 | 导体 ↔ 介质 |
 
 ---
 
@@ -133,18 +133,18 @@ $$
 !!! note
     总而言之，本节内容如下：
 
-- **磁感应强度** :磁场的强度与方向
-- **磁力**： 磁场对运动
+    - **磁感应强度** :磁场的强度与方向
+    - **磁力**： 磁场对运动
 
-**电场和磁场的类比**
+    **电场和磁场的类比**
 
-| 对应关系 | 电场 | 磁场 |
-| --- | --- | --- |
-| 基本物理量 | 电场强度 $\vec{E}$ | 磁感应强度 $\vec{B}$ |
-| 产生源 | 静止电荷 | 运动电荷（电流） |
-| 受力规律 | $\vec{F}=q\vec{E}$ | $\vec{F}=q\vec{v}\times\vec{B}$ |
-| 场线方向 | 从正电荷出发 | 环绕电流形成闭合曲线 |
-| 单位 | V/m | T（Wb/m²） |
+    | 对应关系 | 电场 | 磁场 |
+    | --- | --- | --- |
+    | 基本物理量 | 电场强度 $\vec{E}$ | 磁感应强度 $\vec{B}$ |
+    | 产生源 | 静止电荷 | 运动电荷（电流） |
+    | 受力规律 | $\vec{F}=q\vec{E}$ | $\vec{F}=q\vec{v}\times\vec{B}$ |
+    | 场线方向 | 从正电荷出发 | 环绕电流形成闭合曲线 |
+    | 单位 | V/m | T（Wb/m²） |
 
 
 ### 12.3 毕奥-萨法尔定律
@@ -190,45 +190,45 @@ $$
 
 **如图所示，有一段载有电流 $I$ 的直导线，计算距导线 $a$ 处 P 点的磁感应强度 $B$**
 
-点击看推导过程
+??? note "点击看推导过程"
 
-任取一电流元 $I\mathrm{d}z$ ,作 $I\mathrm{d}z$ 到 P 点的径矢 $\vec r$，则磁感应强度的大小为 $\mathrm{d}B = \dfrac{\mu_0}{4\pi}\dfrac{I\mathrm{d}z\sin\theta}{r^2}$
+    任取一电流元 $I\mathrm{d}z$ ,作 $I\mathrm{d}z$ 到 P 点的径矢 $\vec r$，则磁感应强度的大小为 $\mathrm{d}B = \dfrac{\mu_0}{4\pi}\dfrac{I\mathrm{d}z\sin\theta}{r^2}$
 
-则直导线上所有的电流元在 P 点产生磁场的合磁感应强度大小为
+    则直导线上所有的电流元在 P 点产生磁场的合磁感应强度大小为
 
-$$
-B = \int \mathrm{d}B = \int \dfrac{\mu\_0}{4\pi}\dfrac{I\mathrm{d}z\sin\theta}{r^2}
-$$
+    $$
+    B = \int \mathrm{d}B = \int \dfrac{\mu\_0}{4\pi}\dfrac{I\mathrm{d}z\sin\theta}{r^2}
+    $$
 
-接下来我们将 $z、r、\theta$ 的几何关系统一，并推导出磁感应强度
+    接下来我们将 $z、r、\theta$ 的几何关系统一，并推导出磁感应强度
 
-$$
-\left\{
-\begin{array}{ll}
-z=acot(\pi-\theta)=-acot\theta \\
-r=\dfrac{a}{\sin\theta}
-\end{array}
-\right.
-\quad \Rightarrow \quad
-\mathrm{d}z = acsc^2\theta \mathrm{d}\theta
-\quad \Rightarrow \quad
-B = \int \dfrac{\mu_0I}{4\pi a}\sin\theta \mathrm{d}\theta
-$$
+    $$
+    \left\{
+    \begin{array}{ll}
+    z=acot(\pi-\theta)=-acot\theta \\
+    r=\dfrac{a}{\sin\theta}
+    \end{array}
+    \right.
+    \quad \Rightarrow \quad
+    \mathrm{d}z = acsc^2\theta \mathrm{d}\theta
+    \quad \Rightarrow \quad
+    B = \int \dfrac{\mu_0I}{4\pi a}\sin\theta \mathrm{d}\theta
+    $$
 
-接下来积分得出答案
+    接下来积分得出答案
 
-$$
-\boxed{B = \dfrac{\mu_0 I}{4 \pi a} \int_{\theta_1}^{\theta_2} \sin\theta\, \mathrm{d}\theta
-= \dfrac{\mu_0 I}{4 \pi a} \left( \cos\theta_1 - \cos\theta_2 \right)}
-$$
+    $$
+    \boxed{B = \dfrac{\mu_0 I}{4 \pi a} \int_{\theta_1}^{\theta_2} \sin\theta\, \mathrm{d}\theta
+    = \dfrac{\mu_0 I}{4 \pi a} \left( \cos\theta_1 - \cos\theta_2 \right)}
+    $$
 
-取 导线无限长 时，$\theta_1 = 0,\theta_2 = \pi$ ，P点的磁感应强度大小为
+    取 导线无限长 时，$\theta_1 = 0,\theta_2 = \pi$ ，P点的磁感应强度大小为
 
-$$
-\boxed{B=\dfrac{\mu_0I}{2\pi a}}
-$$
+    $$
+    \boxed{B=\dfrac{\mu_0I}{2\pi a}}
+    $$
 
----
+    ---
 
 ---
 
@@ -241,58 +241,58 @@ $$
 
 如上图，**细导线圆环的半径为 R，求其轴线上距圆心 O 为 x 处的 P 点的磁感应强度**
 
-点击看推导过程
+??? note "点击看推导过程"
 
-在圆电流顶部处取一电流元 $I\mathrm{d}\vec l$ ，并由 $I\mathrm{d}\vec l$ 向 P 点引径矢 $\vec{r}$ ,得出 P 点产生的磁感应强度大小为
+    在圆电流顶部处取一电流元 $I\mathrm{d}\vec l$ ，并由 $I\mathrm{d}\vec l$ 向 P 点引径矢 $\vec{r}$ ,得出 P 点产生的磁感应强度大小为
 
-$$
-\mathrm{d}B = \dfrac{\mu_0}{4\pi} \cdot \dfrac{I\mathrm{d}l \sin 90^\circ}{r^2}
-= \dfrac{\mu_0}{4\pi} \cdot \dfrac{I\mathrm{d}l}{r^2}
-$$
+    $$
+    \mathrm{d}B = \dfrac{\mu_0}{4\pi} \cdot \dfrac{I\mathrm{d}l \sin 90^\circ}{r^2}
+    = \dfrac{\mu_0}{4\pi} \cdot \dfrac{I\mathrm{d}l}{r^2}
+    $$
 
-易得，垂直于x轴方向的磁感应强度会相互抵消，所以仅计算平行于x轴方向的磁感应强度之和 $B_{//}$
+    易得，垂直于x轴方向的磁感应强度会相互抵消，所以仅计算平行于x轴方向的磁感应强度之和 $B_{//}$
 
-$$
-\left\{
-\begin{array}{ll}
-B = B_{//} = \int \mathrm{d}B_{//}=\int \mathrm{d}B\sin\theta \\
-\sin\theta=\dfrac{R}{r} \\
-\mathrm{d}B=\dfrac{\mu_0}{4\pi} \cdot \dfrac{I\mathrm{d}l}{r^2}
-\end{array}
-\right .
-\quad \Rightarrow \quad
-B = \int_0^{2\pi R}\dfrac{\mu_0}{4\pi}\dfrac{I\mathrm{d}l}{r^2}\dfrac{R}{r}=\dfrac{\mu_0IR^2}{2r^3}
-$$
+    $$
+    \left\{
+    \begin{array}{ll}
+    B = B_{//} = \int \mathrm{d}B_{//}=\int \mathrm{d}B\sin\theta \\
+    \sin\theta=\dfrac{R}{r} \\
+    \mathrm{d}B=\dfrac{\mu_0}{4\pi} \cdot \dfrac{I\mathrm{d}l}{r^2}
+    \end{array}
+    \right .
+    \quad \Rightarrow \quad
+    B = \int_0^{2\pi R}\dfrac{\mu_0}{4\pi}\dfrac{I\mathrm{d}l}{r^2}\dfrac{R}{r}=\dfrac{\mu_0IR^2}{2r^3}
+    $$
 
-带入 $r^2 = x^2 + R^2，S=\pi R^2$，易得
+    带入 $r^2 = x^2 + R^2，S=\pi R^2$，易得
 
-$$
-\boxed{
-B = \frac{\mu_0 I R^2}{2 \left(R^2 + x^2\right)^{3/2}}
-= \frac{\mu_0 I S}{2\pi \left(R^2 + x^2\right)^{3/2}}
-}
-$$
+    $$
+    \boxed{
+    B = \frac{\mu_0 I R^2}{2 \left(R^2 + x^2\right)^{3/2}}
+    = \frac{\mu_0 I S}{2\pi \left(R^2 + x^2\right)^{3/2}}
+    }
+    $$
 
-- 当 $x=0$ ，P在圆心处 时
+    - 当 $x=0$ ，P在圆心处 时
 
-$$
-B_0=\dfrac{\mu_0 I}{2R}
-$$
+    $$
+    B_0=\dfrac{\mu_0 I}{2R}
+    $$
 
-> 几分之一圆，$B_0'$ 就是 $B_0$ 的几分之一
+    > 几分之一圆，$B_0'$ 就是 $B_0$ 的几分之一
 
-- 正常情况下，我们可以把这个公式化简一下
+    - 正常情况下，我们可以把这个公式化简一下
 
-$$
-B = \dfrac{\mu_0I}{2R}\cdot\sin^3\theta=B_0\cdot\sin^3\theta
-$$
+    $$
+    B = \dfrac{\mu_0I}{2R}\cdot\sin^3\theta=B_0\cdot\sin^3\theta
+    $$
 
-- 当 $x\gg R$，即 P远离圆电流 时
+    - 当 $x\gg R$，即 P远离圆电流 时
 
-$$
-B = \frac{\mu_0 I R^2}{2 x^3}
-= \frac{\mu_0 I S}{2\pi x^3}
-$$
+    $$
+    B = \frac{\mu_0 I R^2}{2 x^3}
+    = \frac{\mu_0 I S}{2\pi x^3}
+    $$
 
 
 #### 带电圆盘轴线
@@ -303,28 +303,28 @@ $$
 
 如图所示，**半径为 $R$ 的圆盘上均匀带电，电荷面密度为 $\sigma$ ，若该圆盘以匀角速度 $\omega$ 绕过圆心 $O$ 的 $x$ 轴旋转，求轴线上距圆盘中心 $O$ 为 $x$ 处的磁感应强度**
 
-点击看推导过程
+??? note "点击看推导过程"
 
-圆盘转动形成的电流可以看作是由许多圆电流组成，则在圆盘上距圆心 $O$ 为 $r$ 处，取一宽为 $\mathrm{d}r$ 的细圆环，其相应的电流为
+    圆盘转动形成的电流可以看作是由许多圆电流组成，则在圆盘上距圆心 $O$ 为 $r$ 处，取一宽为 $\mathrm{d}r$ 的细圆环，其相应的电流为
 
-$$
-\mathrm{d}I = \frac{\omega}{2\pi} \, \mathrm{d}q
-= \frac{\omega}{2\pi} \cdot \sigma \cdot 2\pi r\, \mathrm{d}r
-= \omega \sigma r\, \mathrm{d}r
-$$
+    $$
+    \mathrm{d}I = \frac{\omega}{2\pi} \, \mathrm{d}q
+    = \frac{\omega}{2\pi} \cdot \sigma \cdot 2\pi r\, \mathrm{d}r
+    = \omega \sigma r\, \mathrm{d}r
+    $$
 
-那么直接计算带入计算
+    那么直接计算带入计算
 
-$$
-\begin{aligned}
-\mathrm{d}B &= \frac{\mu_0}{2} \cdot \frac{r^2\, \mathrm{d}I}{(x^2 + r^2)^{3/2}}
-= \frac{\mu_0}{2} \cdot \frac{r^3\, \omega \sigma\, \mathrm{d}r}{(x^2 + r^2)^{3/2}}, \\
-B &= \int \mathrm{d}B
-= \int_0^R \frac{\mu_0}{2} \cdot \frac{r^3\, \omega \sigma\, \mathrm{d}r}{(x^2 + r^2)^{3/2}} \\
-&= \frac{\mu_0 \omega \sigma}{2}
-\left( \frac{R^2 + 2x^2}{\sqrt{R^2 + x^2}} - 2x \right)
-\end{aligned}
-$$
+    $$
+    \begin{aligned}
+    \mathrm{d}B &= \frac{\mu_0}{2} \cdot \frac{r^2\, \mathrm{d}I}{(x^2 + r^2)^{3/2}}
+    = \frac{\mu_0}{2} \cdot \frac{r^3\, \omega \sigma\, \mathrm{d}r}{(x^2 + r^2)^{3/2}}, \\
+    B &= \int \mathrm{d}B
+    = \int_0^R \frac{\mu_0}{2} \cdot \frac{r^3\, \omega \sigma\, \mathrm{d}r}{(x^2 + r^2)^{3/2}} \\
+    &= \frac{\mu_0 \omega \sigma}{2}
+    \left( \frac{R^2 + 2x^2}{\sqrt{R^2 + x^2}} - 2x \right)
+    \end{aligned}
+    $$
 
 ---
 
@@ -347,80 +347,80 @@ $$
 
 如图，**现有一个密绕直螺线管，半径为 $R$ ，通电流 $I$ ，单位长度绕有 $n$ 匝线圈，试求管内部轴线上任一点 P 处的磁感应强度**
 
-点击看推导过程
+??? note "点击看推导过程"
 
-在螺线管上取轴线方向为 $x$ 方向，在距 P 点 $x$ 处任意截取直螺管一小段 $\mathrm{d}x$ 该小段上有线圈 $n\mathrm{d}x$ 匝，通有电流 $\mathrm{d}i = In\mathrm{d}x$得出下式
+    在螺线管上取轴线方向为 $x$ 方向，在距 P 点 $x$ 处任意截取直螺管一小段 $\mathrm{d}x$ 该小段上有线圈 $n\mathrm{d}x$ 匝，通有电流 $\mathrm{d}i = In\mathrm{d}x$得出下式
 
-$$
-\mathrm{d}B = \frac{\mu_0}{2} \cdot \frac{R^2 n I\, \mathrm{d}x}{\left(R^2 + x^2\right)^{3/2}}
-$$
+    $$
+    \mathrm{d}B = \frac{\mu_0}{2} \cdot \frac{R^2 n I\, \mathrm{d}x}{\left(R^2 + x^2\right)^{3/2}}
+    $$
 
-由于螺线管的各小段在 P 点处产生的磁感应强度方向都相同，整个螺线管在 P 点产生的磁感应强度 B 的大小为
+    由于螺线管的各小段在 P 点处产生的磁感应强度方向都相同，整个螺线管在 P 点产生的磁感应强度 B 的大小为
 
-$$
-B = \int \mathrm{d}B = \int_{x_1}^{x_2} \frac{\mu_0}{2} \cdot \frac{R^2 n I\, \mathrm{d}x}{\left(R^2 + x^2\right)^{3/2}}
-$$
+    $$
+    B = \int \mathrm{d}B = \int_{x_1}^{x_2} \frac{\mu_0}{2} \cdot \frac{R^2 n I\, \mathrm{d}x}{\left(R^2 + x^2\right)^{3/2}}
+    $$
 
-积分得
+    积分得
 
-$$
-\begin{aligned}
-B &= \left. \frac{\mu_0}{2} \cdot \frac{R^2 n I x}{R^2 \sqrt{R^2 + x^2}} \right|_{x_1}^{x_2} \\
-&= \frac{1}{2} \mu_0 n I
-\left( \frac{x_2}{\sqrt{R^2 + x_2^2}} - \frac{x_1}{\sqrt{R^2 + x_1^2}} \right)
-\end{aligned}
-$$
+    $$
+    \begin{aligned}
+    B &= \left. \frac{\mu_0}{2} \cdot \frac{R^2 n I x}{R^2 \sqrt{R^2 + x^2}} \right|_{x_1}^{x_2} \\
+    &= \frac{1}{2} \mu_0 n I
+    \left( \frac{x_2}{\sqrt{R^2 + x_2^2}} - \frac{x_1}{\sqrt{R^2 + x_1^2}} \right)
+    \end{aligned}
+    $$
 
-同时我们也可得出如下几何关系，进而整理得到
+    同时我们也可得出如下几何关系，进而整理得到
 
-$$
-\left\{
-\begin{aligned}
-\cos\beta_1 &= \frac{x_1}{\sqrt{R^2 + x_1^2}} \\
-\cos\beta_2 &= \frac{x_2}{\sqrt{R^2 + x_2^2}}
-\end{aligned}
-\right.
-\quad \Rightarrow \quad
-\boxed{
-B = \frac{1}{2} \mu_0 n I \left( \cos\beta_2 - \cos\beta_1 \right)
-}
-$$
+    $$
+    \left\{
+    \begin{aligned}
+    \cos\beta_1 &= \frac{x_1}{\sqrt{R^2 + x_1^2}} \\
+    \cos\beta_2 &= \frac{x_2}{\sqrt{R^2 + x_2^2}}
+    \end{aligned}
+    \right.
+    \quad \Rightarrow \quad
+    \boxed{
+    B = \frac{1}{2} \mu_0 n I \left( \cos\beta_2 - \cos\beta_1 \right)
+    }
+    $$
 
-其中 $\beta_1$ 和 $\beta_2$ 分别为 $x$ 轴正向与从 P 点引向螺线管两端的径矢之间的夹角（看图会更清晰）
+    其中 $\beta_1$ 和 $\beta_2$ 分别为 $x$ 轴正向与从 P 点引向螺线管两端的径矢之间的夹角（看图会更清晰）
 
-- 如果 螺线管的长度远大于直径 ，我们可以认为这个东西“无限长”，那么易得
+    - 如果 螺线管的长度远大于直径 ，我们可以认为这个东西“无限长”，那么易得
 
-$$
-\left\{
-\begin{aligned}
-\beta_1=0 \\
-\beta_2=\pi
-\end{aligned}
-\right.
-\quad \Rightarrow \quad
-\boxed{
-B = \mu_0nI
-}
-$$
+    $$
+    \left\{
+    \begin{aligned}
+    \beta_1=0 \\
+    \beta_2=\pi
+    \end{aligned}
+    \right.
+    \quad \Rightarrow \quad
+    \boxed{
+    B = \mu_0nI
+    }
+    $$
 
-- 如果 P 在“无限长”螺线管的左端面（右端面同理）处，可知两夹角的角度，易得
+    - 如果 P 在“无限长”螺线管的左端面（右端面同理）处，可知两夹角的角度，易得
 
-$$
-\left\{
-\begin{aligned}
-\beta_1=\dfrac{\pi}{2} \\
-\beta_2\rightarrow\pi
-\end{aligned}
-\right.
-\quad \Rightarrow \quad
-\boxed{
-B = \dfrac{1}{2}\mu_0nI
-}
-$$
+    $$
+    \left\{
+    \begin{aligned}
+    \beta_1=\dfrac{\pi}{2} \\
+    \beta_2\rightarrow\pi
+    \end{aligned}
+    \right.
+    \quad \Rightarrow \quad
+    \boxed{
+    B = \dfrac{1}{2}\mu_0nI
+    }
+    $$
 
-于是我们可以得到下图 “ **密绕长直螺线管轴线上的磁场分布** ”
+    于是我们可以得到下图 “ **密绕长直螺线管轴线上的磁场分布** ”
 
-![image-20251006210746531](../../images/image-20251006210746531.png)
+    ![image-20251006210746531](../../images/image-20251006210746531.png)
 
 ---
 
@@ -450,15 +450,15 @@ $$
 !!! note
     **电场和磁场类比**
 
-| 对应关系 | **磁场** | **电场（静电场）** | **比较说明** |
-| --- | --- | --- | --- |
-| **场的基本量** | 磁感应强度 $\vec{B}$ | 电场强度 $\vec{E}$ | 都描述场的强度与方向 |
-| **场线名称** | **磁感应线** | **电场线** | 都是表示场方向与强弱的假想曲线 |
-| **切线方向** | 与 $\vec{B}$ 同向 | 与 $\vec{E}$ 同向 | 表示该点场的方向 |
-| **疏密程度** | 表示磁场强弱 | 表示电场强弱 | 越密集处场越强 |
-| **场线形态** | 闭合曲线（无源场） | 起于正电荷，止于负电荷（有源场） | 反映 $\nabla \cdot \vec{B} = 0$ 与 $\nabla \cdot \vec{E} = \rho / \varepsilon_0$ 的差异 |
-| **通量表达式** | $\Phi_B = \displaystyle\int_S \vec{B}\cdot d\vec{S}$ | $\Phi_E = \displaystyle\int_S \vec{E}\cdot d\vec{S}$ | 表示场线穿过曲面的“总量” |
-| **单位** | T（特斯拉） | V/m（伏每米） | — |
+    | 对应关系 | **磁场** | **电场（静电场）** | **比较说明** |
+    | --- | --- | --- | --- |
+    | **场的基本量** | 磁感应强度 $\vec{B}$ | 电场强度 $\vec{E}$ | 都描述场的强度与方向 |
+    | **场线名称** | **磁感应线** | **电场线** | 都是表示场方向与强弱的假想曲线 |
+    | **切线方向** | 与 $\vec{B}$ 同向 | 与 $\vec{E}$ 同向 | 表示该点场的方向 |
+    | **疏密程度** | 表示磁场强弱 | 表示电场强弱 | 越密集处场越强 |
+    | **场线形态** | 闭合曲线（无源场） | 起于正电荷，止于负电荷（有源场） | 反映 $\nabla \cdot \vec{B} = 0$ 与 $\nabla \cdot \vec{E} = \rho / \varepsilon_0$ 的差异 |
+    | **通量表达式** | $\Phi_B = \displaystyle\int_S \vec{B}\cdot d\vec{S}$ | $\Phi_E = \displaystyle\int_S \vec{E}\cdot d\vec{S}$ | 表示场线穿过曲面的“总量” |
+    | **单位** | T（特斯拉） | V/m（伏每米） | — |
 
 ---
 
@@ -541,17 +541,17 @@ $$
 !!! note
     **电场和磁场的类比**
 
-| 类别 | **电场（Electrostatics）** | **磁场（Magnetostatics）** | **对比与物理意义** |
-| --- | --- | --- | --- |
-| **场的基本量** | 电场强度 $\vec{E}$ | 磁感应强度 $\vec{B}$ | 描述电场与磁场的强弱与方向 |
-| **场源** | 电荷（静止电荷） | 电流（稳恒电流） | 电场由静止电荷产生，磁场由运动电荷（电流）产生 |
-| **高斯定律（积分形式）** | $\displaystyle \oint_S \vec{E}\cdot d\vec{S} = \frac{Q_{\text{内}}}{\varepsilon_0}$ | $\displaystyle \oint_S \vec{B}\cdot d\vec{S} = 0$ | 电场有源有汇（电荷），磁场无源（磁感线闭合） |
-| **高斯定律（微分形式）** | $\displaystyle \nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0}$ | $\displaystyle \nabla \cdot \vec{B} = 0$ | 电场散度反映电荷密度；磁场无散度，无“磁单极子” |
-| **环路定律（积分形式）** | $\displaystyle \oint_L \vec{E}\cdot d\vec{l} = 0$（静电场） | $\displaystyle \oint_L \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{内}}$ | 静电场为保守场，稳恒磁场具有环流性 |
-| **环路定律（微分形式）** | $\displaystyle \nabla \times \vec{E} = 0$ | $\displaystyle \nabla \times \vec{B} = \mu_0 \vec{j}$ | 电场无旋（静态保守），磁场有旋（由电流引起） |
-| **通量与环流意义** | 电通量 $\Phi_E = \displaystyle \int_S \vec{E}\cdot d\vec{S}$ | 磁通量 $\Phi_B = \displaystyle \int_S \vec{B}\cdot d\vec{S}$ | 场线穿过曲面的“总量”，体现场源性质 |
-| **场线特征** | 电场线从正电荷出发、终止于负电荷 | 磁感线总是闭合，不存在起点或终点 | 电场有源，磁场无源 |
-| **本质区别** | 电场是 **标量势场** 的梯度：$\vec{E}=-\nabla V$ | 磁场是 **环流场**，来源于电流：$\nabla\times\vec{B}=\mu_0\vec{j}$ | 电场保守，磁场非保守 |
+    | 类别 | **电场（Electrostatics）** | **磁场（Magnetostatics）** | **对比与物理意义** |
+    | --- | --- | --- | --- |
+    | **场的基本量** | 电场强度 $\vec{E}$ | 磁感应强度 $\vec{B}$ | 描述电场与磁场的强弱与方向 |
+    | **场源** | 电荷（静止电荷） | 电流（稳恒电流） | 电场由静止电荷产生，磁场由运动电荷（电流）产生 |
+    | **高斯定律（积分形式）** | $\displaystyle \oint_S \vec{E}\cdot d\vec{S} = \frac{Q_{\text{内}}}{\varepsilon_0}$ | $\displaystyle \oint_S \vec{B}\cdot d\vec{S} = 0$ | 电场有源有汇（电荷），磁场无源（磁感线闭合） |
+    | **高斯定律（微分形式）** | $\displaystyle \nabla \cdot \vec{E} = \frac{\rho}{\varepsilon_0}$ | $\displaystyle \nabla \cdot \vec{B} = 0$ | 电场散度反映电荷密度；磁场无散度，无“磁单极子” |
+    | **环路定律（积分形式）** | $\displaystyle \oint_L \vec{E}\cdot d\vec{l} = 0$（静电场） | $\displaystyle \oint_L \vec{B}\cdot d\vec{l} = \mu_0 I_{\text{内}}$ | 静电场为保守场，稳恒磁场具有环流性 |
+    | **环路定律（微分形式）** | $\displaystyle \nabla \times \vec{E} = 0$ | $\displaystyle \nabla \times \vec{B} = \mu_0 \vec{j}$ | 电场无旋（静态保守），磁场有旋（由电流引起） |
+    | **通量与环流意义** | 电通量 $\Phi_E = \displaystyle \int_S \vec{E}\cdot d\vec{S}$ | 磁通量 $\Phi_B = \displaystyle \int_S \vec{B}\cdot d\vec{S}$ | 场线穿过曲面的“总量”，体现场源性质 |
+    | **场线特征** | 电场线从正电荷出发、终止于负电荷 | 磁感线总是闭合，不存在起点或终点 | 电场有源，磁场无源 |
+    | **本质区别** | 电场是 **标量势场** 的梯度：$\vec{E}=-\nabla V$ | 磁场是 **环流场**，来源于电流：$\nabla\times\vec{B}=\mu_0\vec{j}$ | 电场保守，磁场非保守 |
 
 ---
 
@@ -566,62 +566,62 @@ $$
 
 如上图， **设真空中有一无限长载流圆柱形导体，圆柱半径为 $R$ ，圆柱横截面上均匀地通有电流 $I$ ，沿轴线流动，求磁场分布**
 
-点击看推导过程
+??? note "点击看推导过程"
 
-由于电流分布的轴对称性，易得圆柱导体内外空间中的磁感线是一系列同轴圆周线。接下来的证明分为两个部分
+    由于电流分布的轴对称性，易得圆柱导体内外空间中的磁感线是一系列同轴圆周线。接下来的证明分为两个部分
 
----
+    ---
 
-**圆柱导体外的磁场分布**：
+    **圆柱导体外的磁场分布**：
 
-设圆柱外一点 P，距轴线为 $r$ ，选择过 P 点的同轴圆周线为积分回路 $L$ ，可以求得 $\vec{B}$ 在回路 $L$ 上的环流为
+    设圆柱外一点 P，距轴线为 $r$ ，选择过 P 点的同轴圆周线为积分回路 $L$ ，可以求得 $\vec{B}$ 在回路 $L$ 上的环流为
 
-$$
-\left\{
-\begin{array}{ll}
-\oint_L\vec{B}\cdot\mathrm{d}\vec{l}=2\pi{r}{B} \\
-2\pi{rB}=\mu_0I
-\end{array}
-\right .
-\quad \Rightarrow \quad
-B = \dfrac{\mu_0I}{2\pi{r}}\;(r   R)
-$$
+    $$
+    \left\{
+    \begin{array}{ll}
+    \oint_L\vec{B}\cdot\mathrm{d}\vec{l}=2\pi{r}{B} \\
+    2\pi{rB}=\mu_0I
+    \end{array}
+    \right .
+    \quad \Rightarrow \quad
+    B = \dfrac{\mu_0I}{2\pi{r}}\;(r   R)
+    $$
 
----
+    ---
 
-**圆柱导体内的磁场分布**：
+    **圆柱导体内的磁场分布**：
 
-选 $r<R$ 处的任一点 $P’$ ，并选通过 $P’$ 点半径为 $r$ 的同轴圆周线为积分回路 $L’$ ，由于回路上各点 $\vec{B}$ 大小相同，方向沿 $L’$ 切线方向
+    选 $r<R$ 处的任一点 $P’$ ，并选通过 $P’$ 点半径为 $r$ 的同轴圆周线为积分回路 $L’$ ，由于回路上各点 $\vec{B}$ 大小相同，方向沿 $L’$ 切线方向
 
-$$
-\left\{
-\begin{array}{ll}
-\oint_L\vec{B}\cdot\mathrm{d}\vec{l}=2\pi{r}{B} \\
-2\pi{rB}=\dfrac{\mu_0\pi r^2}{\pi R^2}I
-\end{array}
-\right .
-\quad \Rightarrow \quad
-B = \dfrac{\mu_0rI}{2\pi R^2}\;(r<R)
-$$
+    $$
+    \left\{
+    \begin{array}{ll}
+    \oint_L\vec{B}\cdot\mathrm{d}\vec{l}=2\pi{r}{B} \\
+    2\pi{rB}=\dfrac{\mu_0\pi r^2}{\pi R^2}I
+    \end{array}
+    \right .
+    \quad \Rightarrow \quad
+    B = \dfrac{\mu_0rI}{2\pi R^2}\;(r<R)
+    $$
 
----
+    ---
 
-**那么综合表达式显而易见**
+    **那么综合表达式显而易见**
 
-$$
-B =
-\left\{
-\begin{array}{ll}
-0, &\quad r = 0 \\
-\frac{\mu_0 I r}{2\pi R^2}, &\quad r \leq R \\
-\frac{\mu_0 I}{2\pi r}, &\quad r     R
-\end{array}
-\right.
-$$
+    $$
+    B =
+    \left\{
+    \begin{array}{ll}
+    0, &\quad r = 0 \\
+    \frac{\mu_0 I r}{2\pi R^2}, &\quad r \leq R \\
+    \frac{\mu_0 I}{2\pi r}, &\quad r     R
+    \end{array}
+    \right.
+    $$
 
-也可以得到下图的表达式曲线
+    也可以得到下图的表达式曲线
 
-![image-20251006233646106](../../images/image-20251006233646106.png)
+    ![image-20251006233646106](../../images/image-20251006233646106.png)
 
 ---
 
@@ -634,41 +634,41 @@ $$
 
 如上图， **设该长直螺线管可视作无限长密绕直螺线管，线圈中通电流 $I$ ，单位长度密绕 $n$ 匝线圈，内部的均匀磁场大小**
 
-点击看推导过程
+??? note "点击看推导过程"
 
-我们可以从电流分布的对称性可得，管内磁感线不会相交，只会互相平行分布，而且离轴线等距离的各点 $\vec{B}$ 的大小必然相等，方向平行于轴线，管外 $\vec{B}$ 则趋近于零
+    我们可以从电流分布的对称性可得，管内磁感线不会相交，只会互相平行分布，而且离轴线等距离的各点 $\vec{B}$ 的大小必然相等，方向平行于轴线，管外 $\vec{B}$ 则趋近于零
 
-如上图，选择管内任意点 $P$ 的矩形回路 $abcda$ 为积分回路 $L$ ，绕行方向为 $a\rightarrow b\rightarrow c\rightarrow d\rightarrow a$ ，则环流如下
+    如上图，选择管内任意点 $P$ 的矩形回路 $abcda$ 为积分回路 $L$ ，绕行方向为 $a\rightarrow b\rightarrow c\rightarrow d\rightarrow a$ ，则环流如下
 
-$$
-\oint_L \vec{B} \cdot \mathrm{d}\vec{l}
-= \int_{ab} \vec{B} \cdot \mathrm{d}\vec{l}
-+ \int_{bc} \vec{B} \cdot \mathrm{d}\vec{l}
-+ \int_{cd} \vec{B} \cdot \mathrm{d}\vec{l}
-+ \int_{da} \vec{B} \cdot \mathrm{d}\vec{l}
-$$
+    $$
+    \oint_L \vec{B} \cdot \mathrm{d}\vec{l}
+    = \int_{ab} \vec{B} \cdot \mathrm{d}\vec{l}
+    + \int_{bc} \vec{B} \cdot \mathrm{d}\vec{l}
+    + \int_{cd} \vec{B} \cdot \mathrm{d}\vec{l}
+    + \int_{da} \vec{B} \cdot \mathrm{d}\vec{l}
+    $$
 
-bc，da和cd段上，管内 $\vec{B}$ 与线元 $\mathrm{d}\vec{l}$ 垂直，或管外 $\vec{B}=0$ ，且由于管内平行轴线的 ab 段上的环流
+    bc，da和cd段上，管内 $\vec{B}$ 与线元 $\mathrm{d}\vec{l}$ 垂直，或管外 $\vec{B}=0$ ，且由于管内平行轴线的 ab 段上的环流
 
-$$
-\left\{
-\begin{aligned}
-&\int_{ab} \vec{B} \cdot \mathrm{d}\vec{l} = B\overline{ab} \\
-&\int_{bc} \vec{B} \cdot \mathrm{d}\vec{l} =
-\int_{cd} \vec{B} \cdot \mathrm{d}\vec{l} =
-\int_{da} \vec{B} \cdot \mathrm{d}\vec{l} = 0
-\end{aligned}
-\right.
-\Rightarrow
-\oint_L\vec{B}\mathrm{d}\vec{l}
-= \mu_0 I (n\, \overline{ab})
-\Rightarrow
-\boxed{
-B = \mu_0 n I
-}
-$$
+    $$
+    \left\{
+    \begin{aligned}
+    &\int_{ab} \vec{B} \cdot \mathrm{d}\vec{l} = B\overline{ab} \\
+    &\int_{bc} \vec{B} \cdot \mathrm{d}\vec{l} =
+    \int_{cd} \vec{B} \cdot \mathrm{d}\vec{l} =
+    \int_{da} \vec{B} \cdot \mathrm{d}\vec{l} = 0
+    \end{aligned}
+    \right.
+    \Rightarrow
+    \oint_L\vec{B}\mathrm{d}\vec{l}
+    = \mu_0 I (n\, \overline{ab})
+    \Rightarrow
+    \boxed{
+    B = \mu_0 n I
+    }
+    $$
 
-可以发现，长直密螺线管内可视作均匀磁场
+    可以发现，长直密螺线管内可视作均匀磁场
 
 ---
 
@@ -683,57 +683,57 @@ $$
 
 如上图所示， **设螺线环轴线半径为 $R$，环上均匀密绕 $N$ 匝线圈，通有电流 $I$，求磁场分布情况**
 
-点击看推导过程
+??? note "点击看推导过程"
 
-根据电流分布的对称性，可以判断环内磁感应线为一系列与螺线环中心轴线同心的圆周线。即同一圆周线上各点 $B$ 的大小相等，方向沿圆周切线方向。
+    根据电流分布的对称性，可以判断环内磁感应线为一系列与螺线环中心轴线同心的圆周线。即同一圆周线上各点 $B$ 的大小相等，方向沿圆周切线方向。
 
----
+    ---
 
-**环管内的磁场分布**
+    **环管内的磁场分布**
 
-设环内有一点 $P_1$，过 $P_1$ 点作以 $O$ 点为圆心、半径为 $r$ 的圆周，并将它选作积分回路 $L$ ，根据安培环路定理，则 $B$ 在回路 $L$ 上的环流为
+    设环内有一点 $P_1$，过 $P_1$ 点作以 $O$ 点为圆心、半径为 $r$ 的圆周，并将它选作积分回路 $L$ ，根据安培环路定理，则 $B$ 在回路 $L$ 上的环流为
 
-$$
-\oint_L \vec{B} \cdot \mathrm{d}\vec{l} = 2\pi r B = \mu_0 N I
-\Rightarrow B = \frac{\mu_0 N I}{2\pi r}
-\quad \left( R - \frac{d}{2} < r < R + \frac{d}{2} \right)
-$$
+    $$
+    \oint_L \vec{B} \cdot \mathrm{d}\vec{l} = 2\pi r B = \mu_0 N I
+    \Rightarrow B = \frac{\mu_0 N I}{2\pi r}
+    \quad \left( R - \frac{d}{2} < r < R + \frac{d}{2} \right)
+    $$
 
-当环很细，且 $R$ 很大时，即 $R\gg d$ 时，可以认为 $r\approx R$ ，若令 $n=\dfrac{N}{2\pi R}$，可得环内磁感应强度为
+    当环很细，且 $R$ 很大时，即 $R\gg d$ 时，可以认为 $r\approx R$ ，若令 $n=\dfrac{N}{2\pi R}$，可得环内磁感应强度为
 
-$$
-B = \frac{\mu_0 N I}{2\pi R}
-= \mu_0 n I
-$$
+    $$
+    B = \frac{\mu_0 N I}{2\pi R}
+    = \mu_0 n I
+    $$
 
----
+    ---
 
-**环管外的磁场分布**
+    **环管外的磁场分布**
 
-当满足 $R\gg d$ ，取任一点$P_2$ 过 $P_2$ 作图中所示扇形积分回路 $abcd$（其中弧 $ab$、$cd$ 为圆弧的很小一部分，$bc$、$da$ 为从 $O$ 点发出的射线的一段），$abcd$ 绕行方向符合右手螺旋定则。显然，根据安培环路定理，$B$ 在回路 $abcd$ 上的环流为
+    当满足 $R\gg d$ ，取任一点$P_2$ 过 $P_2$ 作图中所示扇形积分回路 $abcd$（其中弧 $ab$、$cd$ 为圆弧的很小一部分，$bc$、$da$ 为从 $O$ 点发出的射线的一段），$abcd$ 绕行方向符合右手螺旋定则。显然，根据安培环路定理，$B$ 在回路 $abcd$ 上的环流为
 
-$$
-\oint_{abcd} \vec{B} \cdot \mathrm{d}\vec{l}
-= \int_{ab} \vec{B} \cdot \mathrm{d}\vec{l}
-+ \int_{bc} \vec{B} \cdot \mathrm{d}\vec{l}
-+ \int_{cd} \vec{B} \cdot \mathrm{d}\vec{l}
-+ \int_{da} \vec{B} \cdot \mathrm{d}\vec{l} \\
-= B_{ab} \, \overline{ab} + B_{cd} \, \overline{cd}
-$$
+    $$
+    \oint_{abcd} \vec{B} \cdot \mathrm{d}\vec{l}
+    = \int_{ab} \vec{B} \cdot \mathrm{d}\vec{l}
+    + \int_{bc} \vec{B} \cdot \mathrm{d}\vec{l}
+    + \int_{cd} \vec{B} \cdot \mathrm{d}\vec{l}
+    + \int_{da} \vec{B} \cdot \mathrm{d}\vec{l} \\
+    = B_{ab} \, \overline{ab} + B_{cd} \, \overline{cd}
+    $$
 
-此环流应等于回路包围并穿过的电流的 $\mu_0$ 倍，即
+    此环流应等于回路包围并穿过的电流的 $\mu_0$ 倍，即
 
-$$
-B_{ab}\overline{ab}+B_{cd}\overline{cd}=\mu_0n\overline{ab}I
-$$
+    $$
+    B_{ab}\overline{ab}+B_{cd}\overline{cd}=\mu_0n\overline{ab}I
+    $$
 
-又由于 $B_{ab}\overline{ab}=\mu_0n\overline{ab}I$ 那么易得 $P_2$ 处的磁感强度大小为
+    又由于 $B_{ab}\overline{ab}=\mu_0n\overline{ab}I$ 那么易得 $P_2$ 处的磁感强度大小为
 
-$$
-B_{cd}=0
-$$
+    $$
+    B_{cd}=0
+    $$
 
-由此可知 密绕细螺绕环的磁场仅集中在环管内，$B=\mu_0 n I$，且均匀分布；而环管外无磁场
+    由此可知 密绕细螺绕环的磁场仅集中在环管内，$B=\mu_0 n I$，且均匀分布；而环管外无磁场
 
 
 ### 12.5 磁场对电流的作用
@@ -908,11 +908,11 @@ $$
 !!! note
     磁矩的概念重新声明下
 
-有一个平面载流线圈，电流为 $I$ ，线圈面积为 $S$，线圈的总匝数为 $N$，线圈平面法向的单位矢量为 $\vec{e_n}$，得到磁矩 $\vec{m}$ 如下
+    有一个平面载流线圈，电流为 $I$ ，线圈面积为 $S$，线圈的总匝数为 $N$，线圈平面法向的单位矢量为 $\vec{e_n}$，得到磁矩 $\vec{m}$ 如下
 
-$$
-\vec{m} = NIS\vec{e_n}
-$$
+    $$
+    \vec{m} = NIS\vec{e_n}
+    $$
 
 在没有外磁场的时候，每个分子具有的磁矩称为 **分子的固有磁矩** ，用 $\vec{m}$ 来表示。此时每个分子的磁矩取向杂乱无章，所以对外无磁性
 
@@ -948,60 +948,60 @@ $$
 
 **磁化强度 $\vec{M}$** 和 **磁化电流 $I_s$** 也存在一定的关系，推导如下
 
-点击查看推导过程
+??? note "点击查看推导过程"
 
-我们假定一个磁介质棒，截面积为 S ，长为 L，磁化后介质表面的磁化电流密度为 $\vec{j_s}$
+    我们假定一个磁介质棒，截面积为 S ，长为 L，磁化后介质表面的磁化电流密度为 $\vec{j_s}$
 
-则棒内总分子磁矩大小为
+    则棒内总分子磁矩大小为
 
-$$
-\sum{\vec m_{分子}}=\vec{I_s}\cdot S=\vec{j_s}LS
-$$
+    $$
+    \sum{\vec m_{分子}}=\vec{I_s}\cdot S=\vec{j_s}LS
+    $$
 
-从而推导介质内的磁化强度
+    从而推导介质内的磁化强度
 
-$$
-\vec{M}=\dfrac{\sum\vec{m_{分子}}}{\Delta V}=\dfrac{\vec{j_s}LS}{LS}=\vec{j_s}
-$$
+    $$
+    \vec{M}=\dfrac{\sum\vec{m_{分子}}}{\Delta V}=\dfrac{\vec{j_s}LS}{LS}=\vec{j_s}
+    $$
 
-也就是说，当磁化强度的方向与介质表面平行时，磁介质表面磁化电流密度大小等于该处磁化强度的大小
+    也就是说，当磁化强度的方向与介质表面平行时，磁介质表面磁化电流密度大小等于该处磁化强度的大小
 
-如上图所示，我们可以做一个矩形的长方形闭合回路abcd为积分回路L，介质外 $\vec{M}=0$ ，da、bc垂直于 $\vec{M}$ 。所以 $\vec{M}$ 的环流为
+    如上图所示，我们可以做一个矩形的长方形闭合回路abcd为积分回路L，介质外 $\vec{M}=0$ ，da、bc垂直于 $\vec{M}$ 。所以 $\vec{M}$ 的环流为
 
-$$
-\oint_L \vec{M}\cdot\mathrm{d}L=\int_{\overline{ab}}\vec{M}\cdot{d}L=\vec{M}L
-$$
+    $$
+    \oint_L \vec{M}\cdot\mathrm{d}L=\int_{\overline{ab}}\vec{M}\cdot{d}L=\vec{M}L
+    $$
 
-再将 $M=j_s$ 带入上式
+    再将 $M=j_s$ 带入上式
 
-$$
-\oint_L\vec{M}\cdot\mathrm{d}L=j_sL=I_s
-$$
+    $$
+    \oint_L\vec{M}\cdot\mathrm{d}L=j_sL=I_s
+    $$
 
-也就是说，**磁化强度再闭合回路上的环流等于穿过闭合回路所包围面积的磁化面电流的代数和**
+    也就是说，**磁化强度再闭合回路上的环流等于穿过闭合回路所包围面积的磁化面电流的代数和**
 
-$$
-\boxed{\oint_L\vec{M}\cdot\mathrm{d}L=\sum{\vec{I_s}}}
-$$
+    $$
+    \boxed{\oint_L\vec{M}\cdot\mathrm{d}L=\sum{\vec{I_s}}}
+    $$
 
 
 ### 13.2 磁介质中的高斯定理和安培环路定理
 
-先回忆下真空中的高斯定理和安培环路定理
+??? note "先回忆下真空中的高斯定理和安培环路定理"
 
-**磁感应强度对任意一个闭合曲面的磁通量必定等于零**
+    **磁感应强度对任意一个闭合曲面的磁通量必定等于零**
 
-$$
-\boxed{
-\oint_S\vec{B}\cdot\mathrm{d}S=0
-}
-$$
+    $$
+    \boxed{
+    \oint_S\vec{B}\cdot\mathrm{d}S=0
+    }
+    $$
 
-**真空中磁感应强度 $B$ 对于任意一个闭合回路 $L$ 的环流（也就是线积分）等于真空中的磁导率 $\mu_0$ ，与该闭合回路 $L$ 所包围的电流的代数和 $\sum{I_i}$ 之积**
+    **真空中磁感应强度 $B$ 对于任意一个闭合回路 $L$ 的环流（也就是线积分）等于真空中的磁导率 $\mu_0$ ，与该闭合回路 $L$ 所包围的电流的代数和 $\sum{I_i}$ 之积**
 
-$$
-\oint_L\vec{B}\cdot\mathrm{d}\vec{l}=\mu_o\sum{I_i}
-$$
+    $$
+    \oint_L\vec{B}\cdot\mathrm{d}\vec{l}=\mu_o\sum{I_i}
+    $$
 
 **高斯定理**
 
@@ -1093,75 +1093,75 @@ $$
 
 如上图， **一电缆由半径为 $R_1$ 的长直导线和套在外面的内、外半径分别为 $R_2、R_3$ 的同轴导体圆筒组成，其间充满相对磁导率为 $\mu_r$ 的各向同性非铁磁质，电流 $I$ 由半径为 $R_1$ 的中心导体流入纸面，由外面圆筒流出纸面，求磁场分布和紧贴中心导线的磁介质表面的磁化电流**
 
-点击查看推导过程
+??? note "点击查看推导过程"
 
-由于电流分布和磁介质分布的轴对称性，可知磁场分布由轴对称性
+    由于电流分布和磁介质分布的轴对称性，可知磁场分布由轴对称性
 
-选取距轴线距离r为半径的圆为安培环路 $L$ ，取顺时针方向为绕行方向，则有如下推导：
+    选取距轴线距离r为半径的圆为安培环路 $L$ ，取顺时针方向为绕行方向，则有如下推导：
 
-**$r<R_1$** 时
+    **$r<R_1$** 时
 
-$$
-\oint_L\vec{H_1}\cdot\mathrm{d}\vec{l}=2\pi rH_1=\dfrac{I}{\pi R_1^2}\pi r^2 \Rightarrow
-H_1=\dfrac{Ir}{2\pi R_1^2}\\
-\Downarrow \\
-B_1=\mu_1H_1=\dfrac{\mu_0Ir}{2\pi R^2_1}
-$$
+    $$
+    \oint_L\vec{H_1}\cdot\mathrm{d}\vec{l}=2\pi rH_1=\dfrac{I}{\pi R_1^2}\pi r^2 \Rightarrow
+    H_1=\dfrac{Ir}{2\pi R_1^2}\\
+    \Downarrow \\
+    B_1=\mu_1H_1=\dfrac{\mu_0Ir}{2\pi R^2_1}
+    $$
 
-$R_1<r<R_2$ 时:
+    $R_1<r<R_2$ 时:
 
-$$
-\oint_L\vec{H_2}\cdot\mathrm{d}\vec{l}=2\pi rH_2=I \Rightarrow H_2=\dfrac{I}{2\pi r}\\
-\Downarrow \\
-B_2=\mu_2H_2=\dfrac{\mu_0\mu_r I}{2\pi{r}}
-$$
+    $$
+    \oint_L\vec{H_2}\cdot\mathrm{d}\vec{l}=2\pi rH_2=I \Rightarrow H_2=\dfrac{I}{2\pi r}\\
+    \Downarrow \\
+    B_2=\mu_2H_2=\dfrac{\mu_0\mu_r I}{2\pi{r}}
+    $$
 
-$R_2 < r < R_3$ 时：
+    $R_2 < r < R_3$ 时：
 
-$$
-\oint_L\vec{H_3}\cdot\mathrm{d}\vec{l}=2\pi{r}H_3=I-\dfrac{I(r^2-R^2)}{R_3^2-R_2^2}
-\Rightarrow H_3=\dfrac{I}{2\pi{r}}\dfrac{R_3^2-r^2}{R_3^2-R_2^2}
-\\
-\Downarrow
-\\
-B_3 = \mu_3H_3=\dfrac{\mu_0I}{2\pi r}\dfrac{R_3^2-r^2}{R_3^2-R_2^2}
-$$
+    $$
+    \oint_L\vec{H_3}\cdot\mathrm{d}\vec{l}=2\pi{r}H_3=I-\dfrac{I(r^2-R^2)}{R_3^2-R_2^2}
+    \Rightarrow H_3=\dfrac{I}{2\pi{r}}\dfrac{R_3^2-r^2}{R_3^2-R_2^2}
+    \\
+    \Downarrow
+    \\
+    B_3 = \mu_3H_3=\dfrac{\mu_0I}{2\pi r}\dfrac{R_3^2-r^2}{R_3^2-R_2^2}
+    $$
 
-$r   R_3$ 时：
+    $r   R_3$ 时：
 
-$$
-\oint_L\vec{H_4}\cdot\mathrm{d}\vec{l}=2\pi{r}H_4=0
-\Rightarrow
-H_4=0
-\\
-\Downarrow
-\\
-B_4=\mu_4H_4=0
-$$
+    $$
+    \oint_L\vec{H_4}\cdot\mathrm{d}\vec{l}=2\pi{r}H_4=0
+    \Rightarrow
+    H_4=0
+    \\
+    \Downarrow
+    \\
+    B_4=\mu_4H_4=0
+    $$
 
-变化曲线如下图
+    变化曲线如下图
 
-| ![](../../images/image-20251010151848196.png) | ![](../../images/image-20251010151900349.png) |
-| --- | --- |
-|  |  |
+    | ![](../../images/image-20251010151848196.png) | ![](../../images/image-20251010151900349.png) |
+    | --- | --- |
+    |  |  |
 
----
+    ---
 
-此外，为了求出紧贴中心导线的磁介质表面的磁化电流，我们对 $R_1<r<R_2$ 情况下应用 $\vec{B}$ 的安培环路定理式进行求解，如下
+    此外，为了求出紧贴中心导线的磁介质表面的磁化电流，我们对 $R_1<r<R_2$ 情况下应用 $\vec{B}$ 的安培环路定理式进行求解，如下
 
-$$
-\oint_LB_2\cdot\mathrm{d}\vec{l}=2\pi{r}B_2=\mu_0(I+I_s)
-\\
-\Downarrow
-\\
-B_2=\dfrac{\mu_0(I+I_s)}{2\pi{r}}
-$$
+    $$
+    \oint_LB_2\cdot\mathrm{d}\vec{l}=2\pi{r}B_2=\mu_0(I+I_s)
+    \\
+    \Downarrow
+    \\
+    B_2=\dfrac{\mu_0(I+I_s)}{2\pi{r}}
+    $$
 
-再与前式得出的 $B_2=\dfrac{\mu_0\mu_r I}{2\pi{r}}$ 进行对比，可以得出磁化电流为
+    再与前式得出的 $B_2=\dfrac{\mu_0\mu_r I}{2\pi{r}}$ 进行对比，可以得出磁化电流为
 
-$$
-I_s=(\mu_r-1)I
-$$
+    $$
+    I_s=(\mu_r-1)I
+    $$
 
 
 #### 密绕螺绕环内的磁场
@@ -1173,19 +1173,19 @@ $$
 !!! note
     (1) 由有磁介质时的安培环路定理求解，选取以圆环中心为圆心， $r$ 为半径的圆为安培环路 $L$ ，则由磁介质中安培环路定理可知
 
-$$
-\oint_L\vec{H}\cdot\mathrm{d}\vec{l}=2\pi rH=n2\pi{r}I
-$$
+    $$
+    \oint_L\vec{H}\cdot\mathrm{d}\vec{l}=2\pi rH=n2\pi{r}I
+    $$
 
-(2) $B=\mu H$
+    (2) $B=\mu H$
 
-(3)由 $\vec{H}=\dfrac{\vec{B}}{\mu_0}-\vec{M}$ 得
+    (3)由 $\vec{H}=\dfrac{\vec{B}}{\mu_0}-\vec{M}$ 得
 
-$$
-M = \dfrac{B}{\mu_0}-H
-$$
+    $$
+    M = \dfrac{B}{\mu_0}-H
+    $$
 
-(4)$j_s=M$
+    (4)$j_s=M$
 
 
 ### 13.3 铁磁质

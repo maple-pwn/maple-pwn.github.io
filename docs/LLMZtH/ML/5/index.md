@@ -15,7 +15,7 @@
 !!! note
     激活函数常见的是 Sigmoid函数，$sigmoid(x)=\dfrac{1}{1+e^{-x}}$，图像如下
 
-![image-20260210175535141](../../../images/image-20260210175535141.png)
+    ![image-20260210175535141](../../../images/image-20260210175535141.png)
 
 将许多这样的神经元按一定层次结构连接起来，就得到了神经网络
 
@@ -100,135 +100,135 @@ $$
 !!! note
     1️⃣ 基本思想：梯度下降
 
-BP 算法基于 **梯度下降（gradient descent）策略，沿着误差函数对参数的负梯度方向** 更新权重。
+    BP 算法基于 **梯度下降（gradient descent）策略，沿着误差函数对参数的负梯度方向** 更新权重。
 
-对于第 $k$ 个样本的误差 $E_k$ ，学习率为 $\eta$ ，权重 $w_{hj}$ 的更新规则为：
+    对于第 $k$ 个样本的误差 $E_k$ ，学习率为 $\eta$ ，权重 $w_{hj}$ 的更新规则为：
 
-$$
-\Delta w_{hj}=-\eta\dfrac{\partial E_k}{\partial w_{hj}}\tag{5.6}
-$$
+    $$
+    \Delta w_{hj}=-\eta\dfrac{\partial E_k}{\partial w_{hj}}\tag{5.6}
+    $$
 
----
+    ---
 
-2️⃣ 链式法则
+    2️⃣ 链式法则
 
-权重 $w_{hj}$ 的变化路径为：
+    权重 $w_{hj}$ 的变化路径为：
 
-$$
-w_{hj}\rightarrow\beta_j\rightarrow\hat y^k_j\rightarrow E_k
-$$
+    $$
+    w_{hj}\rightarrow\beta_j\rightarrow\hat y^k_j\rightarrow E_k
+    $$
 
-那么根据链式法则可以得到：
+    那么根据链式法则可以得到：
 
-$$
-\dfrac{\partial E_k}{\partial w_{hj}}=\dfrac{\partial E_k}{\partial \hat y_{jk}}
-\cdot\dfrac{\partial \hat y_j^k}{\partial \beta_j}
-\cdot\dfrac{\partial \beta_j}{\partial w_{hj}}
-\tag{5.7}
-$$
+    $$
+    \dfrac{\partial E_k}{\partial w_{hj}}=\dfrac{\partial E_k}{\partial \hat y_{jk}}
+    \cdot\dfrac{\partial \hat y_j^k}{\partial \beta_j}
+    \cdot\dfrac{\partial \beta_j}{\partial w_{hj}}
+    \tag{5.7}
+    $$
 
----
+    ---
 
-3️⃣ 各项偏导数计算
+    3️⃣ 各项偏导数计算
 
-**(1) 加权输入项**
+    **(1) 加权输入项**
 
-根据定义 $\beta_j=\displaystyle\sum_h w_{hj}b_h-\theta_j$，因此可得
+    根据定义 $\beta_j=\displaystyle\sum_h w_{hj}b_h-\theta_j$，因此可得
 
-$$
-\dfrac{\partial \beta_j}{\partial w_{hj}}=b_h\tag{5.8}
-$$
+    $$
+    \dfrac{\partial \beta_j}{\partial w_{hj}}=b_h\tag{5.8}
+    $$
 
-**(2) 激活函数性质**
+    **(2) 激活函数性质**
 
-Sigmoid 函数有性质如下
+    Sigmoid 函数有性质如下
 
-$$
-f'(x)=f(x)(1-f(x))\tag{5.9}
-$$
+    $$
+    f'(x)=f(x)(1-f(x))\tag{5.9}
+    $$
 
-**(3) 输出误差项**
+    **(3) 输出误差项**
 
-由误差函数(5.4)和输出定义(5.3)，我们可以定义输出层误差信号：
+    由误差函数(5.4)和输出定义(5.3)，我们可以定义输出层误差信号：
 
-$$
-g_j=-\dfrac{\partial E_k}{\partial \hat y_j^k}\dfrac{\partial \hat y_j^k}{\partial \beta_j}
-$$
+    $$
+    g_j=-\dfrac{\partial E_k}{\partial \hat y_j^k}\dfrac{\partial \hat y_j^k}{\partial \beta_j}
+    $$
 
-带入得到
+    带入得到
 
-$$
-\begin{align}
-g_j&=-(\hat y_j^k-y_j^k)f'(\beta_j-\theta_j)\\
-&=\hat y_j^k(1-\hat y_j^k)(y_j^k-\hat y_j^k)
-\tag{5.10}
-\end{align}
-$$
+    $$
+    \begin{align}
+    g_j&=-(\hat y_j^k-y_j^k)f'(\beta_j-\theta_j)\\
+    &=\hat y_j^k(1-\hat y_j^k)(y_j^k-\hat y_j^k)
+    \tag{5.10}
+    \end{align}
+    $$
 
-> 这里 $g_j$ 其实是将式子(5.7)链式法则提取出来前两项，没有特别含义
+    > 这里 $g_j$ 其实是将式子(5.7)链式法则提取出来前两项，没有特别含义
 
-**(4) 输出层权重更新公式**
+    **(4) 输出层权重更新公式**
 
-将式子(5.10)(5.8)带入(5.7)，再代入(5.6)，得到
+    将式子(5.10)(5.8)带入(5.7)，再代入(5.6)，得到
 
-$$
-\boxed{\Delta w_{hj}=\eta g_jb_h}\tag{5.11}
-$$
+    $$
+    \boxed{\Delta w_{hj}=\eta g_jb_h}\tag{5.11}
+    $$
 
----
+    ---
 
-5️⃣ 其他参数的更新
+    5️⃣ 其他参数的更新
 
-**输出层阈值**：
+    **输出层阈值**：
 
-$$
-\Delta \theta_j=-\eta g_j\tag{5.12}
-$$
+    $$
+    \Delta \theta_j=-\eta g_j\tag{5.12}
+    $$
 
-**隐层权重**：
+    **隐层权重**：
 
-$$
-\Delta v_{ih}=\eta e_hx_i\tag{5.13}
-$$
+    $$
+    \Delta v_{ih}=\eta e_hx_i\tag{5.13}
+    $$
 
-**隐层阈值**:
+    **隐层阈值**:
 
-$$
-\Delta \gamma_h=-\eta e_h \tag{5.14}
-$$
+    $$
+    \Delta \gamma_h=-\eta e_h \tag{5.14}
+    $$
 
-**$e_h$ 为隐层神经元的误差信号**，计算如下：
+    **$e_h$ 为隐层神经元的误差信号**，计算如下：
 
-$$
-\begin{align}
-e_h
-&=
--
-\frac{\partial E_k}{\partial b_h}
-\frac{\partial b_h}{\partial \alpha_h}
-\\
-&=
--
-\sum_{j=1}^{\ell}
-\frac{\partial E_k}{\partial \beta_j}
-\frac{\partial \beta_j}{\partial b_h}
-f'(\alpha_h-\gamma_h)
-\\
-&=
-\sum_{j=1}^{\ell}
-w_{hj}\, g_j \, f'(\alpha_h-\gamma_h)
-\\
-&=
-b_h(1-b_h)
-\sum_{j=1}^{\ell}
-w_{hj}\, g_j .
-\tag{5.15}
-\end{align}
-$$
+    $$
+    \begin{align}
+    e_h
+    &=
+    -
+    \frac{\partial E_k}{\partial b_h}
+    \frac{\partial b_h}{\partial \alpha_h}
+    \\
+    &=
+    -
+    \sum_{j=1}^{\ell}
+    \frac{\partial E_k}{\partial \beta_j}
+    \frac{\partial \beta_j}{\partial b_h}
+    f'(\alpha_h-\gamma_h)
+    \\
+    &=
+    \sum_{j=1}^{\ell}
+    w_{hj}\, g_j \, f'(\alpha_h-\gamma_h)
+    \\
+    &=
+    b_h(1-b_h)
+    \sum_{j=1}^{\ell}
+    w_{hj}\, g_j .
+    \tag{5.15}
+    \end{align}
+    $$
 
-> $e_h$ 表示对隐层神经元 $h$ 的加权输入 $\alpha_h$ 的负梯度，即 $e_h=\dfrac{\partial E_k}{\partial \alpha_h}$，然后链式法则展开
->
-> 学习率 $\eta\in(0,1)$ 控制着算法每一轮迭代中的更新步长，若太大则容易振荡，太小则收敛速度过慢。
+    > $e_h$ 表示对隐层神经元 $h$ 的加权输入 $\alpha_h$ 的负梯度，即 $e_h=\dfrac{\partial E_k}{\partial \alpha_h}$，然后链式法则展开
+    >
+    > 学习率 $\eta\in(0,1)$ 控制着算法每一轮迭代中的更新步长，若太大则容易振荡，太小则收敛速度过慢。
 
 核心算法如下：
 
@@ -259,7 +259,7 @@ $$
 !!! note
     无监督逐层训练的主要思想是：每次训练一层隐节点，训练时将上一层隐节点的输出作为输入，而本层隐节点的输出作为下一层隐节点的输入，这称为 **预训练**
 
-在预训练全部完成后，对整个网络进行 **微调训练**
+    在预训练全部完成后，对整个网络进行 **微调训练**
 
 实际上，”预训练+微调“的做法可以视为将大量参数分组，对每组先找到局部看起来比较好的设置，然后再基于这些局部较优的结果联合起来进行全局寻优
 
@@ -270,8 +270,8 @@ $$
 !!! tip
     从另一个角度来理解深度学习的话，很多算法均采用隐层堆叠、每层对上一层的输出进行处理的机制
 
-可以看作是在对输入信号进行逐层加工，从而把初始的、与输出目标之间联系不太密切的输入表示，转化成与输出目标联系更加密切的表示、使得原来仅基于最后一层输出映射难以完成的任务成为可能
+    可以看作是在对输入信号进行逐层加工，从而把初始的、与输出目标之间联系不太密切的输入表示，转化成与输出目标联系更加密切的表示、使得原来仅基于最后一层输出映射难以完成的任务成为可能
 
-换句话说：通过多层处理，将初始的“低层”特征表示转化为“高层”特征表示后，用“简单模型”完成复杂的分类等学习任务
+    换句话说：通过多层处理，将初始的“低层”特征表示转化为“高层”特征表示后，用“简单模型”完成复杂的分类等学习任务
 
-> 抽象层是计算机的伟大概念
+    > 抽象层是计算机的伟大概念

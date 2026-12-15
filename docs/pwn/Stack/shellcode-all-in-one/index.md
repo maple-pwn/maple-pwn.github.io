@@ -89,7 +89,7 @@ WTYH39Yj3TYfi9WmWZj8TYfi9JBWAXjKTYfi9kCWAYjCTYfi93iWAZjrTYfi9h10t830T840T880T890
 
 ### 字符限制shellcode
 
-一般会出现过滤掉某些特定字符，这时候可以用\*\*自改变shellcode\*\*或者\*\*某些纯字母的shellcode\*\*
+一般会出现过滤掉某些特定字符，这时候可以用**自改变shellcode**或者**某些纯字母的shellcode**
 
 纯字母（这里用的是[V3rdant的shellcode](https://v3rdant.cn/Pwn.Stack-Overflow-Overview/#shellcode%E7%9A%84%E4%B9%A6%E5%86%99)）
 
@@ -307,7 +307,7 @@ payload = shellcode+b'/bin/sh\x00'
 
 ### 字符限制
 
-一般是\*\*坏字符（\x00)**,\*\*syscall过滤（\x05\x0f)**,**可见字符**
+一般是**坏字符（\x00)**,**syscall过滤（\x05\x0f)**,**可见字符**
 
 可见字符前面已经说过了，利用alpha3和ae64进行编码，这边优劣如下
 

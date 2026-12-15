@@ -3,15 +3,15 @@
 !!! note
     支持向量机(SVM)是一种常用的 **监督学习模型**，主要用于分类和回归问题。
 
-> 之前介绍过，监督学习模型就是通过已有的标注数据来训练模型，以便在未来对未见过的数据进行预测或分类
+    > 之前介绍过，监督学习模型就是通过已有的标注数据来训练模型，以便在未来对未见过的数据进行预测或分类
 
-它的基本目标是 **找到一个最佳的决策边界（或者说超平面）**，使得不同类别的数据点被尽可能清晰地区分开来。
+    它的基本目标是 **找到一个最佳的决策边界（或者说超平面）**，使得不同类别的数据点被尽可能清晰地区分开来。
 
-具体来说，SVM可以通过以下几个方面来进行解释：
+    具体来说，SVM可以通过以下几个方面来进行解释：
 
-1. **分类问题**：SVM通常用于分类问题，尤其是当数据可以通过一个平面或超平面分隔成不同类别时。它的目标是寻找一个最佳超平面，最大化类别之间的间隔，确保不同类别的样本距离该超平面的距离尽可能远，从而提高分类的准确性和泛化能力
-2. **回归问题**：SVM应用于回归问题称为支持向量回归（SVR）。在回归任务中，SVM通过寻找一个平面，使得大部分数据点都位于该平面附近，但对于噪声数据的敏感度比较低
-3. **核函数的使用**：SVM能够通过使用核函数将数据映射到更高维的空间，从而使得原本线性不可分的数据变得线性可分。这使得SVM在处理复杂的、非线性可分的数据时也能取得很好的效果
+    1. **分类问题**：SVM通常用于分类问题，尤其是当数据可以通过一个平面或超平面分隔成不同类别时。它的目标是寻找一个最佳超平面，最大化类别之间的间隔，确保不同类别的样本距离该超平面的距离尽可能远，从而提高分类的准确性和泛化能力
+    2. **回归问题**：SVM应用于回归问题称为支持向量回归（SVR）。在回归任务中，SVM通过寻找一个平面，使得大部分数据点都位于该平面附近，但对于噪声数据的敏感度比较低
+    3. **核函数的使用**：SVM能够通过使用核函数将数据映射到更高维的空间，从而使得原本线性不可分的数据变得线性可分。这使得SVM在处理复杂的、非线性可分的数据时也能取得很好的效果
 
 在样本空间中，划分超平面可通过如下线性方程来描述：
 
@@ -104,87 +104,87 @@ $$
 !!! note
     **求对偶问题**
 
-对式(6.6)的每条约束添加拉格朗日乘子 $\alpha_i\ge 0$ ，则该问题的拉格朗日函数可以写为
+    对式(6.6)的每条约束添加拉格朗日乘子 $\alpha_i\ge 0$ ，则该问题的拉格朗日函数可以写为
 
-$$
-L(\boldsymbol{w}, b, \boldsymbol{\alpha}) = \frac{1}{2} \|\boldsymbol{w}\|^2 + \sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right)\tag{6.8}
-$$
+    $$
+    L(\boldsymbol{w}, b, \boldsymbol{\alpha}) = \frac{1}{2} \|\boldsymbol{w}\|^2 + \sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right)\tag{6.8}
+    $$
 
-其中，$\boldsymbol{\alpha}=(\alpha_1;\alpha_2;\dots;\alpha_m)$ 令 $L(\boldsymbol{w},b,\boldsymbol{\alpha})$ 对 $\boldsymbol{w}$ 和 b 的偏导为0可得
+    其中，$\boldsymbol{\alpha}=(\alpha_1;\alpha_2;\dots;\alpha_m)$ 令 $L(\boldsymbol{w},b,\boldsymbol{\alpha})$ 对 $\boldsymbol{w}$ 和 b 的偏导为0可得
 
-$$
-\begin{align}
-\boldsymbol{w}=\sum_{i=1}^{m}\alpha_iy_i\boldsymbol{x_i}\tag{6.9}\\
-0=\sum_{i=1}^{m}\alpha_iy_i\tag{6.10}
-\end{align}
-$$
+    $$
+    \begin{align}
+    \boldsymbol{w}=\sum_{i=1}^{m}\alpha_iy_i\boldsymbol{x_i}\tag{6.9}\\
+    0=\sum_{i=1}^{m}\alpha_iy_i\tag{6.10}
+    \end{align}
+    $$
 
-!!! tip
-    偏导计算过程
+    ??? tip
+        偏导计算过程
 
-**对 $\boldsymbol{w}$ 求偏导数：**
+        **对 $\boldsymbol{w}$ 求偏导数：**
 
-1. 目标函数部分：$\frac{1}{2} \|\boldsymbol{w}\|^2 = \frac{1}{2} \sum_{i=1}^n w_i^2$ 对 $\boldsymbol{w}$ 求偏导得到 $\boldsymbol{w}$。
+        1. 目标函数部分：$\frac{1}{2} \|\boldsymbol{w}\|^2 = \frac{1}{2} \sum_{i=1}^n w_i^2$ 对 $\boldsymbol{w}$ 求偏导得到 $\boldsymbol{w}$。
 
-$$
-\frac{\partial}{\partial \boldsymbol{w}} \left( \frac{1}{2} \|\boldsymbol{w}\|^2 \right) = \boldsymbol{w}
-$$
+        $$
+        \frac{\partial}{\partial \boldsymbol{w}} \left( \frac{1}{2} \|\boldsymbol{w}\|^2 \right) = \boldsymbol{w}
+        $$
 
-1. 第二项是约束项：$\sum_{i=1}^{m} \alpha_i \left( 1 - y_i  (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right)$，对 $\boldsymbol{w}$ 求偏导：
+        1. 第二项是约束项：$\sum_{i=1}^{m} \alpha_i \left( 1 - y_i  (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right)$，对 $\boldsymbol{w}$ 求偏导：
 
-$$
-\frac{\partial}{\partial \boldsymbol{w}} \left( \sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right) \right) = - \sum_{i=1}^{m} \alpha_i y_i \boldsymbol{x}_i
-$$
+        $$
+        \frac{\partial}{\partial \boldsymbol{w}} \left( \sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right) \right) = - \sum_{i=1}^{m} \alpha_i y_i \boldsymbol{x}_i
+        $$
 
-将两部分相加，得到对 $\boldsymbol{w}$ 的总偏导数：
+        将两部分相加，得到对 $\boldsymbol{w}$ 的总偏导数：
 
-$$
-\frac{\partial L}{\partial \boldsymbol{w}} = \boldsymbol{w} - \sum_{i=1}^{m} \alpha_i y_i \boldsymbol{x}_i
-$$
+        $$
+        \frac{\partial L}{\partial \boldsymbol{w}} = \boldsymbol{w} - \sum_{i=1}^{m} \alpha_i y_i \boldsymbol{x}_i
+        $$
 
-为了找到极值点，我们将其设为零：
+        为了找到极值点，我们将其设为零：
 
-$$
-\boldsymbol{w} = \sum_{i=1}^{m} \alpha_i y_i \boldsymbol{x}_i \tag{6.9}
-$$
+        $$
+        \boldsymbol{w} = \sum_{i=1}^{m} \alpha_i y_i \boldsymbol{x}_i \tag{6.9}
+        $$
 
-**对 $b$ 求偏导数：**
+        **对 $b$ 求偏导数：**
 
-1. 目标函数部分：$frac{1}{2} \|\boldsymbol{w}\|^2$ 与 $b$ 无关，所以它的偏导数是 0。
-2. 第二项：对 $\sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right)$ 关于 $ b $ 求偏导：
+        1. 目标函数部分：$frac{1}{2} \|\boldsymbol{w}\|^2$ 与 $b$ 无关，所以它的偏导数是 0。
+        2. 第二项：对 $\sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right)$ 关于 $ b $ 求偏导：
 
-$$
-\frac{\partial}{\partial b} \left( \sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right) \right) = - \sum_{i=1}^{m} \alpha_i y_i
-$$
+        $$
+        \frac{\partial}{\partial b} \left( \sum_{i=1}^{m} \alpha_i \left( 1 - y_i (\boldsymbol{w}^T \boldsymbol{x}_i + b) \right) \right) = - \sum_{i=1}^{m} \alpha_i y_i
+        $$
 
-将结果设为零，得到：
+        将结果设为零，得到：
 
-$$
-0 = \sum_{i=1}^{m} \alpha_i y_i \tag{6.10}
-$$
+        $$
+        0 = \sum_{i=1}^{m} \alpha_i y_i \tag{6.10}
+        $$
 
-然后将式(6.9)带入(6.8)，可以消去 $\boldsymbol{w}$ 和 $b$ ，再考虑式(6.10)的约束条件，就可以得到式(6.6)的对偶问题
+    然后将式(6.9)带入(6.8)，可以消去 $\boldsymbol{w}$ 和 $b$ ，再考虑式(6.10)的约束条件，就可以得到式(6.6)的对偶问题
 
-$$
-\begin{align}
-\max_{\boldsymbol{\alpha}} \quad &\sum_{i=1}^{m} \alpha_i - \frac{1}{2} \sum_{i=1}^{m} \sum_{j=1}^{m} \alpha_i \alpha_j y_i y_j \boldsymbol{x}_i^T \boldsymbol{x}_j \tag{6.11}
-\\
-\text{s.t.} \quad &\sum_{i=1}^{m} \alpha_i y_i = 0, \quad
-\\
-&\alpha_i \geq 0, \quad i = 1, 2, \dots, m.
-\end{align}
-$$
+    $$
+    \begin{align}
+    \max_{\boldsymbol{\alpha}} \quad &\sum_{i=1}^{m} \alpha_i - \frac{1}{2} \sum_{i=1}^{m} \sum_{j=1}^{m} \alpha_i \alpha_j y_i y_j \boldsymbol{x}_i^T \boldsymbol{x}_j \tag{6.11}
+    \\
+    \text{s.t.} \quad &\sum_{i=1}^{m} \alpha_i y_i = 0, \quad
+    \\
+    &\alpha_i \geq 0, \quad i = 1, 2, \dots, m.
+    \end{align}
+    $$
 
-解出 $\boldsymbol{\alpha}$ 后，求出 $\boldsymbol{w}$ 和 b 即可得到模型
+    解出 $\boldsymbol{\alpha}$ 后，求出 $\boldsymbol{w}$ 和 b 即可得到模型
 
-$$
-\begin{align}
-f(\boldsymbol{x})&=\boldsymbol{w^T}+b\\
-&=\sum_{i=1}^{m}\alpha_iy_i\boldsymbol{x^T}\boldsymbol{x}+b\tag{6.12}
-\end{align}
-$$
+    $$
+    \begin{align}
+    f(\boldsymbol{x})&=\boldsymbol{w^T}+b\\
+    &=\sum_{i=1}^{m}\alpha_iy_i\boldsymbol{x^T}\boldsymbol{x}+b\tag{6.12}
+    \end{align}
+    $$
 
-式(6.11)中解出的 $\alpha_i$ 就是式(6.8)中的拉格朗日乘子，它恰好对应着训练样本 $(\boldsymbol{x_i},y_i)$
+    式(6.11)中解出的 $\alpha_i$ 就是式(6.8)中的拉格朗日乘子，它恰好对应着训练样本 $(\boldsymbol{x_i},y_i)$
 
 由于式(6.6)有不等式约束，所以上述过程需要满足 KKT 条件，即要求如下
 
@@ -202,71 +202,71 @@ $$
 !!! note
     **求解式(6.11)**
 
-若采用二次规划算法来求解此问题，会产生非常大得开销。于是人们根据问题本身的特性开发一些高效算法，书中主要介绍的是SMO算法，其基本思路是逐步优化两个拉格朗日乘子来简化问题
+    若采用二次规划算法来求解此问题，会产生非常大得开销。于是人们根据问题本身的特性开发一些高效算法，书中主要介绍的是SMO算法，其基本思路是逐步优化两个拉格朗日乘子来简化问题
 
-SMO每次选择两个变量 $(\alpha_i,\alpha_j)$ 并固定其它参数，这样，在参数初始化后，SMO不断执行如下两个步骤直至收敛：
+    SMO每次选择两个变量 $(\alpha_i,\alpha_j)$ 并固定其它参数，这样，在参数初始化后，SMO不断执行如下两个步骤直至收敛：
 
-- 选取一对需要更新的变量 $(\alpha_i,\alpha_j)$
-- 固定除了 $(\alpha_i,\alpha_j)$ 以外的参数，求解式(6.11)获得更新后的 $(\alpha_i,\alpha_j)$
+    - 选取一对需要更新的变量 $(\alpha_i,\alpha_j)$
+    - 固定除了 $(\alpha_i,\alpha_j)$ 以外的参数，求解式(6.11)获得更新后的 $(\alpha_i,\alpha_j)$
 
-由于只需选取的 $\alpha_i$ 和 $\alpha_j$ 中有一个不满足KKT条件，目标函数就会在迭代后减小。那么违反KKT条件程度越大，变量更新后可能导致的目标函数值减幅越大。
+    由于只需选取的 $\alpha_i$ 和 $\alpha_j$ 中有一个不满足KKT条件，目标函数就会在迭代后减小。那么违反KKT条件程度越大，变量更新后可能导致的目标函数值减幅越大。
 
-于是，SMO先选取违背KKT条件程度最大的变量；第二个变量应选择一个使目标函数值减小最快的变量，不过由于各个变量进行比较的复杂度比较高，因此SMO采用了一个启发式：使选取的两变量所对应样本之间的间隔最大。
+    于是，SMO先选取违背KKT条件程度最大的变量；第二个变量应选择一个使目标函数值减小最快的变量，不过由于各个变量进行比较的复杂度比较高，因此SMO采用了一个启发式：使选取的两变量所对应样本之间的间隔最大。
 
-那么，在仅考虑两个参数的时候，式(6.11)中的约束可以化为
+    那么，在仅考虑两个参数的时候，式(6.11)中的约束可以化为
 
-$$
-\alpha_i + \alpha_j y_i y_j \geq 0, \quad \alpha_i \geq 0, \quad \alpha_j \geq 0, \tag{6.14}
-$$
+    $$
+    \alpha_i + \alpha_j y_i y_j \geq 0, \quad \alpha_i \geq 0, \quad \alpha_j \geq 0, \tag{6.14}
+    $$
 
-其中
+    其中
 
-$$
-c = \sum_{k \neq i,j} \alpha_k y_k, \tag{6.15}
-$$
+    $$
+    c = \sum_{k \neq i,j} \alpha_k y_k, \tag{6.15}
+    $$
 
-> 这是目标函数的优化方式，式(6.15)表示计算常数c，它是从剩余的所有 $\alpha_k$ 中加权得到的和，$k$ 的范围式除了 $i$ 和 $j$ 之外的所有拉格朗日乘子。具体来说：
->
-> - 在SMO算法中，每次选择两个变量 $\alpha_i$ 和 $\alpha_j$ 来进行优化，常数 c 代表了剩余的所有其它拉格朗日乘子 $\alpha_k$ 的加权和
-> - 通过计算c，我们能保持整体的平衡，确保优化过程中的目标函数可以正确调整
->
-> 这个公式本质上是通过累计所有其它变量的影响，来帮助调整和优化目标函数
+    > 这是目标函数的优化方式，式(6.15)表示计算常数c，它是从剩余的所有 $\alpha_k$ 中加权得到的和，$k$ 的范围式除了 $i$ 和 $j$ 之外的所有拉格朗日乘子。具体来说：
+    >
+    > - 在SMO算法中，每次选择两个变量 $\alpha_i$ 和 $\alpha_j$ 来进行优化，常数 c 代表了剩余的所有其它拉格朗日乘子 $\alpha_k$ 的加权和
+    > - 通过计算c，我们能保持整体的平衡，确保优化过程中的目标函数可以正确调整
+    >
+    > 这个公式本质上是通过累计所有其它变量的影响，来帮助调整和优化目标函数
 
-是让 $\displaystyle\sum_{i=1}^{m}\alpha_iy_i=0$ 成立的常数，用
+    是让 $\displaystyle\sum_{i=1}^{m}\alpha_iy_i=0$ 成立的常数，用
 
-$$
-\alpha_iy_i+\alpha_jy_j=c\tag{6.16}
-$$
+    $$
+    \alpha_iy_i+\alpha_jy_j=c\tag{6.16}
+    $$
 
-消去式(6.11)中的变量 $\alpha_j$ ，则得到一个关于 $\alpha_i$ 的单变量二次规划问题，仅有的约束是 $\alpha_i\ge0$。不难发现,这样的二次规划问题具有闭式解,于是不必调用数值优化算法即可高效地计算出更新后的 $\alpha_i$ 和 $\alpha_j$
+    消去式(6.11)中的变量 $\alpha_j$ ，则得到一个关于 $\alpha_i$ 的单变量二次规划问题，仅有的约束是 $\alpha_i\ge0$。不难发现,这样的二次规划问题具有闭式解,于是不必调用数值优化算法即可高效地计算出更新后的 $\alpha_i$ 和 $\alpha_j$
 
-> 这个公式表示了SMO中两个拉格朗日乘子之间的约束关系。含义为：
->
-> - 在每次优化过程中，SMO会选择两个乘子 $\alpha_i$ 和 $\alpha_j$ 来进行更新。这两个拉格朗日乘子的和必须满足某种关系，其中 $y_i$ 和 $y_j$ 是它们所对应的标签
-> - 因为我们希望使目标函数变化最大化，所以要求这两个变量在更新时保持某种平衡。公式(6.16)保持了这个平衡
+    > 这个公式表示了SMO中两个拉格朗日乘子之间的约束关系。含义为：
+    >
+    > - 在每次优化过程中，SMO会选择两个乘子 $\alpha_i$ 和 $\alpha_j$ 来进行更新。这两个拉格朗日乘子的和必须满足某种关系，其中 $y_i$ 和 $y_j$ 是它们所对应的标签
+    > - 因为我们希望使目标函数变化最大化，所以要求这两个变量在更新时保持某种平衡。公式(6.16)保持了这个平衡
 
 !!! note
     **求解偏置项**
 
-对于任意支持向量 $(\boldsymbol{x_s},y_s)$ ，都有 $y_sf(\boldsymbol{x_s})=1$，也就是：
+    对于任意支持向量 $(\boldsymbol{x_s},y_s)$ ，都有 $y_sf(\boldsymbol{x_s})=1$，也就是：
 
-$$
-y\_s\left(\sum\_{i \in S} \alpha\_i y\_i x\_i^T x\_s + b \right)= 1\tag{6.17}
-$$
+    $$
+    y\_s\left(\sum\_{i \in S} \alpha\_i y\_i x\_i^T x\_s + b \right)= 1\tag{6.17}
+    $$
 
-> 这个式子表示在SMO优化过程中，支持向量满足的条件，具体含义如下：
->
-> - S 是支持向量的集合，即支持向量是哪些对SVM决策边界有影响的样本
-> - $\alpha_i$ 是与支持向量 $\boldsymbol{x_i}$ 相关的拉格朗日乘子，$y_i$ 是支持向量的标签
-> - $x_s$ 是当前选定的支持向量，而 $x_i$ 是所有支持向量中的一个
->
-> 公式表示了在优化过程中，所有支持向量的加权和与偏置项 $b$ 的和 **一定** 为1。这个约束条件确保了决策函数处于正确的位置，且支持向量对决策边界的贡献是平衡的
+    > 这个式子表示在SMO优化过程中，支持向量满足的条件，具体含义如下：
+    >
+    > - S 是支持向量的集合，即支持向量是哪些对SVM决策边界有影响的样本
+    > - $\alpha_i$ 是与支持向量 $\boldsymbol{x_i}$ 相关的拉格朗日乘子，$y_i$ 是支持向量的标签
+    > - $x_s$ 是当前选定的支持向量，而 $x_i$ 是所有支持向量中的一个
+    >
+    > 公式表示了在优化过程中，所有支持向量的加权和与偏置项 $b$ 的和 **一定** 为1。这个约束条件确保了决策函数处于正确的位置，且支持向量对决策边界的贡献是平衡的
 
-现实中采用所有支持向量求解的平均值来获得b，以得到更好的鲁棒性
+    现实中采用所有支持向量求解的平均值来获得b，以得到更好的鲁棒性
 
-$$
-b = \frac{1}{|S|} \sum\_{s \in S} \left( y\_s - \sum\_{i \in S} \alpha\_i y\_i x\_i^T x\_s \right)\tag{6.18}
-$$
+    $$
+    b = \frac{1}{|S|} \sum\_{s \in S} \left( y\_s - \sum\_{i \in S} \alpha\_i y\_i x\_i^T x\_s \right)\tag{6.18}
+    $$
 
 
 ### 核函数
@@ -339,141 +339,141 @@ $$
 !!! note
     **定理 6.1** (核函数) 令 $\mathcal{X}$ 为输入空间，$\kappa(\cdot, \cdot)$ 是定义在 $\mathcal{X} \times \mathcal{X}$ 上的对称函数，则该核函数当且仅当对于任意数据 $D = \{x_1, x_2, \dots, x_m\}$，"核矩阵" (kernel matrix) $K$ 总是半正定的：
 
-$$
-K = \begin{bmatrix}
-\kappa(x_1, x_1) & \cdots & \kappa(x_1, x_j) & \cdots & \kappa(x_1, x_m) \\
-\vdots & \ddots & \vdots & \ddots & \vdots \\
-\kappa(x_i, x_1) & \cdots & \kappa(x_i, x_j) & \cdots & \kappa(x_i, x_m) \\
-\vdots & \ddots & \vdots & \ddots & \vdots \\
-\kappa(x_m, x_1) & \cdots & \kappa(x_m, x_j) & \cdots & \kappa(x_m, x_m)
-\end{bmatrix}
-$$
+    $$
+    K = \begin{bmatrix}
+    \kappa(x_1, x_1) & \cdots & \kappa(x_1, x_j) & \cdots & \kappa(x_1, x_m) \\
+    \vdots & \ddots & \vdots & \ddots & \vdots \\
+    \kappa(x_i, x_1) & \cdots & \kappa(x_i, x_j) & \cdots & \kappa(x_i, x_m) \\
+    \vdots & \ddots & \vdots & \ddots & \vdots \\
+    \kappa(x_m, x_1) & \cdots & \kappa(x_m, x_j) & \cdots & \kappa(x_m, x_m)
+    \end{bmatrix}
+    $$
 
 定理表示：只要有一个对称函数所对应的核矩阵半正定，它就能作为核函数使用
 
-实现代码
+??? note "实现代码"
 
 
-```python
-import numpy as np
+    ```python
+    import numpy as np
 
-class SMO:
-    def __init__(self, C=1.0, tolerance=0.001, max_iter=100):
-        self.C = C  # 惩罚参数
-        self.tolerance = tolerance  # 精度
-        self.max_iter = max_iter  # 最大迭代次数
+    class SMO:
+        def __init__(self, C=1.0, tolerance=0.001, max_iter=100):
+            self.C = C  # 惩罚参数
+            self.tolerance = tolerance  # 精度
+            self.max_iter = max_iter  # 最大迭代次数
 
-    def fit(self, X, y):
-        # 样本数量和特征数
-        m, n = X.shape
-        self.X = X
-        self.y = y
-        self.alphas = np.zeros(m)  # 初始化拉格朗日乘子α
-        self.b = 0  # 初始化偏置b
-        self.errors = np.zeros(m)  # 误差缓存
+        def fit(self, X, y):
+            # 样本数量和特征数
+            m, n = X.shape
+            self.X = X
+            self.y = y
+            self.alphas = np.zeros(m)  # 初始化拉格朗日乘子α
+            self.b = 0  # 初始化偏置b
+            self.errors = np.zeros(m)  # 误差缓存
 
-        # 训练过程
-        iteration = 0
-        while iteration < self.max_iter:
-            alpha_pairs_changed = 0
-            for i in range(m):
-                # 计算预测值
-                Ei = self._calculate_error(i)
-                if (self.y[i] * Ei < -self.tolerance and self.alphas[i] < self.C) or (self.y[i] * Ei      self.tolerance and self.alphas[i]      0):
-                    j = self._select_j(i, m)
-                    Ej = self._calculate_error(j)
-                    alpha_i_old = self.alphas[i]
-                    alpha_j_old = self.alphas[j]
+            # 训练过程
+            iteration = 0
+            while iteration < self.max_iter:
+                alpha_pairs_changed = 0
+                for i in range(m):
+                    # 计算预测值
+                    Ei = self._calculate_error(i)
+                    if (self.y[i] * Ei < -self.tolerance and self.alphas[i] < self.C) or (self.y[i] * Ei      self.tolerance and self.alphas[i]      0):
+                        j = self._select_j(i, m)
+                        Ej = self._calculate_error(j)
+                        alpha_i_old = self.alphas[i]
+                        alpha_j_old = self.alphas[j]
 
-                    # 计算边界
-                    if self.y[i] != self.y[j]:
-                        L = max(0, self.alphas[j] - self.alphas[i])
-                        H = min(self.C, self.C + self.alphas[j] - self.alphas[i])
-                    else:
-                        L = max(0, self.alphas[i] + self.alphas[j] - self.C)
-                        H = min(self.C, self.alphas[i] + self.alphas[j])
+                        # 计算边界
+                        if self.y[i] != self.y[j]:
+                            L = max(0, self.alphas[j] - self.alphas[i])
+                            H = min(self.C, self.C + self.alphas[j] - self.alphas[i])
+                        else:
+                            L = max(0, self.alphas[i] + self.alphas[j] - self.C)
+                            H = min(self.C, self.alphas[i] + self.alphas[j])
 
-                    if L == H:
-                        continue
+                        if L == H:
+                            continue
 
-                    # 计算内核函数部分
-                    eta = 2.0 * self.kernel(X[i], X[j]) - self.kernel(X[i], X[i]) - self.kernel(X[j], X[j])
-                    if eta     = 0:
-                        continue
+                        # 计算内核函数部分
+                        eta = 2.0 * self.kernel(X[i], X[j]) - self.kernel(X[i], X[i]) - self.kernel(X[j], X[j])
+                        if eta     = 0:
+                            continue
 
-                    # 更新α值
-                    self.alphas[j] -= self.y[j] * (Ei - Ej) / eta
-                    self.alphas[j] = self._clip_alpha(self.alphas[j], H, L)
-                    self._update_error_cache(j)
+                        # 更新α值
+                        self.alphas[j] -= self.y[j] * (Ei - Ej) / eta
+                        self.alphas[j] = self._clip_alpha(self.alphas[j], H, L)
+                        self._update_error_cache(j)
 
-                    if abs(self.alphas[j] - alpha_j_old) < self.tolerance:
-                        continue
+                        if abs(self.alphas[j] - alpha_j_old) < self.tolerance:
+                            continue
 
-                    self.alphas[i] += self.y[i] * self.y[j] * (alpha_j_old - self.alphas[j])
-                    self._update_error_cache(i)
+                        self.alphas[i] += self.y[i] * self.y[j] * (alpha_j_old - self.alphas[j])
+                        self._update_error_cache(i)
 
-                    alpha_pairs_changed += 1
+                        alpha_pairs_changed += 1
 
-            if alpha_pairs_changed == 0:
-                iteration += 1
-            else:
-                iteration = 0
+                if alpha_pairs_changed == 0:
+                    iteration += 1
+                else:
+                    iteration = 0
 
-        # 训练结束，计算偏置b
-        self.b = self._calculate_b()
+            # 训练结束，计算偏置b
+            self.b = self._calculate_b()
 
-    def _calculate_error(self, i):
-        """计算误差"""
-        fXi = np.dot(self.alphas * self.y, self.kernel(self.X, self.X[i])) + self.b
-        return fXi - self.y[i]
+        def _calculate_error(self, i):
+            """计算误差"""
+            fXi = np.dot(self.alphas * self.y, self.kernel(self.X, self.X[i])) + self.b
+            return fXi - self.y[i]
 
-    def _select_j(self, i, m):
-        """选择第二个违反KKT条件的α"""
-        j = i
-        while j == i:
-            j = np.random.randint(0, m)
-        return j
+        def _select_j(self, i, m):
+            """选择第二个违反KKT条件的α"""
+            j = i
+            while j == i:
+                j = np.random.randint(0, m)
+            return j
 
-    def kernel(self, X1, X2):
-        """核函数，使用线性核"""
-        return np.dot(X1, X2)
+        def kernel(self, X1, X2):
+            """核函数，使用线性核"""
+            return np.dot(X1, X2)
 
-    def _clip_alpha(self, alpha, H, L):
-        """确保α值在[0, C]之间"""
-        return max(L, min(alpha, H))
+        def _clip_alpha(self, alpha, H, L):
+            """确保α值在[0, C]之间"""
+            return max(L, min(alpha, H))
 
-    def _update_error_cache(self, i):
-        """更新误差缓存"""
-        self.errors[i] = self._calculate_error(i)
+        def _update_error_cache(self, i):
+            """更新误差缓存"""
+            self.errors[i] = self._calculate_error(i)
 
-    def _calculate_b(self):
-        """计算偏置b"""
-        b = 0
-        for i in range(len(self.alphas)):
-            if 0 < self.alphas[i] < self.C:
-                b = self.y[i] - np.dot(self.alphas * self.y, self.kernel(self.X, self.X[i]))
-                break
-        return b
+        def _calculate_b(self):
+            """计算偏置b"""
+            b = 0
+            for i in range(len(self.alphas)):
+                if 0 < self.alphas[i] < self.C:
+                    b = self.y[i] - np.dot(self.alphas * self.y, self.kernel(self.X, self.X[i]))
+                    break
+            return b
 
-    def predict(self, X):
-        """预测新样本"""
-        result = np.dot(self.alphas * self.y, self.kernel(self.X, X.T)) + self.b
-        return np.sign(result)
+        def predict(self, X):
+            """预测新样本"""
+            result = np.dot(self.alphas * self.y, self.kernel(self.X, X.T)) + self.b
+            return np.sign(result)
 
-# 示例：加载数据并训练模型
-if __name__ == "__main__":
-    # 创建一个简单的二分类数据集
-    X = np.array([[2, 3], [3, 3], [3, 4], [4, 5], [6, 7], [7, 8], [8, 9]])
-    y = np.array([1, 1, 1, -1, -1, -1, -1])
+    # 示例：加载数据并训练模型
+    if __name__ == "__main__":
+        # 创建一个简单的二分类数据集
+        X = np.array([[2, 3], [3, 3], [3, 4], [4, 5], [6, 7], [7, 8], [8, 9]])
+        y = np.array([1, 1, 1, -1, -1, -1, -1])
 
-    # 初始化SMO并训练
-    smo = SMO(C=1.0, tolerance=0.001, max_iter=100)
-    smo.fit(X, y)
+        # 初始化SMO并训练
+        smo = SMO(C=1.0, tolerance=0.001, max_iter=100)
+        smo.fit(X, y)
 
-    # 预测
-    prediction = smo.predict(X)
-    print("Predictions:", prediction)
-```
+        # 预测
+        prediction = smo.predict(X)
+        print("Predictions:", prediction)
+    ```
 
 
 ### 软间隔与正则化（避免过拟合）
@@ -549,109 +549,109 @@ $$
 !!! note
     **1) 拉格朗日函数**
 
-对约束引入拉格朗日乘子：$\alpha_i\ge 0$、$\mu_i\ge 0$。
+    对约束引入拉格朗日乘子：$\alpha_i\ge 0$、$\mu_i\ge 0$。
 
-$$
-\begin{aligned}
-L(w,b,\alpha,\xi,\mu)
-=&\ \frac{1}{2}|w|^2 + C\sum_{i=1}^{m}\xi_i \\
-&+ \sum_{i=1}^{m}\alpha_i\Bigl(1-\xi_i-y_i\bigl(w^\top x_i+b\bigr)\Bigr)
-- \sum_{i=1}^{m}\mu_i\xi_i .
-  \end{aligned}\tag{6.36}
-$$
+    $$
+    \begin{aligned}
+    L(w,b,\alpha,\xi,\mu)
+    =&\ \frac{1}{2}|w|^2 + C\sum_{i=1}^{m}\xi_i \\
+    &+ \sum_{i=1}^{m}\alpha_i\Bigl(1-\xi_i-y_i\bigl(w^\top x_i+b\bigr)\Bigr)
+    - \sum_{i=1}^{m}\mu_i\xi_i .
+      \end{aligned}\tag{6.36}
+    $$
 
----
+    ---
 
-**2) 驻点条件（对 $w,b,\xi_i$ 求偏导为 0）**
+    **2) 驻点条件（对 $w,b,\xi_i$ 求偏导为 0）**
 
-令 $\frac{\partial L}{\partial w}=0$、$\frac{\partial L}{\partial b}=0$、$\frac{\partial L}{\partial \xi_i}=0$，得到：
+    令 $\frac{\partial L}{\partial w}=0$、$\frac{\partial L}{\partial b}=0$、$\frac{\partial L}{\partial \xi_i}=0$，得到：
 
-- 关于 $w$：
+    - 关于 $w$：
 
-$$
-w=\sum\_{i=1}^{m}\alpha\_i y\_i x\_i.\tag{6.37}
-$$
+    $$
+    w=\sum_{i=1}^{m}\alpha_i y_i x_i.\tag{6.37}
+    $$
 
-- 关于 $b$：
+    - 关于 $b$：
 
-$$
-\sum\_{i=1}^{m}\alpha\_i y\_i=0.\tag{6.38}
-$$
+    $$
+    \sum_{i=1}^{m}\alpha_i y_i=0.\tag{6.38}
+    $$
 
-- 关于 $\xi_i$：
+    - 关于 $\xi_i$：
 
-  $$
-  C=\alpha\_i+\mu\_i.\tag{6.39}
-  $$
+    $$
+    C=\alpha_i+\mu_i.\tag{6.39}
+    $$
 
-由于 $\mu_i\ge 0$，推出
+    由于 $\mu_i\ge 0$，推出
 
-$$
-0\le \alpha_i \le C.
-$$
+    $$
+    0\le \alpha_i \le C.
+    $$
 
----
+    ---
 
-**3) 对偶问题（Dual）**
+    **3) 对偶问题（Dual）**
 
-将上式代回可得对偶问题：
+    将上式代回可得对偶问题：
 
-$$
-\begin{aligned}
-\max_{\alpha}\quad &
-\sum_{i=1}^{m}\alpha_i
--\frac{1}{2}\sum_{i=1}^{m}\sum_{j=1}^{m}\alpha_i\alpha_j y_i y_j, x_i^\top x_j \\
-\text{s.t.}\quad &
-\sum_{i=1}^{m}\alpha_i y_i = 0,\\
-&0\le \alpha_i \le C,\quad i=1,2,\ldots,m.
-\end{aligned}
-\tag{6.40}
-$$
+    $$
+    \begin{aligned}
+    \max_{\alpha}\quad &
+    \sum_{i=1}^{m}\alpha_i
+    -\frac{1}{2}\sum_{i=1}^{m}\sum_{j=1}^{m}\alpha_i\alpha_j y_i y_j, x_i^\top x_j \\
+    \text{s.t.}\quad &
+    \sum_{i=1}^{m}\alpha_i y_i = 0,\\
+    &0\le \alpha_i \le C,\quad i=1,2,\ldots,m.
+    \end{aligned}
+    \tag{6.40}
+    $$
 
-与硬间隔 SVM 的唯一区别：**硬间隔只有 $\alpha_i\ge 0$，软间隔多了上界 $\alpha_i\le C$**。
+    与硬间隔 SVM 的唯一区别：**硬间隔只有 $\alpha_i\ge 0$，软间隔多了上界 $\alpha_i\le C$**。
 
----
+    ---
 
-**4) KKT 条件与样本几何意义**
+    **4) KKT 条件与样本几何意义**
 
-KKT 条件：
+    KKT 条件：
 
-$$
-\begin{cases}
-\alpha_i \ge 0,\ \mu_i \ge 0,\\
-y_i f(x_i) - 1 + \xi_i \ge 0,\\
-\alpha_i\bigl(y_i f(x_i) - 1 + \xi_i\bigr)=0,\\
-\xi_i \ge 0,\ \mu_i\xi_i=0,
-\end{cases}
-\quad i=1,2,\ldots,m.\tag{6.41}
-$$
+    $$
+    \begin{cases}
+    \alpha_i \ge 0,\ \mu_i \ge 0,\\
+    y_i f(x_i) - 1 + \xi_i \ge 0,\\
+    \alpha_i\bigl(y_i f(x_i) - 1 + \xi_i\bigr)=0,\\
+    \xi_i \ge 0,\ \mu_i\xi_i=0,
+    \end{cases}
+    \quad i=1,2,\ldots,m.\tag{6.41}
+    $$
 
-其中 $f(x)=w^\top x+b$。
+    其中 $f(x)=w^\top x+b$。
 
-由 KKT 可得：
+    由 KKT 可得：
 
-- 若 $\alpha_i=0$：样本对 $f(x)$ 无影响（不是支持向量）。
-- 若 $\alpha_i   0$：必有
+    - 若 $\alpha_i=0$：样本对 $f(x)$ 无影响（不是支持向量）。
+    - 若 $\alpha_i   0$：必有
 
-$$
-y\_i f(x\_i)=1-\xi\_i,
-$$
+    $$
+    y_i f(x_i)=1-\xi_i,
+    $$
 
-该样本是支持向量。
+    该样本是支持向量。
 
-进一步结合 $C=\alpha_i+\mu_i$：
+    进一步结合 $C=\alpha_i+\mu_i$：
 
-- 若 $0<\alpha_i<C$：则 $\mu_i   0\Rightarrow \xi_i=0$，因此
+    - 若 $0<\alpha_i<C$：则 $\mu_i   0\Rightarrow \xi_i=0$，因此
 
-$$
-y\_i f(x\_i)=1,
-$$
+    $$
+    y_i f(x_i)=1,
+    $$
 
-样本恰在最大间隔边界上。
+    样本恰在最大间隔边界上。
 
-- 若 $\alpha_i=C$：则 $\mu_i=0$，此时允许 $\xi_i\ge 0$：
-  - $0<\xi_i\le 1$：样本在间隔内但仍分对；
-  - $\xi_i>1$：样本被误分类。
+    - 若 $\alpha_i=C$：则 $\mu_i=0$，此时允许 $\xi_i\ge 0$：
+        - $0<\xi_i\le 1$：样本在间隔内但仍分对；
+        - $\xi_i>1$：样本被误分类。
 
 更一般的，优化目标中的第一项用来描述划分超平面的“间隔”大小，另一项 $\sum_{i=1}^{m}\ell(f(\boldsymbol{x_i},y_i)$ 来表述训练集上的误差，于是我们可以得到一般式
 

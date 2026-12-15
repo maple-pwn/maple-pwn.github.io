@@ -224,7 +224,7 @@ typedef size_t (*_IO_xsgetn_t) (FILE *FP, void *DATA, size_t N);
    0x7ffff7e1fffa <_IO_sgetn+42>    jbe    _IO_sgetn+64                <_IO_sgetn+64>
 ```
 
-**rdi** 指向的就是`_IO_FILE`结构体的开头，所以 **rbx=[rdi+0xd8]** 就是`vtable`指向的值，这里就是判断\*\*rax\*\*是否小于等于`vtable`，然后决定是否跳转
+**rdi** 指向的就是`_IO_FILE`结构体的开头，所以 **rbx=[rdi+0xd8]** 就是`vtable`指向的值，这里就是判断**rax**是否小于等于`vtable`，然后决定是否跳转
 - 如果此时不跳转，也就是`vtable > rax`，那么将跳转到`rbx + 0x40`的地方
 
 

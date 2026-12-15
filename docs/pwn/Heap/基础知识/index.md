@@ -198,7 +198,7 @@ int main() {
 可以看到，在第一次申请后，堆段被建立了，并且它就紧邻着数据段，这说明malloc的背后是用 brk 函数来实现的。同时我们得到了一个21000字节的堆。
 
 ![Pasted image 20250724180336.png](../../images/Pasted%20image%2020250724180336.png)
-这是因为\*\*为了方便，操作系统会把很大的内存分配给程序。这样的话，就避免了多次内核态与用户态的切换，提高了程序的效率\*\*。我们称这一块连续的内存区域为 arena。此外，我们称由主线程申请的内存为 main\_arena。后续申请的内存会一直从这个 arena 中获取，直到空间不足。
+这是因为**为了方便，操作系统会把很大的内存分配给程序。这样的话，就避免了多次内核态与用户态的切换，提高了程序的效率**。我们称这一块连续的内存区域为 arena。此外，我们称由主线程申请的内存为 main\_arena。后续申请的内存会一直从这个 arena 中获取，直到空间不足。
 
 > 当 arena 空间不足时，它可以通过增加 brk 的方式来增加堆的空间。类似地，arena也可以通过减小 brk 来缩小自己的空间
 
@@ -260,9 +260,9 @@ struct malloc_chunk {
                    ? _ _ alignof _ _ (long double) : 2 * SIZE_SZ)
 ```
 
-> - **prev\_size**，取决于该`chunk`的\*\*物理相邻的前一地址 chunk （两个指针的地址差值为前一 chunk 大小）\*\*
+> - **prev\_size**，取决于该`chunk`的**物理相邻的前一地址 chunk （两个指针的地址差值为前一 chunk 大小）**
 > - 如果是空闲的话，那么该字段记录的是前一个 `chunk` 的大小（包括 `chunk` 头）
-> - 如果不空闲，该字段可以用来存储物理相邻的前一个 `chunk` 的数据。\*\*这里的前一 `chunk` 指的是较低地址的 `chunk`
+> - 如果不空闲，该字段可以用来存储物理相邻的前一个 `chunk` 的数据。这里的前一 `chunk` 指的是较低地址的 `chunk`
 
 - **size**，该 `chunk` 的大小，大小必须是 `MALLOC_ALIGNMENT` 的整数倍。如果不是整数倍，会被转换成满足大小的最小的 `MALLOC_ALIGNMENT` 的倍数，通过 [`request2size()`](https://github.com/iromise/glibc/blob/master/malloc/malloc.c#L1174) 宏完成。该字段的低三个比特位对 `chunk` 的大小没有影响，它们从高到低分别表示
 
@@ -369,7 +369,7 @@ mchunkptr bins[ NBINS * 2 - 2 ];
 
 此外，上述这些 bin 的排布都会遵循一个原则：**任意两个物理相邻的空闲 chunk 不能在一起**。
 
-需要注意的是，并不是所有的 `chunk` 被释放后就立即被放到 bin 中。ptmalloc 为了提高分配的速度，会把一些小的 `chunk` **先\*\*放到 fast bins 的容器内。\*\*而且，fastbin 容器中的 `chunk` 的使用标记总是被置位的，所以不满足上面的原则。**
+需要注意的是，并不是所有的 `chunk` 被释放后就立即被放到 bin 中。ptmalloc 为了提高分配的速度，会把一些小的 `chunk` **先**放到 fast bins 的容器内。**而且，fastbin 容器中的 `chunk` 的使用标记总是被置位的，所以不满足上面的原则。**
 
 通用宏如下：
 
@@ -426,7 +426,7 @@ typedef struct malloc_chunk *mfastbinptr;
 */
 ```
 
-为了更加高效地利用 fast bin，glibc 采用单向链表对其中的每个 bin 进行组织，并且\*\*每个 bin 采取 LIFO 策略\*\*，最近释放的 `chunk` 会更早地被分配，所以会更加适合于局部性。也就是说，当用户需要的 `chunk` 的大小小于 fastbin 的最大大小时， ptmalloc 会首先判断 fastbin 中相应的 bin 中是否有对应大小的空闲块，如果有的话，就会直接从这个 bin 中获取 chunk。如果没有的话，ptmalloc 才会做接下来的一系列操作。
+为了更加高效地利用 fast bin，glibc 采用单向链表对其中的每个 bin 进行组织，并且**每个 bin 采取 LIFO 策略**，最近释放的 `chunk` 会更早地被分配，所以会更加适合于局部性。也就是说，当用户需要的 `chunk` 的大小小于 fastbin 的最大大小时， ptmalloc 会首先判断 fastbin 中相应的 bin 中是否有对应大小的空闲块，如果有的话，就会直接从这个 bin 中获取 chunk。如果没有的话，ptmalloc 才会做接下来的一系列操作。
 
 默认情况下（**32 位系统为例**）， fastbin 中默认支持最大的 `chunk` 的数据空间大小为 64 字节。但是其可以支持的 chunk 的数据空间最大为 80 字节。除此之外， fastbin 最多可以支持的 bin 的个数为 10 个，从数据空间为 8 字节开始一直到 80 字节（注意这里说的是数据空间大小，也即除去 prev\_size 和 size 字段部分的大小）如下
 
@@ -646,7 +646,7 @@ void *__libc_malloc(size_t bytes) {
 
 \_ int\_malloc 是内存分配的核心函数，其核心思路有如下
 
-1. 它根据用户申请的\*\*内存块大小\*\*以及\*\*相应大小 chunk 通常使用的频度\*\*（fastbin chunk, small chunk, large chunk），依次实现了不同的分配方法。
+1. 它根据用户申请的**内存块大小**以及**相应大小 chunk 通常使用的频度**（fastbin chunk, small chunk, large chunk），依次实现了不同的分配方法。
 2. 它由小到大依次检查不同的 bin 中是否有相应的空闲块可以满足用户请求的内存。
 3. 当所有的空闲 chunk 都无法满足时，它会考虑 top chunk。
 4. 当 top chunk 也无法满足时，堆分配器才会进行内存块申请。

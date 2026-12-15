@@ -41,9 +41,9 @@ $$
 
 一个多层感知机本质上就是在做函数逼近。我们有输入 $x$，想要逼近一个复杂函数 $F(x)$。网络一层层叠加非线性变换，最后得到输出。不过层层叠加的过程中，特征会逐渐衰减，导致结果出现误差。
 
-Note
+!!! note
 
-A给B消息 $x_A$，B给C自己理解的消息 $x_B$，C给D自己理解的消息 $x_C$，依此类推，最终的结果相比 $x_A$ 将出现误差
+    A给B消息 $x_A$，B给C自己理解的消息 $x_B$，C给D自己理解的消息 $x_C$，依此类推，最终的结果相比 $x_A$ 将出现误差
 
 为了解决这些问题，引入了残差的思路
 
@@ -74,9 +74,9 @@ $$
 
 ![image-20260216164228637](../../../images/image-20260216164228637.png)
 
-Note
+!!! note
 
-A 给 B 消息 $x_A$，B 给 C 自己理解的消息 $x_B$ 以及 A 给自己的消息 $x_A$；C 给 D 自己理解的消息 $x_C$ 以及 B 给自己的消息 $x_B$；依此类推，每一层都将得到上一层理解的消息和上上层理解的消息
+    A 给 B 消息 $x_A$，B 给 C 自己理解的消息 $x_B$ 以及 A 给自己的消息 $x_A$；C 给 D 自己理解的消息 $x_C$ 以及 B 给自己的消息 $x_B$；依此类推，每一层都将得到上一层理解的消息和上上层理解的消息
 
 
 ### HC
@@ -105,17 +105,17 @@ $$
 - $\mathcal{H}_l^{post}$：将层输入映射回宽残差流
 - $\mathcal{H}_l^{pre}$：在残差流内部混合信息
 
-Note
+!!! note
 
-依旧消息传递的例子，不止越级传达消息，也传递更多消息类型。
+    依旧消息传递的例子，不止越级传达消息，也传递更多消息类型。
 
-A和B的聊天记录很有用，记为消息 $x_A$：里面包括了重要消息，朋友聊天，日常分享等内容
+    A和B的聊天记录很有用，记为消息 $x_A$：里面包括了重要消息，朋友聊天，日常分享等内容
 
-B把 “他和A的聊天记录” 转给C，记为消息 $x_B$，特别强调了重要消息，但是有意删除了朋友聊天、日常分享的内容
+    B把 “他和A的聊天记录” 转给C，记为消息 $x_B$，特别强调了重要消息，但是有意删除了朋友聊天、日常分享的内容
 
-C把 ”他和B的聊天记录“ 转给D，记为消息 $x_C$，强调了C认为重要的消息，有意减少了认为不重要的内容
+    C把 ”他和B的聊天记录“ 转给D，记为消息 $x_C$，强调了C认为重要的消息，有意减少了认为不重要的内容
 
-如果B觉得某消息非常重要，他甚至可以越级传给D
+    如果B觉得某消息非常重要，他甚至可以越级传给D
 
 预期产生更加保证的信息传递，但是有一个问题：HC 会破环原本的恒等映射基础，当网络层数 L 变深的时候，信号经过多个 $\mathcal{H}^{res}$ 连乘，会导致数值爆炸或者消失
 
@@ -240,11 +240,11 @@ def sinkhorn_knopp(K, max_iters=1000, tol=1e-9, return_scalings=False):
 
 ## 参考
 
-参考文献
+!!! note "参考文献"
 
-- [mHC: Manifold-Constrained Hyper-Connections](https://arxiv.org/abs/2512.24880)
-- [Hyper-Connections](https://arxiv.org/abs/2409.19606)
-- [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385)
-- [深度神经网络(DNN)](https://zhuanlan.zhihu.com/p/29815081)
-- [如何理解 DeepSeek 最新提出的 mHC 架构？](https://www.zhihu.com/question/1990084005744362243)
-- [残差层的优化resnet -＞ HC -＞ mHC](https://blog.csdn.net/weixin_36378508/article/details/157293677)
+    - [mHC: Manifold-Constrained Hyper-Connections](https://arxiv.org/abs/2512.24880)
+    - [Hyper-Connections](https://arxiv.org/abs/2409.19606)
+    - [Deep Residual Learning for Image Recognition](https://arxiv.org/abs/1512.03385)
+    - [深度神经网络(DNN)](https://zhuanlan.zhihu.com/p/29815081)
+    - [如何理解 DeepSeek 最新提出的 mHC 架构？](https://www.zhihu.com/question/1990084005744362243)
+    - [残差层的优化resnet -＞ HC -＞ mHC](https://blog.csdn.net/weixin_36378508/article/details/157293677)
