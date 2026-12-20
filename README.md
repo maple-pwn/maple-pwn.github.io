@@ -2,7 +2,7 @@
 
 这是 [oldmaple.top](https://oldmaple.top/) 的可编辑 MkDocs 工程。文章放在 `docs/`，导航由 `mkdocs.yml` 中的 `nav` 控制，模板在 `overrides/`。修改 Markdown 后再构建即可，`site/` 是可重新生成的发布目录。
 
-当前工作版共 192 个 Markdown 页面，已优化加载速度，修复了图表、加粗、提示框和折叠框。原版 `restore/blog` 可精确复现 2026-10-26 的发布文件。具体测量见 [加载速度检查](PERFORMANCE.md)。
+当前工作版共 193 个 Markdown 页面，已优化加载速度，修复了图表、加粗、提示框和折叠框。原版 `restore/blog` 可精确复现 2026-10-26 的发布文件。具体测量见 [加载速度检查](PERFORMANCE.md)。
 
 ## 课程笔记
 
