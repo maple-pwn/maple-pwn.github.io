@@ -1,0 +1,8725 @@
+
+<!doctype html>
+<html lang="zh" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://oldmaple.top/courses/ai/llm-limits/">
+      
+      
+        <link rel="prev" href="../rag/optimization/">
+      
+      
+        <link rel="next" href="../../../LLMZtH/LLMWAF/">
+      
+      
+      <link rel="icon" href="../../../images/logo.svg">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.6.20">
+    
+    
+      
+        <title>徐宗本 · 大模型极限理论 - Maple's blog</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../../assets/stylesheets/main.e53b48f4.min.css">
+      
+        
+        <link rel="stylesheet" href="../../../assets/stylesheets/palette.06af60db.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+    
+    
+      <link rel="stylesheet" href="../../../resources/css/extra.css">
+    
+      <link rel="stylesheet" href="../../../resources/css/tittle.css">
+    
+      <link rel="stylesheet" href="../../../resources/css/read-metrics.css">
+    
+      <link rel="stylesheet" href="../../../resources/css/leftsidebar.css">
+    
+    <script>__md_scope=new URL("../../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+    
+  </head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#_1" class="md-skip">
+          跳转至
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+<header class="md-header" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="页眉">
+    <a href="../../.." title="Maple&#39;s blog" class="md-header__button md-logo" aria-label="Maple's blog" data-md-component="logo">
+      
+  <img src="../../../images/logo.svg" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Maple's blog
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              徐宗本 · 大模型极限理论
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: light)" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到深色模式"  type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="切换到深色模式" for="__palette_1" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"/></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="(prefers-color-scheme: dark)" data-md-color-scheme="slate" data-md-color-primary="indigo" data-md-color-accent="indigo"  aria-label="切换到浅色模式"  type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="切换到浅色模式" for="__palette_0" hidden>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"/></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+            
+<nav class="md-tabs" aria-label="标签" data-md-component="tabs">
+  <div class="md-grid">
+    <ul class="md-tabs__list">
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../freshman/" class="md-tabs__link">
+          
+  
+  
+  新生篇
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../mysys/pre/" class="md-tabs__link">
+          
+  
+  
+  OS篇
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+    
+  
+  
+    
+    
+      <li class="md-tabs__item md-tabs__item--active">
+        <a href="../../../LLMZtH/pre/" class="md-tabs__link">
+          
+  
+  
+  AI篇
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../study/pre/" class="md-tabs__link">
+          
+  
+  
+  校内篇
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../READ/paperread/mHC/" class="md-tabs__link">
+          
+  
+  
+  阅读篇
+
+        </a>
+      </li>
+    
+  
+
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../pwn/pre/" class="md-tabs__link">
+          
+  
+  
+  pwn篇
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../thinking/pre/" class="md-tabs__link">
+          
+  
+  
+  论道篇
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    
+    
+      <li class="md-tabs__item">
+        <a href="../../../sth/proj/" class="md-tabs__link">
+          
+  
+  
+  杂篇
+
+        </a>
+      </li>
+    
+  
+
+      
+        
+  
+  
+  
+  
+    <li class="md-tabs__item">
+      <a href="https://game.oldmaple.top" class="md-tabs__link">
+        
+  
+  
+    
+  
+  🎮 游戏
+
+      </a>
+    </li>
+  
+
+      
+    </ul>
+  </div>
+</nav>
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+  
+
+
+<nav class="md-nav md-nav--primary md-nav--lifted" aria-label="导航栏" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../.." title="Maple&#39;s blog" class="md-nav__button md-logo" aria-label="Maple's blog" data-md-component="logo">
+      
+  <img src="../../../images/logo.svg" alt="logo">
+
+    </a>
+    Maple's blog
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_1" id="__nav_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    新生篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1">
+            <span class="md-nav__icon md-icon"></span>
+            新生篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    栏目说明
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/01-ai-ide/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 不用代理也能上手的 AI IDE
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/02-network-clash-verge/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 网络工具：iKuuu + Clash Verge
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_1_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_1_4" id="__nav_1_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    03 开发环境
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_1_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_1_4">
+            <span class="md-nav__icon md-icon"></span>
+            03 开发环境
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/03-development/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    总览
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/03-development/windows-vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Windows 下的 VS Code 生产环境
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/03-development/wsl-vscode/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WSL + VS Code
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/04-accounts-git-github/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 账号与代码同步：Google、Git、GitHub、SSH
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../freshman/05-advanced-ai/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 更强的 AI：GPT、Claude 与 AI IDE 协作
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    OS篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            OS篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mysys/pre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    前言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mysys/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    实模式
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mysys/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    保护模式
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mysys/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    内核
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mysys/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    内存管理
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mysys/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    IO机制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../mysys/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    扩展文件系统
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+        
+        
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--section md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
+            
+  
+  
+  <span class="md-ellipsis">
+    AI篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            AI篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/pre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    前言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    AI 学习索引
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_3" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_3_3" id="__nav_3_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    AI细碎知识
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3_3">
+            <span class="md-nav__icon md-icon"></span>
+            AI细碎知识
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/Agent/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agent
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../agent/swarm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Agent Swarm（Kimi K2.5）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/RAG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RAG
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/indexing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RAG · 向量数据库索引
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rag/optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    RAG · 检索优化
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    徐宗本 · 大模型极限理论
+    
+  </span>
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    徐宗本 · 大模型极限理论
+    
+  </span>
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      一、问题：大模型越做越大，究竟在接近什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      二、建模：先分清“模型本身”与“模型的表现”
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、建模：先分清“模型本身”与“模型的表现”">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 第一层：用函数描述模型如何处理输入
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 第二层：用性态函数评价模型表现
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      三、机制：什么样的基块，能够组成稳定的极限架构？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、机制：什么样的基块，能够组成稳定的极限架构？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 先看信息差异如何传播
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 一个贯穿后文的教学例子
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 为什么还需要“凝聚”，不能只要求不放大？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      四、推论：有了极限架构，怎样解释临界性、有限实现和尺度律？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、推论：有了极限架构，怎样解释临界性、有限实现和尺度律？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 临界性：稳定下来，同时保留不同输入
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 有限实现：不需要真的造出无限深的网络
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 尺度律：从“能够逼近”进一步问“逼近多快”
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      五、对照现实：架构与实验分别验证主线中的哪一步？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、对照现实：架构与实验分别验证主线中的哪一步？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-gpt" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 GPT 类架构：基块的具体结构会改变长期行为
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 四组实验，各自只对应主线的一部分
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 回到报告最初的三个核心问题
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      六、两条延伸：能力之外，还要研究可靠性与安全性
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、两条延伸：能力之外，还要研究可靠性与安全性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 可靠性：做对任务，与经受扰动、避免幻觉，是不同要求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 安全性：危险输出能否到达，内部信息能否恢复？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      补充阅读：数学细节、适用范围与来源
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="补充阅读：数学细节、适用范围与来源">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      数学细节
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数学细节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lipschitz" class="md-nav__link">
+    <span class="md-ellipsis">
+      两种“Lipschitz 量”为什么不能混用？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      贯穿例子的完整结果
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      三类误差的代数分解
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么收敛速率需要额外条件？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      多变量极限为何要注意增长路径？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      阅读结论时保留哪些边界？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      开放问题：这套体系下一步缺什么？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      参考资料
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      原图索引
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/LLMWAF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    LLM防火墙
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/LLMT10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    LLM安全Top10
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_4" id="__nav_3_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    ML学习笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_4">
+            <span class="md-nav__icon md-icon"></span>
+            ML学习笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/1-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    基本知识
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第四章 决策树
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/5/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第五章 神经网络
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第六章 支持向量机
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第七章 贝叶斯分类器
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/7_1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    7 1
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/8/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第八章 集成学习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/9/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第九章 聚类
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第十章 降维与度量学习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    第十一章 特征选择与稀疏学习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/ML/12/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    后记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5" id="__nav_3_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    强化学习
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5">
+            <span class="md-nav__icon md-icon"></span>
+            强化学习
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/RL/1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    学习路线
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5_2" id="__nav_3_5_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    基础方法
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_5_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5_2">
+            <span class="md-nav__icon md-icon"></span>
+            基础方法
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    基础方法导读
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rl/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 强化学习概要
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rl/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 动态规划
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rl/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 时序差分
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rl/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 表格型求解方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../rl/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 函数逼近与同轨策略预测
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_5_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_5_3" id="__nav_3_5_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    发展史与算法
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_3_5_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_5_3">
+            <span class="md-nav__icon md-icon"></span>
+            发展史与算法
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    发展史与算法导读
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl/history-1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 奠基与经典强化学习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl/history-2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 深度强化学习与 RLHF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl/history-3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 大模型时代的强化学习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl/mdp/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MDP 与贝尔曼方程
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../rl/dqn/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    从 Q-learning 到 DQN
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_6" id="__nav_3_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    GPU 与并行计算
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_6">
+            <span class="md-nav__icon md-icon"></span>
+            GPU 与并行计算
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    学习导航
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 从显卡到通用计算
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 芯片结构与线程执行
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 内存层级与显存
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 线程、线程块与内核
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 CUDA 与编程接口
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 性能分析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 AI 与图形学
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 调试与实践
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../gpu/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 术语表与常见误区
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_3_7" id="__nav_3_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    DL学习笔记
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_3_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3_7">
+            <span class="md-nav__icon md-icon"></span>
+            DL学习笔记
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/DL/1/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    前言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/DL/images-class/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    图像识别翻译
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/DL/images-class-py/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    图像识别实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/DL/linear/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    线性分类翻译
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/DL/linear-py/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    线性分类实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/DL/optimization/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    优化-翻译
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../LLMZtH/DL/Backprop/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    反向传播-翻译
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    校内篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            校内篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/pre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    前言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/eda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    数字逻辑
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_3" id="__nav_4_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    大学物理
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_3">
+            <span class="md-nav__icon md-icon"></span>
+            大学物理
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/dw/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    十二、十三章
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/dw2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    十四、十五章
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/gt/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    概率与统计
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/lisan/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    离散数学
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/mao/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    毛中特
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_7" id="__nav_4_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    计算机组成原理
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_7">
+            <span class="md-nav__icon md-icon"></span>
+            计算机组成原理
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cs_final/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    部分笔记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cs_exam/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    部分试卷&重点题目分析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_8" id="__nav_4_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    密码学引论
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_8">
+            <span class="md-nav__icon md-icon"></span>
+            密码学引论
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    期末试卷解析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/crypto/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    笔记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/math_base/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    数学基础
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/AES/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    算法介绍-AES
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/SM4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    算法介绍-SM4
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/SHA3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    算法介绍-SHA3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/SM3/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    算法介绍-SM3
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/ZUC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    算法介绍-ZUC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/RSA%26EIGamal/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    算法介绍-RSA&EIGamal
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cry/SM2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    算法介绍-SM2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_9" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_9" id="__nav_4_9_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    操作系统概论
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_9_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_9">
+            <span class="md-nav__icon md-icon"></span>
+            操作系统概论
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/OS/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    笔记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/OS/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    期末试卷解析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_10" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_10" id="__nav_4_10_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    编译原理
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_10_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_10">
+            <span class="md-nav__icon md-icon"></span>
+            编译原理
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/compiler/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    笔记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/compiler/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    期末试卷解析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_11" id="__nav_4_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    数据库
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_11">
+            <span class="md-nav__icon md-icon"></span>
+            数据库
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/db/db_homework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作业
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/db/db/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    笔记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/db/review/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    期末试卷解析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_12" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_12" id="__nav_4_12_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    算法设计与分析
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_12_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12">
+            <span class="md-nav__icon md-icon"></span>
+            算法设计与分析
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考点权重与复习导航
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识地图
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 概述、堆与并查集
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 排序
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 递归与复杂度求解
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 分治
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 动态规划
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 贪心算法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 图算法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 回溯与分支限界
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 匹配与指派
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/quick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考前速查单
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_12_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_12_13" id="__nav_4_12_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    补充练习
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_12_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_12_13">
+            <span class="md-nav__icon md-icon"></span>
+            补充练习
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    10 综合题练习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../algorithms/11/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    11 考前速查与自测
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_13" id="__nav_4_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    计算机网络
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_13">
+            <span class="md-nav__icon md-icon"></span>
+            计算机网络
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考点权重与复习导航
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识地图
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 计算机网络概述
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 物理层
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 数据链路层
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 网络层
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 传输层
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 应用层
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/wireless/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 无线网络
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/quick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考前速查单
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_13_11" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_13_11" id="__nav_4_13_11_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    教材补充
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_13_11_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_13_11">
+            <span class="md-nav__icon md-icon"></span>
+            教材补充
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 网络安全
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 互联网上的音频与视频服务
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../networks/09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 无线网络和移动网络
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../embedded/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    嵌入式系统复习
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_15" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_15" id="__nav_4_15_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    信息隐藏技术
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_15_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_15">
+            <span class="md-nav__icon md-icon"></span>
+            信息隐藏技术
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-hiding/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    学习导航
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-hiding/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 课程框架与数字图像基础
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-hiding/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 空域隐写：LSB、QIM与二值图像
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-hiding/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 变换域隐写与JPEG编码
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-hiding/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 信息隐藏性能评价与安全性
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-hiding/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 实验一：MATLAB与图像基本操作
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../information-hiding/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 实验一：基本图像信息隐藏方法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_16" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_16" id="__nav_4_16_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    软件安全
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_16_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_16">
+            <span class="md-nav__icon md-icon"></span>
+            软件安全
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考点权重与复习导航
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识地图
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 软件安全概述（课件待补）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 计算机引导与文件系统
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 程序的装载与链接（ELF 与 PE）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 Windows PE 病毒原理与文件结构
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 程序的机器级表示与函数调用栈
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 栈溢出、整数溢出与格式化字符串
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 堆内存管理与内存安全
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 软件安全防护与缓解机制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../software-security/quick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考前速查单
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_17" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_17" id="__nav_4_17_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    系统安全与可信计算
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_17_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_17">
+            <span class="md-nav__icon md-icon"></span>
+            系统安全与可信计算
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考点权重与复习导航
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/map/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    知识地图
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 信息系统安全概述
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 渗透测试原理与模糊测试
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 身份认证原理与机制（课件待补）
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 访问控制模型与实现
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 可信计算概述及主要原理
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 可信平台模块与可信软件栈 TSS
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch07/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    07 可信计算 PC 平台与 IMA
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch08/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    08 平台远程证明与可信网络通信
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch09/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    09 可信执行环境 TEE 与机密计算
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/ch10/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    10 容错计算与系统安全研究进展
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/quick/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    考前速查单
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_17_14" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_17_14" id="__nav_4_17_14_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    第二章补充阅读
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_4_17_14_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_17_14">
+            <span class="md-nav__icon md-icon"></span>
+            第二章补充阅读
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/01/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    01 渗透测试概念、流程与信息收集
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/02/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    02 主机发现、指纹识别与漏洞扫描
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/03/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    03 Metasploit、Web安全与智能测试平台
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/04/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    04 软件漏洞与内存安全机制
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/05/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    05 模糊测试、程序插桩与覆盖反馈
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../trusted-computing/06/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    06 隔离靶机实验与漏洞验证复盘
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/cs_e/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    计算机设计实验入门指引
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4_19" >
+        
+          
+          <label class="md-nav__link" for="__nav_4_19" id="__nav_4_19_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    汇编语言与接口设计
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_4_19_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4_19">
+            <span class="md-nav__icon md-icon"></span>
+            汇编语言与接口设计
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/huibian/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    笔记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/asm_homework/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    作业
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/asm/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    汇编速通
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../study/hot100/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    hot100
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    阅读篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            阅读篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5_1" >
+        
+          
+          <label class="md-nav__link" for="__nav_5_1" id="__nav_5_1_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    论文
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_5_1_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5_1">
+            <span class="md-nav__icon md-icon"></span>
+            论文
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../READ/paperread/mHC/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    mHC
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../READ/paperread/GCG/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GCG越狱论文
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../READ/paperread/cs231n/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    cs231n扩展阅读
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    pwn篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            pwn篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/pre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    前言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_2" id="__nav_6_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    栈利用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_2">
+            <span class="md-nav__icon md-icon"></span>
+            栈利用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Stack/%E6%B1%87%E7%BC%96%E9%80%9F%E9%80%9A/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    汇编速通
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Stack/ASLR/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ASLR绕过
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Stack/Canary/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Canary绕过
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Stack/PIE%E7%BB%95%E8%BF%87/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PIE绕过
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Stack/fmt-all-in-one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    格式化字符串
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Stack/shellcode-all-in-one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Shellcode
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Stack/SROP/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    SROP
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_3" id="__nav_6_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    堆利用
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_3">
+            <span class="md-nav__icon md-icon"></span>
+            堆利用
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Heap/%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    基础知识
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Heap/%E5%90%84%E4%B8%AA%E5%87%BD%E6%95%B0%E5%8E%9F%E5%9E%8B/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    函数原型
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Heap/%E5%A0%86%E6%BA%A2%E5%87%BA/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    堆溢出
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Heap/%E5%A0%86%E6%BA%A2%E5%87%BA%E4%B8%AD%E6%AF%94%E8%BE%83%E9%87%8D%E8%A6%81%E7%9A%84%E6%AD%A5%E9%AA%A4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    堆溢出要点
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Heap/%E5%A0%86%E4%B8%AD%E7%9A%84off-by-one/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    Off-by-one
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Heap/%E5%A0%86%E5%90%84%E7%B1%BB%E6%94%BB%E5%87%BB%E6%89%8B%E6%B3%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    攻击手法
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/Heap/%E4%BE%8B%E9%A2%98%E8%AE%B0%E5%BD%95/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    例题记录
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_4" id="__nav_6_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    IO_FILE
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_4">
+            <span class="md-nav__icon md-icon"></span>
+            IO_FILE
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/IO_FILE/_IO_FILE%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    基础知识
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/IO_FILE/IO_FILE%E6%BA%90%E7%A0%81/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    源码分析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/IO_FILE/fopen/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    fopen
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/IO_FILE/fread/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    fread
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/IO_FILE/%E5%81%9A%E9%A2%98%E6%8A%80%E5%B7%A7/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    做题技巧
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_5" id="__nav_6_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    House系列
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_5">
+            <span class="md-nav__icon md-icon"></span>
+            House系列
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/house/%E5%85%B3%E4%BA%8Ehouse%20of%20apple1%E7%9A%84%E7%A0%94%E7%A9%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    House of Apple1
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/house/%E5%85%B3%E4%BA%8Ehouse-of-apple2%E7%9A%84%E5%AD%A6%E4%B9%A0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    House of Apple2
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/house/%E5%85%B3%E4%BA%8Ehouse%20of%20cat%20%E7%9A%84%E5%AD%A6%E4%B9%A0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    House of Cat
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/house/%E5%85%B3%E4%BA%8Ehouse-of-kiwi%E7%9A%84%E5%AD%A6%E4%B9%A0/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    House of Kiwi
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/house/%E5%85%B3%E4%BA%8Ehouse-of-botcake%E7%9A%84%E7%A0%94%E7%A9%B6/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    House of Botcake
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6" id="__nav_6_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    CTF Writeups
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_6_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6">
+            <span class="md-nav__icon md-icon"></span>
+            CTF Writeups
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/basectf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    BaseCTF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/moectf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    MoeCTF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/isctf2024/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ISCTF2024
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/ghctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    GHCTF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/xyctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    XYCTF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/tgctf/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    TGCTF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/NPCCTF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    NPCCTF
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/ctfshow/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    CTFShow
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/whuctf2024/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WHUCTF2024
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/whuctf2025/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    WHUCTF2025
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/%E5%BC%BA%E7%BD%91%E6%9D%AF/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    强网杯
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/polarD%26N/polarD%26N/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    PolarD&N
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6_6_13" >
+        
+          
+          <label class="md-nav__link" for="__nav_6_6_13" id="__nav_6_6_13_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    BUUCTF
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="3" aria-labelledby="__nav_6_6_13_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6_6_13">
+            <span class="md-nav__icon md-icon"></span>
+            BUUCTF
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/buuctf/buuctf%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%EF%BC%881-20%E9%A2%98%EF%BC%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    1-20题
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/buuctf/buuctf%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%EF%BC%8821-40%E9%A2%98%EF%BC%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    21-40题
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/buuctf/buuctf%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%EF%BC%8841-60%E9%A2%98%EF%BC%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    41-60题
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../pwn/wp/buuctf/buuctf%E5%88%B7%E9%A2%98%E8%AE%B0%E5%BD%95%EF%BC%8861-80%E9%A2%98%EF%BC%89/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    61-80题
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" >
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    论道篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            论道篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../thinking/pre/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    前言
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../thinking/I/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    信息时代的我们
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../thinking/AI/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    AI时代的我们
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../thinking/teacher/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    师者
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../thinking/luojia/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    珞珈
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../thinking/finance-2027-2028/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    五家央行加息之后
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8" >
+        
+          
+          <label class="md-nav__link" for="__nav_8" id="__nav_8_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    杂篇
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8">
+            <span class="md-nav__icon md-icon"></span>
+            杂篇
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sth/proj/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    proj
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sth/10-min-panda/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    十分钟学会panda
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sth/others/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    一些杂七杂八的随手记
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../tools/bit32_visualizer/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    32位位运算可视化工具
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    
+    
+    
+    
+      
+      
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_8_5" >
+        
+          
+          <label class="md-nav__link" for="__nav_8_5" id="__nav_8_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    一些事故
+    
+  </span>
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="2" aria-labelledby="__nav_8_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_8_5">
+            <span class="md-nav__icon md-icon"></span>
+            一些事故
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sth/disclosure-clash-verge-silverfox-winos4/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    假冒 Clash Verge 的银狐木马事件分析
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sth/ssh/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    ssh配置
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../../sth/codex/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    codex cli卡死
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="https://game.oldmaple.top" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    🎮 游戏
+    
+  </span>
+  
+
+      </a>
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="目录">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      目录
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      一、问题：大模型越做越大，究竟在接近什么？
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_3" class="md-nav__link">
+    <span class="md-ellipsis">
+      二、建模：先分清“模型本身”与“模型的表现”
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="二、建模：先分清“模型本身”与“模型的表现”">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#21" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.1 第一层：用函数描述模型如何处理输入
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#22" class="md-nav__link">
+    <span class="md-ellipsis">
+      2.2 第二层：用性态函数评价模型表现
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_4" class="md-nav__link">
+    <span class="md-ellipsis">
+      三、机制：什么样的基块，能够组成稳定的极限架构？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="三、机制：什么样的基块，能够组成稳定的极限架构？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#31" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.1 先看信息差异如何传播
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#32" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.2 一个贯穿后文的教学例子
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#33" class="md-nav__link">
+    <span class="md-ellipsis">
+      3.3 为什么还需要“凝聚”，不能只要求不放大？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_5" class="md-nav__link">
+    <span class="md-ellipsis">
+      四、推论：有了极限架构，怎样解释临界性、有限实现和尺度律？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="四、推论：有了极限架构，怎样解释临界性、有限实现和尺度律？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#41" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.1 临界性：稳定下来，同时保留不同输入
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#42" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.2 有限实现：不需要真的造出无限深的网络
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#43" class="md-nav__link">
+    <span class="md-ellipsis">
+      4.3 尺度律：从“能够逼近”进一步问“逼近多快”
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_6" class="md-nav__link">
+    <span class="md-ellipsis">
+      五、对照现实：架构与实验分别验证主线中的哪一步？
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="五、对照现实：架构与实验分别验证主线中的哪一步？">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#51-gpt" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.1 GPT 类架构：基块的具体结构会改变长期行为
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#52" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.2 四组实验，各自只对应主线的一部分
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#53" class="md-nav__link">
+    <span class="md-ellipsis">
+      5.3 回到报告最初的三个核心问题
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_7" class="md-nav__link">
+    <span class="md-ellipsis">
+      六、两条延伸：能力之外，还要研究可靠性与安全性
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="六、两条延伸：能力之外，还要研究可靠性与安全性">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#61" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.1 可靠性：做对任务，与经受扰动、避免幻觉，是不同要求
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#62" class="md-nav__link">
+    <span class="md-ellipsis">
+      6.2 安全性：危险输出能否到达，内部信息能否恢复？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_8" class="md-nav__link">
+    <span class="md-ellipsis">
+      补充阅读：数学细节、适用范围与来源
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="补充阅读：数学细节、适用范围与来源">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#_9" class="md-nav__link">
+    <span class="md-ellipsis">
+      数学细节
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="数学细节">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#lipschitz" class="md-nav__link">
+    <span class="md-ellipsis">
+      两种“Lipschitz 量”为什么不能混用？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_10" class="md-nav__link">
+    <span class="md-ellipsis">
+      贯穿例子的完整结果
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_11" class="md-nav__link">
+    <span class="md-ellipsis">
+      三类误差的代数分解
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_12" class="md-nav__link">
+    <span class="md-ellipsis">
+      为什么收敛速率需要额外条件？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_13" class="md-nav__link">
+    <span class="md-ellipsis">
+      多变量极限为何要注意增长路径？
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_14" class="md-nav__link">
+    <span class="md-ellipsis">
+      阅读结论时保留哪些边界？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_15" class="md-nav__link">
+    <span class="md-ellipsis">
+      开放问题：这套体系下一步缺什么？
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_16" class="md-nav__link">
+    <span class="md-ellipsis">
+      参考资料
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#_17" class="md-nav__link">
+    <span class="md-ellipsis">
+      原图索引
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="_1">徐宗本 · 大模型极限理论</h1>
+<div class="admonition note">
+<p class="admonition-title">🧭</p>
+<p><strong>这场报告的核心，是用“极限存在—极限表现—逼近速度”这条线，理解大模型为什么能随规模增长而获得能力，以及有限资源下能做到什么程度。</strong><br>
+阅读顺序：先明确研究对象，再理解极限架构及其存在条件，最后推到临界性、有限实现与尺度律。可靠性和安全性在第六部分单独讨论。</p>
+</div>
+<p>徐宗本院士｜《极限理论：解译几个热点大模型基础问题》｜中国网络空间安全大会 CCSC2026。根据提供的 25 张照片与截图整理，仅保存文字。正文按逻辑关系重新组织；教学例子与补充分析会明确标注，来源及技术细节放在文末。</p>
+<h2 id="_2">一、问题：大模型越做越大，究竟在接近什么？</h2>
+<p>数据更多、参数更多、训练更充分，大模型往往会表现得更好，有些能力还会在一定规模后明显显现。但经验现象留下了三个不同的问题：</p>
+<ol>
+<li><strong>有没有稳定的极限？</strong>继续扩大资源，模型的行为能否趋向某种确定状态？</li>
+<li><strong>这个极限有什么能力？</strong>即使能稳定下来，稳定后的系统是否真正有用？</li>
+<li><strong>有限模型离极限多远？</strong>我们不可能使用无限资源，需要知道实际规模下的误，以及再投入资源是否值得。</li>
+</ol>
+<p>报告的思路，是把这三个问题分别对应到数学上的<strong>存在性、极限性质、收敛速率</strong>。其中，收敛速率与 Scaling Law，也就是尺度律相联系。</p>
+<p>这也解释了报告为什么要研究“无穷大”：研究理想极限，是为了理解现实中的有限模型。在很多数学问题中，极限比任意一个有限规模实例更容易呈现整体结构；一旦知道有限对象如何接近它，就能反过来分析实际系统。</p>
+<p>报告把智能涌现放进这一极限框架中解释。需要从一开始保留一个区分：<strong>极限存在说明行为能够稳定，不直接说明能力优秀；能力如何，要由具体任务上的表现来刻画。</strong>这是后面所有讨论的前提。</p>
+<h2 id="_3">二、建模：先分清“模型本身”与“模型的表现”</h2>
+<p>报告使用两种不同的数学对象。一个描述模型如何处理输入，另一个评价处理得好不好。</p>
+<h3 id="21">2.1 第一层：用函数描述模型如何处理输入</h3>
+<p>一个训练好的网络，可以看成从输入到输出的映射 f。对于深层网络，它由许多基块依次处理信息：</p>
+<div class="arithmatex">\[
+f_L=T_L\circ T_{L-1}\circ\cdots\circ T_1\circ f_0.
+\]</div>
+<p>这里，f₀ 是初始表示或嵌入，Tᵢ 是第 i 个基块，L 是基块数，也就是这里讨论的深度。符号 ∘ 表示“先做右边的变换，再做左边的变换”。</p>
+<p>“算子”在这里可以先理解成一种变换。一个 Transformer 基块把一组向量变成另一组向量；多个基块复合，就形成整个网络。报告所谓“算子乘积”，主要指这种依次作用。</p>
+<p>接下来固定研究路线，让网络不断加深。如果这些映射收敛，就得到：</p>
+<div class="arithmatex">\[
+f_*=\lim_{L\to\infty}f_L.
+\]</div>
+<p><strong>f* 是极限架构：它描述无限增加基块后，整个网络趋向怎样的输入—输出关系。</strong>它仍是一个映射，不是一个分数，也不是某一道题的答案。</p>
+<p>本报告主要研究宽度有限、深度增加的路线，因此模型规模 P 的增长主要通过加深来分析。宽度和深度同时增长，是报告列出的后续问题。</p>
+<h3 id="22">2.2 第二层：用性态函数评价模型表现</h3>
+<p>知道模型是一个映射，还需要知道它在任务上表现怎样。报告用性态函数表示这种评价：</p>
+<div class="arithmatex">\[
+\mathcal E(N,P,K).
+\]</div>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>表示什么</th>
+<th>它改变哪一部分</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>N：数据规模</td>
+<td>用于训练的样本有多少。</td>
+<td>模型从多少数据中学习。</td>
+</tr>
+<tr>
+<td>P：模型规模</td>
+<td>参数规模等架构容量。</td>
+<td>可采用多大的模型。</td>
+</tr>
+<tr>
+<td>K：训练步数</td>
+<td>优化算法更新参数多少次。</td>
+<td>把已有模型训练到什么程度。</td>
+</tr>
+<tr>
+<td>L：网络深度</td>
+<td>一次前向计算经过多少个基块。</td>
+<td>本文用 L 表示，避免与训练步数 K 混淆。</td>
+</tr>
+</tbody>
+</table>
+<p>在固定任务、数据分布、模型族和训练规则后，𝓔 将不同资源配置对应到一个表现指标。若它表示泛化误差，通常越小越好。K 与 L 尤其不能混淆：<strong>增加训练步数，是反复修改参数；增加深度，是一次处理输入时经过更多层。</strong></p>
+<p>两层关系可以这样理解：</p>
+<div class="mermaid">flowchart TD
+ A["数据 N、模型规模 P、训练步数 K"] --&gt; B["得到训练后的模型映射 f"]
+ B --&gt; C["在任务上评价，得到性能 E"]
+ D["研究路线：固定宽度，增加深度 L"] --&gt; E["网络映射是否趋近极限架构 f*"]
+ E --&gt; F["再结合训练与统计条件"]
+ F --&gt; G["分析性能极限 E∞ 及其逼近速度"]</div>
+<p><strong>报告的关键转向：先研究架构是否允许稳定的极限映射，再结合训练与数据条件研究它的表现。</strong>所以架构是核心，但架构不代替训练和数据。</p>
+<h2 id="_4">三、机制：什么样的基块，能够组成稳定的极限架构？</h2>
+<p>现在只关注上一部分的第一层：不断把 T₁、T₂、T₃……接起来，为什么可能收敛？报告引入的 Lipschitz、凝聚和不动点，都是为回答这个问题服务的。</p>
+<h3 id="31">3.1 先看信息差异如何传播</h3>
+<p>两个输入稍有不同，经过一层以后，它们的差异可能缩小、放大或保持。这种变化决定了网络加深后的长期行为：</p>
+<ul>
+<li>如果差异持续被压缩，系统容易稳定，但可能把原本应该区分的信息也抹掉。</li>
+<li>如果差异持续被放大，微小扰动可能累积，稳定性就会成为问题。</li>
+<li>如果某些方向得到保留，另一些方向逐渐衰减，系统就可能同时保有信息与稳定性。</li>
+</ul>
+<p>普通 Lipschitz 常数描述单次变换对输入差异的最大放大倍数。报告的 <strong>Lip 特征数</strong>进一步刻画反复作用后的长期放大尺度；两者的精确定义放在文末。</p>
+<p>在报告的理论设定中，Lip 小于 1、等于 1、大于 1，用来区分压缩、临界与可能扩张的长期状态。真正关注的不是一个孤立数字，而是：<strong>深度增加时，模型还能否保留有用的输入差别，同时避免扰动失控？</strong></p>
+<h3 id="32">3.2 一个贯穿后文的教学例子</h3>
+<p>假设输入是两个数 (a,b)，而任务只关心 a。我们人为构造一组基块：</p>
+<div class="arithmatex">\[
+T_i(a,b)=(a,2^{-i}b).
+\]</div>
+<p>它们始终保留 a，逐渐削弱 b。依次经过前三层：</p>
+<div class="arithmatex">\[
+(a,b)\longrightarrow(a,b/2)\longrightarrow(a,b/8)\longrightarrow(a,b/64).
+\]</div>
+<p>继续增加层数，结果趋向 (a,0)。这个例子把报告中的三个抽象概念放在了一起：</p>
+<p><strong>不动点。</strong>任意 (a,0) 经过任何一层都不再改变，所以是不动点。不同 a 对应不同不动点，系统稳定以后仍能区分输入。</p>
+<p><strong>投影。</strong>极限变换 T(a,b)=(a,0) 把信息送到横轴上；已经在横轴上的点保持不变。重复作用也不再改变结果，即 T²=T。</p>
+<p><strong>凝聚。</strong>越往后的 Tᵢ，越接近这一投影 T。用欧氏算子范数衡量，偏差为 2⁻ⁱ，所有偏差的和有限。</p>
+<p>这是教学例子，不是对真实模型的拟合。例子已经人为指定“a 有用、b 可忽略”；真实模型要靠任务、数据和训练学到应该保留什么。<strong>稳定机制本身，不会替我们决定什么叫正确。</strong></p>
+<h3 id="33">3.3 为什么还需要“凝聚”，不能只要求不放大？</h3>
+<p>因为“不放大差异”不保证“最终停下来”。例如每次在平面上旋转 90°，距离一直不变，但一般轨道会不断循环。</p>
+<p>因此，报告还约束深层基块如何变化：</p>
+<div class="arithmatex">\[
+T_i\to T,\qquad
+\sum_{i=1}^{\infty}\|T_i-T\|&lt;\infty.
+\]</div>
+<p>前半句要求后续基块趋向同一个稳定变换；后半句要求偏差衰减得足够快，累计偏离有限。仅有“越来越相似”还不够：1/i 趋于零，但它的无穷和发散；2⁻ⁱ 则可求和。</p>
+<p><strong>在报告所设的算子空间与其他假设下，定理 2.1 用两个核心条件刻画极限架构的存在：足够深处的基块满足 Lip(Tᵢ)≤1，并以可求和的偏差凝聚到适当的投影非扩张算子。</strong>再加入训练与数据条件，才进一步讨论性能极限。</p>
+<p>至此，主线完成了第一步：把“加深以后是否有稳定结构”变成了对基块性质和组装方式的研究。</p>
+<h2 id="_5">四、推论：有了极限架构，怎样解释临界性、有限实现和尺度律？</h2>
+<p>这三件事看起来不同，其实依次回答：稳定结构能否保留丰富行为、有限网络能否实现它、实现到某种精度需要多少资源。</p>
+<h3 id="41">4.1 临界性：稳定下来，同时保留不同输入</h3>
+<p>看上一节的例子：a 始终保留，b 逐渐消失。沿 a 方向，两输入之间的差异不变，因此它的 Lip 特征数为 1；最终结果又能稳定在 (a,0)。</p>
+<p>这说明了报告为何强调 <strong>Lip=1 的临界环境</strong>：它允许某些信息持续保留，同时其他变化逐渐衰减。相比把所有输入都压向同一个点，这种结构能够容纳更丰富的长期行为。</p>
+<p>但临界性只是其中一个环节。旋转同样具有 Lip=1，却不收敛；因此要和上一节的凝聚、不动点等条件一起理解。</p>
+<h3 id="42">4.2 有限实现：不需要真的造出无限深的网络</h3>
+<p>仍看同一个例子。无限层的目标是 (a,0)，只经过三层时得到 (a,b/64)。虽然还没到极限，但误差已经能量化。</p>
+<p>一般地，报告把极限架构写成：</p>
+<div class="arithmatex">\[
+f_*=f_L+(f_*-f_L).
+\]</div>
+<p>第一项是有限深度的模型，第二项是尚未保留的尾项。<strong>只要能证明尾项足够小，有限网络就能近似实现极限系统。</strong>等式本身是分解，真正的理论内容在于对尾项的控制。</p>
+<p>这回答了报告的“无穷维问题为什么可以用有限维技术处理”：实际实现所需的是足够好的近似，而非真实的无限资源。模型需要多大，取决于允许误差和尾项衰减速度。</p>
+<p>报告借此联系通用权值子空间假说，但不能把联系扩大为“所有模型共享同一个低维空间”。有限架构近似与权重的低秩结构是不同对象；相关共享结构也有架构依赖性。详见<a href="https://github.com/toshi2k2/unisub">该假说的作者说明</a>。</p>
+<h3 id="43">4.3 尺度律：从“能够逼近”进一步问“逼近多快”</h3>
+<p>现在回到第二层，也就是任务表现。若性能极限存在：</p>
+<div class="arithmatex">\[
+\mathcal E_\infty=\lim_{N,P,K\to\infty}\mathcal E(N,P,K),
+\]</div>
+<p>就可以研究：</p>
+<div class="arithmatex">\[
+|\mathcal E(N,P,K)-\mathcal E_\infty|
+\leq \delta(N,P,K).
+\]</div>
+<p>左边是有限资源下与极限表现的差距；右边给出差距的上界。<strong>尺度律在这个框架中的角色，就是描述差距随资源变化怎样缩小。</strong></p>
+<p>为了知道差距来自哪里，可以依次设想：先把训练做充分，再把模型增大，最后把样本数增大。这样得到三个来源：</p>
+<table>
+<thead>
+<tr>
+<th>差距来源</th>
+<th>直觉</th>
+<th>对应变量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>优化差距</td>
+<td>已有数据和模型，但训练还没充分。</td>
+<td>K：训练步数。</td>
+</tr>
+<tr>
+<td>架构差距</td>
+<td>训练已充分，有限架构仍不能完全逼近极限架构。</td>
+<td>P：模型规模。</td>
+</tr>
+<tr>
+<td>统计差距</td>
+<td>模型足够大，但有限样本仍不足以代表任务分布。</td>
+<td>N：数据规模。</td>
+</tr>
+</tbody>
+</table>
+<p>这给尺度律一个实际含义：<strong>先判断什么在限制表现，再判断该投入数据、模型容量还是训练。</strong>例如数据覆盖不足时，只增加训练步数未必能消除统计差距。</p>
+<p>常见的两种速度需要区分：</p>
+<ul>
+<li><strong>幂律</strong>：差距形如 aP⁻ᵅ。P 翻倍，差距乘以 2⁻ᵅ；若 α=1/2，规模增至四倍，差距项才减半。</li>
+<li><strong>指数律</strong>：差距形如 aqᴾ，其中 0＜q＜1。P 每增加同样的数量，差距乘以固定比例。</li>
+</ul>
+<p>报告的意思是，速度要由优化算法、基块性质和组装方式来推导。它在附加条件下展示了 P⁻¹ᐟ² 形式的规模误差上界；这不是所有真实 LLM 的统一实测指数。临界条件下能否给出一般速率，也仍需进一步条件。</p>
+<p><strong>至此，逻辑闭合了：极限存在提供分析对象，极限表现描述能力，逼近速度说明有限规模如何接近它。</strong>前文的临界性与有限实现，分别解释了这个对象怎样保留丰富行为、怎样由实际网络近似。</p>
+<h2 id="_6">五、对照现实：架构与实验分别验证主线中的哪一步？</h2>
+<h3 id="51-gpt">5.1 GPT 类架构：基块的具体结构会改变长期行为</h3>
+<p>报告把上述分析用于 GPT 类模型。其中，GPT-2 类的基块示意为：</p>
+<div class="arithmatex">\[
+T=(I+\mathrm{MLP}\circ\mathrm{LN})
+\circ(I+\mathrm{MSA}\circ\mathrm{LN}).
+\]</div>
+<p>它可以按处理顺序读：先归一化 LN，经过多头自注意力 MSA，同时通过 I 保留残差通路；再归一化，经过前馈网络 MLP，再保留残差通路。</p>
+<p>这段分析想说明：<strong>规模不是唯一变量，信息经过每一层时如何变化，也会影响能否持续加深。</strong>LayerNorm 与残差连接之所以出现在报告中，是因为它们会改变算子性质，而不仅是工程组件的名称。</p>
+<p>报告对 GPT-1／GPT-2 类的比较，应理解为其特定架构与假设下的分析；不应扩大为“所有后归一化网络都不能训练”，或“只要有 LayerNorm 就满足全部稳定性条件”。</p>
+<h3 id="52">5.2 四组实验，各自只对应主线的一部分</h3>
+<table>
+<thead>
+<tr>
+<th>实验</th>
+<th>观察</th>
+<th>它在主线中支持什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LayerNorm 对照</td>
+<td>在报告设置下，加归一化后，深层网络的相关指标及训练、测试损失更稳定。</td>
+<td>基块设计与加深后的稳定性有关。</td>
+</tr>
+<tr>
+<td>跨层输出相似性</td>
+<td>对若干开源模型，各层接受相同信息时，许多层的输出方向相似。</td>
+<td>为凝聚假设提供经验线索。</td>
+</tr>
+<tr>
+<td>线性模型双下降</td>
+<td>特定最小二乘与统计设定下，越过插值阈值后，继续增加规模可能再次降低泛化误差。</td>
+<td>说明必须分析具体的极限表现，不能只凭“参数多会过拟合”的直觉判断。</td>
+</tr>
+<tr>
+<td>图像超分辨展示</td>
+<td>报告展示线性极限架构在该任务上的效果。</td>
+<td>提供极限系统的应用例子；截图不足以做定量性能比较。</td>
+</tr>
+</tbody>
+</table>
+<p>双下降可以这样理解：在“刚好够拟合训练集”附近，模型可能为了拟合噪声而变得敏感；进入更强的过参数化区域后，在某些分布与解选择条件下，方差成分又会降低。但偏差可能仍在，所以方差下降不等于总误差归零。</p>
+<p>这些实验支持的是特定机制和设定，并未让全部理论假设自动成为现实事实。例如余弦相似只衡量方向，不能单凭它证明算子范数收敛及偏差可求和。</p>
+<h3 id="53">5.3 回到报告最初的三个核心问题</h3>
+<table>
+<thead>
+<tr>
+<th>原始问题</th>
+<th>经过前面的推导，回答是什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P1：涌现与尺度律</td>
+<td>在报告框架中，用性能极限组织对能力的讨论，用接近极限的速度组织尺度律。</td>
+</tr>
+<tr>
+<td>P2：无限问题如何有限实现</td>
+<td>通过有限架构加可控尾项，实现给定精度下的近似。</td>
+</tr>
+<tr>
+<td>P3：在什么条件下发生</td>
+<td>研究基块长期放大性质与凝聚结构，并结合训练和数据条件；临界性解释保留丰富行为的可能机制。</td>
+</tr>
+</tbody>
+</table>
+<p>当前最重要的未完成工作，是进一步连接“抽象极限结构”与“某项具体能力”：例如究竟得到什么非线性极限映射，它为什么对应推理、理解或泛化，以及在现实规模下误差究竟多大。</p>
+<h2 id="_7">六、两条延伸：能力之外，还要研究可靠性与安全性</h2>
+<p>报告开头另外提出 P4 和 P5。它们关心模型有能力之后，是否可靠、是否安全，使用的是另外的分析视角。放在这里，可以看清它们与极限理论主线的关系。</p>
+<h3 id="61">6.1 可靠性：做对任务，与经受扰动、避免幻觉，是不同要求</h3>
+<p>精度衡量指定任务上的正确程度；鲁棒性衡量输入扰动后表现是否稳定；幻觉指生成内容缺乏事实或上下文支持。它们不会因为模型规模变大就自动成为同一个指标。</p>
+<p>报告借助神经不确定性关系，尝试把对抗脆弱性与幻觉联系起来。直观上，精细区分类别可能伴随某些方向上的高敏感性；生成过程若缺乏充分约束，也可能产生语言流畅、任务上却错误的答案。报告中的“去洗车却建议把车留在家”，正是后一种现象的例子。</p>
+<p>相关研究的数学关系依赖特定损失状态与变量定义，因此“不可能三角”应作为该分析框架下的概括，不能当作所有系统都无法同时改善精度、鲁棒性与幻觉的普遍结论。<a href="https://arxiv.org/abs/2603.19562">Neural Uncertainty Principle</a></p>
+<h3 id="62">6.2 安全性：危险输出能否到达，内部信息能否恢复？</h3>
+<p>报告用两个数学概念分别讨论：<br>
+<strong>满射性</strong>关注输出的可达性：如果某个映射覆盖整个目标空间，那么每个目标输出都存在对应输入。报告由此讨论危险行为是否可能被触发。</p>
+<p><strong>单射性</strong>关注信息是否丢失：如果不同输入总是映射到不同表示，那么对已产生的表示，原输入在数学上可以唯一确定。报告由此讨论隐藏状态的隐私风险。</p>
+<p>这两条推理必须先说明映射对象：</p>
+<table>
+<thead>
+<tr>
+<th>对象</th>
+<th>已核对的研究范围</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>连续向量 → 连续向量</td>
+<td>满射研究分析相应 Transformer 变换；不能直接变成离散文字提示到任意聊天回复的结论。</td>
+</tr>
+<tr>
+<td>输入 token → 连续隐藏状态</td>
+<td>单射与 SIPIT 研究讨论信息保留和隐藏激活反演；不等于从普通聊天回答恢复全部输入。</td>
+</tr>
+</tbody>
+</table>
+<p>满射论文作者在<a href="https://astro-eric.github.io/blogs/surjective/">说明文章</a>中专门区分了连续空间、离散语言与自回归生成；<a href="https://arxiv.org/abs/2510.15511">SIPIT 论文</a>研究的反演也有相应的模型与信息访问条件。</p>
+<p>因此，这部分应留下的认识是：<strong>向量表示不天然等于脱敏，行为对齐也不能独自充当完整安全证明。</strong>是否真的能越狱、反演需要什么访问能力、实际计算是否可行，要继续在具体系统中分析。</p>
+<h2 id="_8">补充阅读：数学细节、适用范围与来源</h2>
+<p>以下内容供回查，不影响从第一部分到第六部分顺序阅读。</p>
+<p><strong>数学细节：符号、贯穿例子、误差分解与收敛条件</strong></p>
+<h3 id="_9">数学细节</h3>
+<h4 id="lipschitz">两种“Lipschitz 量”为什么不能混用？</h4>
+<p>普通 Lipschitz 常数刻画单次变换：</p>
+<div class="arithmatex">\[
+L(T)=\sup_{x\ne y}\frac{\|T(x)-T(y)\|}{\|x-y\|}.
+\]</div>
+<p>报告使用的 Lip 特征数刻画长期反复作用：</p>
+<div class="arithmatex">\[
+\operatorname{Lip}(T)=\lim_{n\to\infty}[L(T^n)]^{1/n}.
+\]</div>
+<p>Tⁿ 表示同一算子的 n 次复合。前者限制单次最大放大，后者描述长期指数尺度；某个变换可能短暂放大一些方向，长期却衰减。有限维线性情形中，后者与谱半径相联系。</p>
+<p>截图还写出导数谱半径与 Lip 数的关系。推广到一般非线性情形需要核对完整命题的空间、范数和正则条件，本文不将截图等式直接当作通用公式。截图中的 ℓ(T) 是距离比的下界；若它严格大于零，就不会完全合并不同输入。m(A) 则用于残差／增生结构的相关分析。</p>
+<h4 id="_10">贯穿例子的完整结果</h4>
+<p>正文中的 Tᵢ(a,b)=(a,2⁻ⁱb)，依次复合 L 层后得到：</p>
+<div class="arithmatex">\[
+f_L(a,b)=\left(a,2^{-L(L+1)/2}b\right),\qquad f_*(a,b)=(a,0).
+\]</div>
+<p>误差为：</p>
+<div class="arithmatex">\[
+\|f_L(a,b)-f_*(a,b)\|=|b|\,2^{-L(L+1)/2}.
+\]</div>
+<p>Tᵢ 与投影 T 的算子范数差为 2⁻ⁱ，偏差可求和；沿 a 方向保留差异，使各个 Tᵢ 的普通 Lipschitz 常数与 Lip 特征数均为 1。它展示了凝聚、临界、多不动点和有限逼近之间的关系，<strong>其衰减速度是这个人为例子的结果，不是 LLM 尺度律。</strong></p>
+<h4 id="_11">三类误差的代数分解</h4>
+<p>在相关极限存在时，可以加减中间项，得到：</p>
+<div class="arithmatex">\[
+\begin{aligned}
+\mathcal E(N,P,K)-\mathcal E_\infty
+={}&amp;[\mathcal E(N,P,K)-\mathcal E(N,P,\infty)]\\
+&amp;+[\mathcal E(N,P,\infty)-\mathcal E(N,\infty,\infty)]\\
+&amp;+[\mathcal E(N,\infty,\infty)-\mathcal E_\infty].
+\end{aligned}
+\]</div>
+<p>三项依次对应优化、架构、统计差距。这首先是代数恒等式；要得到上界，需要控制各项绝对值，不能默认各项天然非负。</p>
+<h4 id="_12">为什么收敛速率需要额外条件？</h4>
+<p>报告使用的强拟非扩张性质形如：</p>
+<div class="arithmatex">\[
+\|T_if-f^*\|^2
+\leq\|f-f^*\|^2-\gamma\|T_if-f\|^2,\qquad\gamma&gt;0.
+\]</div>
+<p>它把“距离没有增加”加强为“变化量与进展之间存在可量化关系”，为估计速率提供工具。具体速率还依赖其余假设。报告也比较直接堆叠的 T 模式与残差式 A 模式，在相应条件下讨论条件与速度的取舍，不能直接变成所有残差网络的工程性能排序。</p>
+<p>S16 总误差公式存在文字叠印，训练项无法可靠完整辨认，本文没有补造系数。S17 展示的 P⁻¹ᐟ² 是附加条件下的规模误差上界；经验尺度律则是特定实验中的拟合，二者不应混同。</p>
+<h4 id="_13">多变量极限为何要注意增长路径？</h4>
+<p>即使 N、P 都趋于无穷，结果也可能随它们的比例变化。例如 P/(N+P)，在 P=N 时趋于 1/2，在 P=N² 时趋于 1。</p>
+<p>报告的线性页分别讨论 P/N 趋于常数、P=Nᵅ、N 固定且 P 增大等情形。应分别理解各自的渐近结果，而不能未经证明就合并成与增长路径无关的统一极限。</p>
+<p><strong>适用范围与开放问题</strong></p>
+<h3 id="_14">阅读结论时保留哪些边界？</h3>
+<p><strong>建模与能力的边界。</strong>报告把涌现放进极限存在的框架，不等于已经证明通常所说的能力突然出现。一个错误率很高的常数模型也可以有极限；具体能力需要合适指标与任务分析。</p>
+<p><strong>理论与实证的边界。</strong>存在性定理带有算子类、空间与其他前提，不能当成任意架构的无条件规律。有限实验支持部分机制，不证明所有模型都满足全部条件。图中的 Lip 估计与理论特征数是否相同，也需核对测量定义。</p>
+<p><strong>实验中的两个具体疑点。</strong>第一，LayerNorm 页展示的指标远小于 1，前文强调的临界数值为 1，需要区分算子和测量层级才能对齐。第二，层输出余弦相似主要反映方向相似，不足以证明算子范数收敛及可求和条件。</p>
+<p><strong>架构与数据的边界。</strong>架构限制哪些长期行为可能出现，但训练后的算子包含学到的参数。不能据此推成“数据不重要”，也不能把同架构中的共享子空间扩大为所有网络共用一个终点。</p>
+<p><strong>双下降与最优规模的边界。</strong>线性例子的方差趋小不代表总误差为零，还要看偏差及不可约噪声是否被计入。结尾提到的 P=N² 观察有特定分析／实验背景，不能当成通用的模型参数与 token 配比规则；语言元数据、公理体系等问句是研究猜想。</p>
+<p><strong>安全命题的边界。</strong>满射与单射的论文分析不同映射；单射仅保证在值域上逆像唯一，实际反演还取决于信息访问及算法条件。“almost always”是相应数学设定下的几乎处处或几乎必然，并非所有具体系统的绝对保证。</p>
+<h3 id="_15">开放问题：这套体系下一步缺什么？</h3>
+<p>报告的八项问题可整理为四组：</p>
+<table>
+<thead>
+<tr>
+<th>需要补上的环节</th>
+<th>报告列出的具体问题</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>更完整的扩展路线</td>
+<td>宽度与深度共同增长；样本维度随规模变化。</td>
+</tr>
+<tr>
+<td>更广泛的分析工具</td>
+<td>随机矩阵方法推广到更多损失／模型；超出 Lipschitz 算子类。</td>
+</tr>
+<tr>
+<td>更有依据的假设</td>
+<td>极限存在性与传统复杂性约束的关系；真解等先验能否从架构与激活函数推出。</td>
+</tr>
+<tr>
+<td>更具体的能力与动力学</td>
+<td>非线性极限的具体形式及其能力含义；临界附近的周期、振荡与收敛速度。</td>
+</tr>
+</tbody>
+</table>
+<p>S16 将无附加条件的临界尺度律列为开放问题，S24 有“临界条件下并不存在尺度律”的较强措辞。本文采用保守且一致的表述：现有条件不足以保证统一的临界尺度律，部分情形可能不收敛；并非所有临界系统都已被证明不存在尺度律。</p>
+<p><strong>参考资料与 25 张原图索引</strong></p>
+<h3 id="_16">参考资料</h3>
+<p>资料用于补充定义、核对研究对象与边界；报告内容主要来自用户提供的图片。</p>
+<ul>
+<li><a href="https://arxiv.org/abs/2604.24037">A Limit Theory of Foundation Models</a>：对应报告主线的论文；核对建模思路与极限架构框架。</li>
+<li><a href="https://openai.com/index/scaling-laws-for-neural-language-models/">Scaling Laws for Neural Language Models</a>：经验幂律的背景与术语。</li>
+<li><a href="https://arxiv.org/abs/2512.05117">The Universal Weight Subspace Hypothesis</a> 与<a href="https://github.com/toshi2k2/unisub">作者代码库</a>：共享子空间的架构依赖性。</li>
+<li><a href="https://arxiv.org/abs/2603.19562">Neural Uncertainty Principle</a>：可靠性部分的研究对象；本文未独立复核其全部数学证明。</li>
+<li><a href="https://arxiv.org/abs/2510.15511">Language Models are Injective and Hence Invertible</a> 与<a href="https://github.com/giorgosnikolaou/SIPIT">SIPIT 官方实现</a>：隐藏状态反演与文本输出的区别。</li>
+<li><a href="https://astro-eric.github.io/blogs/surjective/">Can Transformers Do Everything, and Undo It Too?</a>：满射论文作者对连续空间、离散语言与自回归生成差别的说明。</li>
+</ul>
+<h3 id="_17">原图索引</h3>
+<p>S 编号按整理顺序排列，时间取自截图文件名。</p>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>文件名中的时间</th>
+<th>主要内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>S01</td>
+<td>IMG · 095718</td>
+<td>P1：智能涌现与经验尺度律。</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>IMG · 100003</td>
+<td>P2：有限维技术与通用权值子空间。</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>IMG · 100102</td>
+<td>P3：临界动力学，部分遮挡。</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>IMG · 100109</td>
+<td>P3：同页较清晰版本。</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>IMG · 100138</td>
+<td>P4：精度、鲁棒与幻觉。</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>IMG · 100211</td>
+<td>P5：满射、单射与安全。</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>IMG · 100412</td>
+<td>P5：报告对满射、单射的安全推论。</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>Screenshot · 100952</td>
+<td>性态函数与极限形式化。</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>Screenshot · 101217</td>
+<td>基块复合与极限架构。</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>Screenshot · 101412</td>
+<td>算子无穷乘积、不动点与凝聚。</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>Screenshot · 101610</td>
+<td>Lipschitz 常数、Lip 数及相关特征量。</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>Screenshot · 101731</td>
+<td>鱼群类比与 Lip 条件。</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>Screenshot · 101825</td>
+<td>定理 2.1：存在性判据。</td>
+</tr>
+<tr>
+<td>S14</td>
+<td>Screenshot · 101924</td>
+<td>推论：临界动力学。</td>
+</tr>
+<tr>
+<td>S15</td>
+<td>Screenshot · 102012</td>
+<td>推论：有限部分与衰减尾项。</td>
+</tr>
+<tr>
+<td>S16</td>
+<td>Screenshot · 102057</td>
+<td>定理 2.2：尺度律，公式局部叠印。</td>
+</tr>
+<tr>
+<td>S17</td>
+<td>Screenshot · 102110</td>
+<td>定理 2.3：GPT 类架构分析。</td>
+</tr>
+<tr>
+<td>S18</td>
+<td>Screenshot · 102126</td>
+<td>LayerNorm 与 Lip 指标。</td>
+</tr>
+<tr>
+<td>S19</td>
+<td>Screenshot · 102158</td>
+<td>LayerNorm 与训练、测试损失。</td>
+</tr>
+<tr>
+<td>S20</td>
+<td>Screenshot · 102204</td>
+<td>跨层输出相似性与凝聚实验。</td>
+</tr>
+<tr>
+<td>S21</td>
+<td>Screenshot · 102240</td>
+<td>线性最小二乘、不同增长情形与双下降。</td>
+</tr>
+<tr>
+<td>S22</td>
+<td>Screenshot · 102316</td>
+<td>图像超分辨应用展示。</td>
+</tr>
+<tr>
+<td>S23</td>
+<td>Screenshot · 102407</td>
+<td>开放问题 1—4。</td>
+</tr>
+<tr>
+<td>S24</td>
+<td>Screenshot · 102415</td>
+<td>开放问题 5—8。</td>
+</tr>
+<tr>
+<td>S25</td>
+<td>Screenshot · 102421</td>
+<td>总结、P=N² 观察与探索性定位。</td>
+</tr>
+</tbody>
+</table>
+<p>初次整理：2026-09-19；结构重写：2026-09-20。依据 25 张图片，合并了重复拍摄的 P3 页。部分照片有遮挡，S16 公式叠印，S22 缺少定量信息。</p>
+
+
+
+
+
+
+
+
+
+
+
+
+<div class="md-typeset" style="margin-top: 2rem;">
+  
+    <nav class="post-nav" aria-label="文章分页导航">
+      
+        <a class="post-nav__link post-nav__link--prev" href="../rag/optimization/">
+          <span class="post-nav__label">上一篇</span>
+          <span class="post-nav__title">RAG · 检索优化</span>
+        </a>
+      
+      
+        <a class="post-nav__link post-nav__link--next" href="../../../LLMZtH/LLMWAF/">
+          <span class="post-nav__label">下一篇</span>
+          <span class="post-nav__title">LLM防火墙</span>
+        </a>
+      
+    </nav>
+  
+
+  <h2 id="__comments">评论</h2>
+
+  <script>
+    window.addEventListener("load", () => {
+      const heading = document.getElementById("__comments");
+
+      function loadComments() {
+        const giscusTheme = document.body.getAttribute("data-md-color-scheme") === "slate" ? "dark_dimmed" : "light";
+
+        const giscusScript = document.createElement("script");
+        giscusScript.src = "https://giscus.app/client.js";
+        giscusScript.setAttribute("data-repo", "maple-pwn/maple-pwn.github.io");
+        giscusScript.setAttribute("data-repo-id", "R_kgDOP5uLTQ");
+        giscusScript.setAttribute("data-category", "Comments");
+        giscusScript.setAttribute("data-category-id", "DIC_kwDOP5uLTc4C130e");
+        giscusScript.setAttribute("data-mapping", "pathname");
+        giscusScript.setAttribute("data-strict", "0");
+        giscusScript.setAttribute("data-reactions-enabled", "1");
+        giscusScript.setAttribute("data-emit-metadata", "0");
+        giscusScript.setAttribute("data-input-position", "bottom");
+        giscusScript.setAttribute("data-theme", giscusTheme);
+        giscusScript.setAttribute("data-lang", "zh-CN");
+        giscusScript.setAttribute("data-loading", "lazy");
+        giscusScript.setAttribute("crossorigin", "anonymous");
+        giscusScript.async = true;
+
+        heading.insertAdjacentElement("afterend", giscusScript);
+
+        // Theme sync
+        const observer = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.attributeName === "data-md-color-scheme") {
+              var theme = document.body.getAttribute("data-md-color-scheme") === "slate" ? "dark_dimmed" : "light";
+              var iframe = document.querySelector(".giscus-frame");
+              if (iframe) {
+                iframe.contentWindow.postMessage(
+                  { giscus: { setConfig: { theme: theme } } },
+                  "https://giscus.app"
+                );
+              }
+            }
+          });
+        });
+        observer.observe(document.body, { attributes: true });
+      }
+
+      if (!("IntersectionObserver" in window)) {
+        loadComments();
+        return;
+      }
+      const visible = new IntersectionObserver(entries => {
+        if (entries.some(entry => entry.isIntersecting)) {
+          visible.disconnect();
+          loadComments();
+        }
+      }, { rootMargin: "240px" });
+      visible.observe(heading);
+    }, { once: true });
+  </script>
+</div>
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden>
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"/></svg>
+  回到页面顶部
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      <script id="__config" type="application/json">{"base": "../../..", "features": ["content.code.copy", "content.code.select", "content.code.annotate", "navigation.titles", "navigation.tabs", "navigation.top"], "search": "../../../assets/javascripts/workers/search.973d3a69.min.js", "tags": null, "translations": {"clipboard.copied": "\u5df2\u590d\u5236", "clipboard.copy": "\u590d\u5236", "search.result.more.one": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.more.other": "\u5728\u8be5\u9875\u4e0a\u8fd8\u6709 # \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.none": "\u6ca1\u6709\u627e\u5230\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.one": "\u627e\u5230 1 \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.other": "# \u4e2a\u7b26\u5408\u6761\u4ef6\u7684\u7ed3\u679c", "search.result.placeholder": "\u952e\u5165\u4ee5\u5f00\u59cb\u641c\u7d22", "search.result.term.missing": "\u7f3a\u5c11", "select.version": "\u9009\u62e9\u5f53\u524d\u7248\u672c"}, "version": null}</script>
+    
+    
+  
+      <script src="../../../assets/javascripts/bundle.f55a23d4.min.js"></script>
+      
+        <script src="../../../resources/js/read-metrics.js"></script>
+      
+        <script src="../../../resources/js/sidebar-resize.js"></script>
+      
+    
+  
+    <script defer src="../../../resources/js/mathjax-config.js"></script>
+    <script defer src="../../../resources/mathjax/tex-mml-chtml.js"></script>
+  
+  
+    <script defer src="../../../resources/mermaid/mermaid.min.js"></script>
+    <script defer src="../../../resources/js/diagrams.js"></script>
+  
+
+  </body>
+</html>
