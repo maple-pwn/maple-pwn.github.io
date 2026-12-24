@@ -29,7 +29,6 @@ def on_page_markdown(markdown, *, page, **kwargs):
 def on_post_page(output, *, page, **kwargs):
     if page.meta.get("finance_outlook") is True:
         path = get_relative_url("thinking/finance-2027-2028/outlook", page.url)
-        includes = (f'<link rel="stylesheet" href="{path}.css">\n'
-                    f'    <script defer src="{path}.js"></script>\n')
+        includes = (f'<link rel="stylesheet" href="{path}.css?v=2">\n'
+                    f'    <script defer src="{path}.js?v=2"></script>\n')
         return output.replace("</head>", includes + "  </head>", 1)
-
