@@ -40,7 +40,6 @@
 flowchart TD
     N6["考点权重与复习导航"]:::tone4
     N7["复习提示"]:::tone4
-    N8["错题本"]:::tone3
     N9["考前速查单"]:::tone6
     N10["01 信息系统安全概述"]:::tone2
     N11["02 渗透测试原理与模糊测试"]:::tone2
@@ -57,8 +56,7 @@ flowchart TD
     N22["TEE 与机密计算选型对比"]:::tone2
     N23["10 容错计算与系统安全研究进展"]:::tone5
     N6 -->|"先看分级"| N7
-    N7 -->|"自测记录"| N8
-    N8 -->|"错因浓缩"| N9
+    N7 -->|"考前复习"| N9
     N6 -->|"大纲起点"| N10
     N10 -->|"攻防对抗"| N11
     N11 -->|"第一道防线"| N13
@@ -73,7 +71,6 @@ flowchart TD
     N22 -->|"前沿攻防"| N23
     classDef tone1 fill:#fff1f2,stroke:#e11d48,color:#172033,stroke-width:1.5px
     classDef tone2 fill:#fff7ed,stroke:#ea580c,color:#172033,stroke-width:1.5px
-    classDef tone3 fill:#fefce8,stroke:#ca8a04,color:#172033,stroke-width:1.5px
     classDef tone4 fill:#ecfdf5,stroke:#059669,color:#172033,stroke-width:1.5px
     classDef tone5 fill:#ecfeff,stroke:#0891b2,color:#172033,stroke-width:1.5px
     classDef tone6 fill:#f5f3ff,stroke:#7c3aed,color:#172033,stroke-width:1.5px

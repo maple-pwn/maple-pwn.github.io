@@ -40,7 +40,7 @@ flowchart TD
     R2 --> R3["第 3 轮 · P0 链路与高频简答<br/>Ch03 数据链路层 (17.7分: CRC/海明 · CSMA/CD · 自学习 · VLAN)"]
     R3 --> R4["第 4 轮 · P0 应用层与无线<br/>Ch06 应用层 (DNS/FTP/HTTP/DHCP) → Ch07 无线 (CSMA/CA · 三地址帧)"]
     R4 --> R5["第 5 轮 · P1 稳拿选择判断分<br/>Ch02 物理层 (奈氏/香农 · CDM) → Ch01 概述 (时延 · 五层封装)"]
-    R5 --> R6["第 6 轮 · 闭环冲刺<br/>错题本雷区预检 → 逐题自测 → 考前速查单"]
+    R5 --> R6["第 6 轮 · 考前自测<br/>逐题自测 → 考前速查单"]
 ```
 
 ---
@@ -89,6 +89,6 @@ flowchart TD
 - <input type="checkbox" aria-label="Ch03 数据链路层：秒算 CRC 模 2 除、零比特填充、CSMA/CD 最短帧长、交换机"> **Ch03 数据链路层**：秒算 CRC 模 2 除、零比特填充、CSMA/CD 最短帧长、交换机自学习表与 `802.1Q` Trunk 位置
 - <input type="checkbox" aria-label="Ch06 应用层：背熟 DNS 递归+迭代、FTP 主进程 5 步、HTTP/1.0 2RT"> **Ch06 应用层**：背熟 DNS 递归+迭代、FTP 主进程 5 步、HTTP/1.0 `2RTT`、DHCP 应用层 UDP `67/68` 与 DORA
 - <input type="checkbox" aria-label="Ch07 / Ch02 / Ch01：对比 CSMA/CD vs CA、默写 802.11 "> **Ch07 / Ch02 / Ch01**：对比 CSMA/CD vs CA、默写 802.11 三地址表、奈氏/香农与 CDM 内积、四大时延与五层封装
-- <input type="checkbox" aria-label="错题与速查闭环：逐条过完 错题本 TOP 15 雷区与 考前速查单"> **错题与速查闭环**：逐条过完 错题本 TOP 15 雷区与 考前速查单
+- <input type="checkbox" aria-label="考前速查单：对照速查单复习公式和易混概念"> **考前速查单**：对照速查单复习公式和易混概念
 
 *(非同源排除说明：本机目录中的计算机学院开卷卷、弘毅班报告、双学位卷等未计入网安闭卷主分值统计。)*

@@ -41,7 +41,7 @@ flowchart TD
     R2 --> R3["第 1 轮 · P0 度量与远程证明<br/>Ch07（静态 vs 动态 / IMA & EVM） → Ch08（Privacy CA / DAA / TNC）"]
     R3 --> R4["第 1 轮 · 补齐缺口<br/>上传并研读 Ch03（身份认证方法 / Kerberos）"]
     R4 --> R5["第 2 轮 · P1 核心理解<br/>Ch01（CIA / P2DR / PDRR） → Ch09（TEE / 机密计算） → Ch02（渗透 / Fuzz）"]
-    R5 --> R6["第 3 轮 · P2 扫读与自测闭环<br/>Ch10 → 逐题自测 & 错题本 → 考前速查单"]
+    R5 --> R6["第 3 轮 · P2 扫读与自测<br/>Ch10 → 逐题自测 → 考前速查单"]
 ```
 
 ## 三、全书各章原课件小节与页码速查索引
@@ -73,4 +73,4 @@ flowchart TD
 - <input type="checkbox" aria-label="Ch07 对比静态 vs 动态度量、理清 boot_aggregate/PCR 10/ive"> **Ch07** 对比静态 vs 动态度量、理清 `boot_aggregate`/`PCR 10`/`iversion`/`security.ima`/`security.evm`
 - <input type="checkbox" aria-label="Ch08 默画 Privacy CA 5 步时序、说清 DAA 匿名性与证据可信性 4 保障"> **Ch08** 默画 Privacy CA 5 步时序、说清 DAA 匿名性与证据可信性 4 保障、理清 TNC 8 步流程
 - <input type="checkbox" aria-label="Ch01 / Ch02 / Ch09 过完 CIA/P2DR/PDRR、渗透 5 阶段/Fu"> **Ch01 / Ch02 / Ch09** 过完 CIA/P2DR/PDRR、渗透 5 阶段/Fuzzing 4 局限、TrustZone/SGX/SEV-SNP/TDX/CCA 与思考题
-- <input type="checkbox" aria-label="错题本与速查单：重做错题，检查遗漏的知识点。"> **错题本与速查单**：重做错题，检查遗漏的知识点。
+- <input type="checkbox" aria-label="考前速查单：对照速查单检查遗漏的知识点。"> **考前速查单**：对照速查单检查遗漏的知识点。

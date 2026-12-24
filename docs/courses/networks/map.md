@@ -103,7 +103,6 @@ flowchart TD
     N13["05 传输层"]:::tone1
     N14["06 应用层"]:::tone1
     N15["考点权重与复习导航"]:::tone4
-    N16["错题本"]:::tone3
     N17["考前速查单"]:::tone6
     N6 -->|"时延与分层 → 物理信号"| N7
     N7 -->|"比特流 → 封装成帧"| N8
@@ -113,11 +112,9 @@ flowchart TD
     N11 -->|"汇总 → 动态路由与过渡"| N12
     N10 -->|"主机到主机 → 进程到进程"| N13
     N13 -->|"端口复用 → 应用层协议"| N14
-    N15 -->|"自测错题沉淀"| N16
-    N16 -->|"考前 1~2 页浓缩"| N17
+    N15 -->|"考前复习"| N17
     classDef tone1 fill:#fff1f2,stroke:#e11d48,color:#172033,stroke-width:1.5px
     classDef tone2 fill:#fff7ed,stroke:#ea580c,color:#172033,stroke-width:1.5px
-    classDef tone3 fill:#fefce8,stroke:#ca8a04,color:#172033,stroke-width:1.5px
     classDef tone4 fill:#ecfdf5,stroke:#059669,color:#172033,stroke-width:1.5px
     classDef tone6 fill:#f5f3ff,stroke:#7c3aed,color:#172033,stroke-width:1.5px
 ```

@@ -102,7 +102,6 @@ flowchart TD
     N13["09 匹配与指派"]:::tone2
     N14["考场选型口诀"]:::tone6
     N15["考点权重与复习导航"]:::tone4
-    N16["错题本"]:::tone3
     N17["考前速查单"]:::tone6
     N5 -->|"堆 → 堆排序"| N6
     N6 -->|"递推求解"| N7
@@ -112,11 +111,9 @@ flowchart TD
     N10 -->|"MST 思想延伸至最短路"| N11
     N11 -->|"DFS / 最短路 → 搜索剪枝"| N12
     N12 -->|"任务指派 → 匈牙利多项式解"| N13
-    N15 -->|"自测错题沉淀"| N16
-    N16 -->|"考前极限浓缩"| N17
+    N15 -->|"考前复习"| N17
     classDef tone1 fill:#fff1f2,stroke:#e11d48,color:#172033,stroke-width:1.5px
     classDef tone2 fill:#fff7ed,stroke:#ea580c,color:#172033,stroke-width:1.5px
-    classDef tone3 fill:#fefce8,stroke:#ca8a04,color:#172033,stroke-width:1.5px
     classDef tone4 fill:#ecfdf5,stroke:#059669,color:#172033,stroke-width:1.5px
     classDef tone5 fill:#ecfeff,stroke:#0891b2,color:#172033,stroke-width:1.5px
     classDef tone6 fill:#f5f3ff,stroke:#7c3aed,color:#172033,stroke-width:1.5px
