@@ -10,3 +10,9 @@ window.MathJax = {
     skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
   }
 };
+
+// Load the cancellation extension before lazy typesetting starts on pages that use it.
+if (document.querySelector('article')?.textContent.includes('\\cancel{')) {
+  window.MathJax.loader.load.push('[tex]/cancel');
+  window.MathJax.tex.packages['[+]'].push('cancel');
+}
