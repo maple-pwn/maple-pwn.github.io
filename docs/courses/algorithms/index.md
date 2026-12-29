@@ -3,6 +3,20 @@
 !!! abstract "课程与反推范围说明"
     本导航基于武汉大学国家网络安全学院 **6 套同源期末真题**（`2019-2020` 至 `2025-2026 A 卷`，不含期中卷与外院卷）、**新版官方考纲**（`考试范围.docx`）及 **10 份现行 PPTX 课件（共 598 页）** 反向标定权重。
 
+??? example "交互演示 · 按章节跳转"
+    点选题目可直接跳到正文中的演示。播放时可以调速，也可以拖动进度条或用左右方向键逐步查看。
+
+    - **01 堆与并查集**　[二分搜索](01.md#lab-binary-search) · [选择排序](01.md#lab-selection-sort) · [插入与上移 / 删除堆顶 / 删除指定位置](01.md#lab-heap-insert) · [自底向上建堆 / 逐个插入建堆](01.md#lab-heap-bottom) · [按秩合并](01.md#lab-union-rank) · [路径压缩](01.md#lab-path-compression)
+    - **02 排序**　[冒泡排序 / 选择排序](02.md#lab-bubble-sort) · [直接插入排序](02.md#lab-insertion-sort) · [希尔排序](02.md#lab-shell-sort) · [堆排序](02.md#lab-heap-sort) · [快速排序](02.md#lab-quick-sort) · [归并排序](02.md#lab-merge-sort) · [朴素四路归并 / 胜者树 / 败者树](02.md#lab-multi-merge) · [桶排序](02.md#lab-bucket-sort) · [计数排序](02.md#lab-counting-sort) · [基数排序](02.md#lab-radix-sort)
+    - **03 递归**　[阶乘的调用栈](03.md#lab-factorial) · [汉诺塔](03.md#lab-hanoi) · [递归选择 / 递归插入 / 递归冒泡 / 递归二分](03.md#lab-rec-select) · [全排列与回溯](03.md#lab-permutation) · [整数划分](03.md#lab-integer-partition) · [展开递推式](03.md#lab-rec-expand) · [递归树逐层求和](03.md#lab-rec-tree) · [斐波那契递归树 / 斐波那契迭代](03.md#lab-fib-tree) · [主定理的三种情形](03.md#lab-master-theorem)
+    - **04 分治**　[归并排序的递归过程](04.md#lab-merge-divide) · [快速排序](04.md#lab-quick-sort) · [横跨中点的最大子数组](04.md#lab-max-cross) · [最近点对与带状区域](04.md#lab-closest-pair) · [BFPRT 第 13 小元素](04.md#lab-bfprt) · [均值划分的偏斜](04.md#lab-mean-select) · [L 型骨牌覆盖](04.md#lab-chess-tile)
+    - **05 动态规划**　[斐波那契数列](05.md#lab-fib-roll) · [网格路径](05.md#lab-robot-paths) · [最大子段和](05.md#lab-kadane) · [0-1 背包](05.md#lab-knapsack-dp) · [最长公共子序列](05.md#lab-lcs) · [旅行商 · 状态压缩](05.md#lab-held-karp)
+    - **06 贪心**　[兑换硬币](06.md#lab-change-compare) · [单价优先 / 价值优先 / 轻件优先](06.md#lab-fraction-ratio) · [整件背包反例](06.md#lab-knapsack-counter) · [Kruskal / Prim](06.md#lab-kruskal) · [霍夫曼编码](06.md#lab-huffman)
+    - **07 图算法**　[深度优先搜索](07.md#lab-dfs) · [DFS 四类边](07.md#lab-dfs-classify) · [寻找关节点](07.md#lab-dfs-cut) · [拓扑排序 / 有向环检测](07.md#lab-topo-sort) · [广度优先搜索](07.md#lab-bfs) · [最短路计数](07.md#lab-bfs-count) · [Dijkstra 单源最短路](07.md#lab-dijkstra) · [Bellman-Ford / 检测负环](07.md#lab-bellman-ford) · [SPFA 队列松弛](07.md#lab-spfa) · [差分约束](07.md#lab-difference-system) · [Floyd-Warshall](07.md#lab-floyd) · [Johnson 重赋权](07.md#lab-johnson)
+    - **08 回溯与分支限界**　[子集和](08.md#lab-subset-sum) · [图的三着色](08.md#lab-graph-color) · [骑士巡游](08.md#lab-knight-tour) · [背包回溯剪枝](08.md#lab-bt-knapsack) · [最大团回溯](08.md#lab-max-clique) · [Bron-Kerbosch](08.md#lab-bron-kerbosch) · [最短路分支限界](08.md#lab-bb-shortest) · [最大堆选分支](08.md#lab-bb-knapsack) · [无向 TSP 下界](08.md#lab-tsp-two) · [有向 TSP 规约](08.md#lab-tsp-reduce) · [Little 算法](08.md#lab-tsp-little) · [任务指派的两种下界](08.md#lab-bb-assignment) · [八数码求解 / 真题前三层](08.md#lab-puzzle) · [四城 TSP 真题 / 还原 IP 地址 / 背包真题](08.md#lab-tsp-exam)
+    - **09 匹配与指派**　[学生选宿舍](09.md#lab-dorms) · [黑点支配白点](09.md#lab-domination) · [KM · 图 9-2 / KM · 调整顶标](09.md#lab-km) · [星号与撇号](09.md#lab-hungarian-stars) · [最少划线 / 足球场报价](09.md#lab-hungarian-cover) · [效率最大化](09.md#lab-hungarian-max)
+    - **10 综合练习**　[归并计数](10.md#lab-ranking-inversions) · [最多场次 / 最高收益](10.md#lab-interval-greedy) · [志愿者指派](10.md#lab-volunteer-assignment)
+
 ## 一、资料清单与考纲硬边界
 
 ### 1.1 复习资料
