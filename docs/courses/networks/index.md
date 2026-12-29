@@ -5,6 +5,17 @@
     - **权重反推依据**：**3 套武大网安闭卷期末 A 卷**（`21-22wa`、`22-23wa`、`23-24wa`）+ **4 套同源期中 / 课堂测验 / 月考**（含参考答案与老师更正说明）+ 现行 **7 份 PDF 讲义（共 843 页）**。
     - **本版全量升级**：全部 7 章已按 **「林海老师 7 份课件为主线骨架 + 27 王道全书纯正文逐节就地补强（含全部「注意」避坑框与 6 章疑难点）」** 完成全量精修；同步整合 **① 武大网安 `122` 道历年客观原题（52 单选 + 41 判断 + 29 填空）+ `36` 条主观/计算/综合大题** + **② `94` 道谢希仁第 8 版课后作业母题全解** + **③ `50` 道 27 王道精选 408 统考真题实战**（含 2009–2025 压轴综合与抓包大题；另 `2017 408` GBN 与 `23-24期中` Q1 同源），并专门标注 **武大林海口径 vs 27 王道 408 口径对照红线**！
 
+??? example "交互实验 · 按章节跳转"
+    点选实验进入对应章节。修改参数后，演示会回到第一步。可以播放、逐步回退或拖动进度条，点「还原参数」即可回到初始条件。
+
+    - **01 概述**　[分组交换流水线](01.md#net-switching) · [四种时延](01.md#net-delay-parts) · [时延带宽积](01.md#net-in-flight) · [利用率与平均时延](01.md#net-queue-load) · [逐层封装与拆包](01.md#net-encapsulation) · [最后一封确认](01.md#net-two-armies)
+    - **02 物理层**　[四种基带编码 / 4B/5B 与 NRZI](02.md#net-line-code) · [星座图与符号判决](02.md#net-qam) · [奈氏与香农的速率上限](02.md#net-capacity) · [频分复用与保护带](02.md#net-fdm) · [固定时隙与按需分配](02.md#net-tdm) · [CDMA 叠加与解码](02.md#net-cdma)
+    - **03 数据链路层**　[零比特填充与还原](03.md#net-bit-stuffing) · [海明码单比特纠错](03.md#net-hamming-code) · [CRC 帧校验](03.md#net-crc-frame) · [PPP 异步字节填充](03.md#net-ppp-escape) · [CSMA/CD 争用期](03.md#net-ether-collision) · [截断二进制指数退避](03.md#net-ether-backoff) · [交换机自学习](03.md#net-mac-learning) · [STP 选根与端口角色](03.md#net-stp-tree) · [802.1Q 跨交换机转发](03.md#net-vlan-tag)
+    - **04 网络层**　[十六进制 IPv4 地址](04.md#net-ipv4-hex) · [逐跳转发与 ARP](04.md#net-arp-hop) · [IPv4 分片与重组](04.md#net-ipv4-frag) · [按位与提取网络地址](04.md#net-subnet-mask) · [CIDR 路由聚合](04.md#net-cidr-merge) · [VLSM 地址分配 / 最长前缀匹配](04.md#net-vlsm-allocate) · [TTL 与 ICMP 回应](04.md#net-icmp-ttl) · [RIP 计数到无穷](04.md#net-rip-count) · [OSPF 最短路径树](04.md#net-ospf-spf) · [BGP 出口选择](04.md#net-bgp-exit) · [NAPT 回包分发](04.md#net-napt-reply)
+    - **05 传输层**　[端口复用与分用](05.md#net-port-mux) · [UDP 反码检验和](05.md#net-udp-sum) · [停止等待与超时重传](05.md#net-stop-wait) · [GBN 与 SR 丢包对照](05.md#net-arq) · [窗口与信道利用率](05.md#net-window-rate) · [TCP 发送窗口](05.md#net-tcp-window) · [RTT 采样与超时重传](05.md#net-rto) · [零窗口与持续计时器](05.md#net-persist) · [重复 ACK 与快重传](05.md#net-fast-retransmit) · [TCP Reno 拥塞窗口](05.md#net-reno) · [三次握手与数据确认](05.md#net-handshake) · [四次挥手与 TIME-WAIT](05.md#net-close-tcp)
+    - **06 应用层**　[DNS 查询与缓存](06.md#net-dns) · [FTP 两条连接](06.md#net-ftp) · [HTTP 连接复用与时延](06.md#net-http-rtt) · [HTTP 条件请求](06.md#net-http-cache) · [邮件从提交到收取](06.md#net-mail) · [DHCP 地址分配与续租](06.md#net-dhcp) · [C/S 与 P2P 分发下界](06.md#net-distribution) · [Chord 后继与指针表](06.md#net-chord) · [输入网址后的请求路径](06.md#net-browse)
+    - **07 无线网络**　[跨 AP 漫游](wireless.md#net-wifi-roam) · [CSMA/CA 冻结与恢复](wireless.md#net-wifi-backoff) · [隐蔽站与暴露站](wireless.md#net-wifi-hidden) · [RTS/CTS 与 NAV 倒计时](wireless.md#net-wifi-nav) · [802.11 地址字段](wireless.md#net-wifi-address) · [移动 IP 与三角路由](wireless.md#net-mobile-ip)
+
 !!! warning "任课老师口径与考场红线（已核对原课件、官方答案与教材原文）"
     1. **TCP Reno 快恢复口径**（`第五章 传输层.pdf#P136, P140`、`23-24wa` Q15 & 应用 Q1、`21-22wa` 计算 Q2）：收到 3 个冗余 ACK 后 `ssthresh = cwnd / 2`，==**`cwnd = ssthresh`（不加 3！）**==，随后拥塞避免每轮 `+1`；超时后 `ssthresh = max(cwnd/2, 2)`、`cwnd = 1` 慢开始。
     2. **滑动窗口信道利用率口径**（`24-25计网期中补测第一题更正.pdf`）：单向 $U = \min\!\left(1, \dfrac{W \cdot T_f}{T_f + \text{RTT} + T_a}\right)$（分母是 $T_f + \text{RTT}$，绝不是 $W T_f + \text{RTT}$！）；双向等长捎带（`23-24期中`）分母为 $\text{RTT} + 2T_f$。

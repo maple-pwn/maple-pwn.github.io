@@ -7,9 +7,9 @@
   const states = new Set(['done','hot','ok','bad','off']);
   const state = mark => states.has(mark) ? ' al-' + mark : '';
 
-  function demo(id, name, make) {
+  function demo(id, name, make, configure) {
     if (catalog.has(id)) throw new Error('重复演示 ' + id);
-    catalog.set(id, {name, make});
+    catalog.set(id, {name, make, configure});
   }
 
   function bars(values, marks={}, labels) {
@@ -171,11 +171,13 @@
     const ids=root.dataset.algos.split(/\s+/);
     const choices=ids.map(id=>catalog.get(id));
     if (choices.some(c=>!c)) throw Error('未找到算法 '+ids.join(' '));
-    const cache=new Map();
-    const tabs=choices.length>1?'<div class="al-options" role="group" aria-label="切换算法">'+
+    const cache=new Map(), shared=new Map();
+    const adjustable=choices.some(item=>item.configure);
+    const tabs=choices.length>1?'<div class="al-options" role="group" aria-label="切换演示">'+
       choices.map(c=>'<button type="button" class="al-choice">'+esc(c.name)+'</button>').join('')+'</div>':'';
-    root.innerHTML='<div class="al-top"><span class="al-label">'+icon('steps')+'逐步演示</span>'+
+    root.innerHTML='<div class="al-top"><span class="al-label">'+icon('steps')+(adjustable?'交互实验':'逐步演示')+'</span>'+
       '<span class="al-name"></span><span class="al-num"></span></div>'+tabs+
+      (adjustable?'<div class="al-params"></div>':'')+
       (ids[0]==='dijkstra'?'<div class="al-legend"><span>已确定</span><span>本轮处理</span><span>箭头旁为边权</span></div>':'')+
       '<div class="al-stage"></div>'+
       '<div class="al-caption" aria-live="polite" aria-atomic="true"><div class="al-title"></div><div class="al-note"></div></div>'+
@@ -260,19 +262,29 @@
       stage.style.minHeight=Math.ceil(viewHeight)+'px';
       status.style.minHeight=Math.ceil(noteHeight)+'px';
     }
-    function choose(n) {
+    function restart(nextFrames) {
       pause();
-      task=n;
       index=0;
-      const item=choices[task];
-      if (!cache.has(task)) cache.set(task,item.make());
-      frames=cache.get(task);
-      el('name').textContent=tabsList.length?'':item.name;
-      tabsList.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
-      root.dataset.active=ids[n];
+      frames=nextFrames;
+      layout='';
       slider.max=String(frames.length);
       reserveSpace();
       draw(false);
+    }
+    function choose(n) {
+      pause();
+      task=n;
+      const item=choices[task];
+      el('name').textContent=tabsList.length?'':item.name;
+      tabsList.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===n)));
+      root.dataset.active=ids[n];
+      if (adjustable) el('params').replaceChildren();
+      if (item.configure) {
+        item.configure(el('params'),values=>restart(item.make(values)),shared);
+      } else {
+        if (!cache.has(task)) cache.set(task,item.make());
+        restart(cache.get(task));
+      }
     }
     function seek(to,animate=true) {
       pause();
@@ -302,7 +314,7 @@
     });
     tabsList.forEach((button,n)=>button.addEventListener('click',()=>choose(n)));
     root.addEventListener('keydown',event=>{
-      if(event.target===slider || event.target===speed || event.metaKey || event.ctrlKey || event.altKey) return;
+      if(event.target===slider || event.target.tagName==='SELECT' || event.metaKey || event.ctrlKey || event.altKey) return;
       if(event.key==='ArrowLeft'||event.key==='ArrowRight') {
         event.preventDefault();
         seek(index+(event.key==='ArrowLeft'?-1:1));

@@ -7,25 +7,25 @@
 
 | 考点 | 公式 / 步骤 | 关键单位与易错点 |
 | :--- | :--- | :--- |
-| **四大时延 / BDP** | $T_t = L/R$；$T_p = D/v$；$\text{BDP} = T_p \cdot R$；$D = D_0/(1-U)$ | 升带宽只提 $R$ 不提 $v$；$T_t$ 在发送器，$T_p$ 在链路 |
-| **波特率 vs 比特率** | $R_b = R_B \log_2 V$ | 8 相位调制 $V=8 \Rightarrow 3\text{ bit/symbol}$ |
-| **奈氏准则 vs 香农** | 奈氏：$2W\log_2 V$；香农：$W\log_2(1+S/N)$ | $\text{dB}=10\log_{10}(S/N)$；**`30dB→1000`** ($\log_2 1001\approx10$)；取小值 |
-| **CSMA/CD 最短帧** | $L_{\min} = 2\tau R = (2D/v)R$；$\alpha=\tau/T_0$；$S_{\max}=1/(1+\alpha)$ | 经典 10Mbps 最短 **64B (512b)**；退避 $k=\min(n,10)$，上限 16 次 |
-| **CRC 模 2 除** | $G(x)$ 为 $r$ 比特 → 数据后补 $r-1$ 个 `0` → XOR 除得余数 | 整帧再除余数为 0 则无差错；**仅检错不重传** |
-| **零比特填充** | 发送遇 **5 连 `1`** 补 `0`；接收遇 **5 连 `1`** 删 `0` | 帧定界标志 `01111110` (`0x7E`) |
-| **IP 分片与偏移** | $d_{\max}=\lfloor(\text{MTU}-20)/8\rfloor\times 8$；偏移 $= \text{字节起点}/8$ | `MTU=1500` ⇒ `1480B/片`；除末片 `MF=1`；**仅目的端重组** |
-| **VLSM / 聚合 / LPM** | $h=\lceil\log_2(H+2)\rceil$，$p=32-h$，步长 $2^h$ | 从大到小分；聚合取最长公共前缀；查表选 `/` 最大者 |
-| **滑动窗口利用率** | $U=\min\left(1, \frac{W\cdot T_f}{T_f+RTT+(T_a)}\right)$；$W_{\min}\ge 1+\frac{RTT+T_a}{T_f}$ | 双向等长捎带分母为 $RTT+2T_f$ |
-| **GBN / SR 窗口上限** | GBN：$W_T\le 2^k-1,\ W_R=1$；SR：$W_T+W_R\le 2^k$（对称 $2^{k-1}$） | 5bit GBN→31；3bit SR 对称→4（超限旧帧混淆） |
-| **TCP RTTs / RTO** | $RTT_S=(1-\alpha)RTT_S+\alpha RTT_{\text{sample}}$ ($\alpha=1/8$) | $RTO=RTT_S+4RTT_D$ ($\beta=1/4$)；Karn 重传不采样且 RTO×2 |
-| **TCP 发送窗口** | $\text{发送窗口}=\min(rwnd,\ cwnd)$ | 收到 `rwnd=0` 启动持续计时器发 1B 探测 |
+| **[四大时延 / BDP](01.md#net-delay-parts)** | $T_t = L/R$；$T_p = D/v$；$\text{BDP} = T_p \cdot R$；$D = D_0/(1-U)$ | 升带宽只提 $R$ 不提 $v$；$T_t$ 在发送器，$T_p$ 在链路 |
+| **[波特率 vs 比特率](02.md#net-qam)** | $R_b = R_B \log_2 V$ | 8 相位调制 $V=8 \Rightarrow 3\text{ bit/symbol}$ |
+| **[奈氏准则 vs 香农](02.md#net-capacity)** | 奈氏：$2W\log_2 V$；香农：$W\log_2(1+S/N)$ | $\text{dB}=10\log_{10}(S/N)$；**`30dB→1000`** ($\log_2 1001\approx10$)；取小值 |
+| **[CSMA/CD 最短帧](03.md#net-ether-collision)** | $L_{\min} = 2\tau R = (2D/v)R$；$\alpha=\tau/T_0$；$S_{\max}=1/(1+\alpha)$ | 经典 10Mbps 最短 **64B (512b)**；退避 $k=\min(n,10)$，上限 16 次 |
+| **[CRC 模 2 除](03.md#net-crc-frame)** | $G(x)$ 为 $r$ 比特 → 数据后补 $r-1$ 个 `0` → XOR 除得余数 | 整帧再除余数为 0 则无差错；**仅检错不重传** |
+| **[零比特填充](03.md#net-bit-stuffing)** | 发送遇 **5 连 `1`** 补 `0`；接收遇 **5 连 `1`** 删 `0` | 帧定界标志 `01111110` (`0x7E`) |
+| **[IP 分片与偏移](04.md#net-ipv4-frag)** | $d_{\max}=\lfloor(\text{MTU}-20)/8\rfloor\times 8$；偏移 $= \text{字节起点}/8$ | `MTU=1500` ⇒ `1480B/片`；除末片 `MF=1`；**仅目的端重组** |
+| **[VLSM / 聚合 / LPM](04.md#net-vlsm-allocate)** | $h=\lceil\log_2(H+2)\rceil$，$p=32-h$，步长 $2^h$ | 从大到小分；聚合取最长公共前缀；查表选 `/` 最大者 |
+| **[滑动窗口利用率](05.md#net-window-rate)** | $U=\min\left(1, \frac{W\cdot T_f}{T_f+RTT+(T_a)}\right)$；$W_{\min}\ge 1+\frac{RTT+T_a}{T_f}$ | 双向等长捎带分母为 $RTT+2T_f$ |
+| **[GBN / SR 窗口上限](05.md#net-arq)** | GBN：$W_T\le 2^k-1,\ W_R=1$；SR：$W_T+W_R\le 2^k$（对称 $2^{k-1}$） | 5bit GBN→31；3bit SR 对称→4（超限旧帧混淆） |
+| **[TCP RTTs / RTO](05.md#net-rto)** | $RTT_S=(1-\alpha)RTT_S+\alpha RTT_{\text{sample}}$ ($\alpha=1/8$) | $RTO=RTT_S+4RTT_D$ ($\beta=1/4$)；Karn 重传不采样且 RTO×2 |
+| **[TCP 发送窗口](05.md#net-tcp-window)** | $\text{发送窗口}=\min(rwnd,\ cwnd)$ | 收到 `rwnd=0` 启动持续计时器发 1B 探测 |
 | **C/S vs P2P 分发** | $T_{cs}=\max(NF/u_s, F/d_{\min})$；$T_{p2p}\ge\max(F/u_s, F/d_{\min}, NF/u_T)$ | $u_T = u_s + \sum u_i$ |
 
 ## 2. TCP Reno 拥塞控制与握手/挥手踩分骨架
 
 - **Reno 状态转换**：① 初值 `cwnd=1`；② `cwnd < ssthresh` 慢启动（每 RTT ×2）；③ `cwnd ≥ ssthresh` 拥塞避免（每 RTT +1）；④ **超时**：`ssthresh=max(cwnd/2,2)`、`cwnd=1` → 慢启动；⑤ **3 重复 ACK**：`ssthresh=cwnd/2`、**`cwnd=ssthresh`** → 拥塞避免（AIMD 保证公平）。
-- **三次握手**：① `SYN=1,seq=x` → ② `SYN=1,ACK=1,seq=y,ack=x+1` → ③ `ACK=1,seq=x+1,ack=y+1`。**为何三次**：防**已失效的历史连接请求**突然到达服务器误建连。
-- **四次挥手**：① `FIN=1,seq=u` → ② `ACK=1,ack=u+1`（半关闭）→ ③ `FIN=1,ACK=1,seq=w,ack=u+1` → ④ `ACK=1,ack=w+1`（**`TIME_WAIT 2MSL`**）。**为何四次**：被动方收 FIN 后可能还有数据要发，ACK 与 FIN 分开发。**为何 2MSL**：① 保证最后 ACK 丢失时能收到重传 FIN；② 让本次连接旧报文全消失。
+- **[三次握手](05.md#net-handshake)**：① `SYN=1,seq=x` → ② `SYN=1,ACK=1,seq=y,ack=x+1` → ③ `ACK=1,seq=x+1,ack=y+1`。**为何三次**：防**已失效的历史连接请求**突然到达服务器误建连。
+- **[四次挥手](05.md#net-close-tcp)**：① `FIN=1,seq=u` → ② `ACK=1,ack=u+1`（半关闭）→ ③ `FIN=1,ACK=1,seq=w,ack=u+1` → ④ `ACK=1,ack=w+1`（**`TIME_WAIT 2MSL`**）。**为何四次**：被动方收 FIN 后可能还有数据要发，ACK 与 FIN 分开发。**为何 2MSL**：① 保证最后 ACK 丢失时能收到重传 FIN；② 让本次连接旧报文全消失。
 
 ## 3. 四大高频对比表
 

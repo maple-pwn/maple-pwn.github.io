@@ -14,10 +14,14 @@ def on_post_page(output, *, page, config, **kwargs):
         return None
 
     chapter = Path(page.file.src_uri).stem
-    files = ["lab.css", "lab.js", *SHARED.get(chapter, []), chapter + ".js"]
+    files = ["algorithms/lab.css", "algorithms/lab.js"]
+    if page.file.src_uri.startswith("courses/networks/"):
+        files.extend(["networks/sim.css", "networks/sim.js", f"networks/{chapter}.js"])
+    else:
+        files.extend("algorithms/" + name for name in [*SHARED.get(chapter, []), chapter + ".js"])
     tags = []
     for filename in files:
-        path = "resources/algorithms/" + filename
+        path = "resources/" + filename
         data = (Path(config.docs_dir) / path).read_bytes()
         version = sha256(data).hexdigest()[:10]
         url = f"{get_relative_url(path, page.url)}?v={version}"
