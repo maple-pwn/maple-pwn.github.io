@@ -1,0 +1,129 @@
+/* Applies only on the finance article. Font sizes adapt to MkDocs and offline reading. */
+.fo-meta, .fo-figure {
+  --fo-red:#ac402b;
+  --fo-sea:#006c68;
+  --fo-blue:#495d9b;
+  --fo-bg:#fff;
+  --fo-line:#d8deda;
+  --fo-dim:#526561;
+  --fo-ink:#1b2d34;
+  --fo-strip:#f1f5f3;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  font-variant-numeric: tabular-nums lining-nums;
+  color: var(--fo-ink);
+}
+[data-md-color-scheme=slate] :is(.fo-meta,.fo-figure) {
+  --fo-red:#ff9d82;
+  --fo-sea:#65d9c8;
+  --fo-blue:#b2bffa;
+  --fo-bg:#1d232e;
+  --fo-line:#45505d;
+  --fo-dim:#b8c5d1;
+  --fo-ink:#ecf0f7;
+  --fo-strip:#283240;
+}
+p.fo-meta { color:var(--fo-dim); font-size:.82em; letter-spacing:.03em; }
+.fo-figure, .fo-figure * { box-sizing:border-box; }
+.fo-figure {
+  margin:2em 0;
+  border-block:1px solid var(--fo-line);
+  border-top:2px solid var(--fo-ink);
+  padding:1.05em 0 .88em;
+  line-height:1.55;
+  overflow-x:auto;
+  container:fo / inline-size;
+  break-inside:avoid;
+}
+.fo-figure > p:first-child { font-size:1.06em; margin:0; text-wrap:pretty; }
+.fo-figure > p:first-child strong { color:var(--fo-ink); font-weight:700; }
+.fo-figure > p:nth-child(2), .fo-figure > p:last-child {
+  font-size:max(.77em,12px);
+  color:var(--fo-dim);
+  line-height:1.65;
+  margin:.35em 0 .9em;
+}
+.fo-figure > p:last-child { margin:.5em 0 0; }
+.fo-figure > p a { color:var(--fo-sea); }
+.fo-figure .fo-key {
+  display:flex; flex-wrap:wrap; gap:.4em 1.5em; font-weight:600;
+  margin:.7em 0; font-size:max(.78em,12px);
+}
+.fo-series { display:inline-flex; gap:.5em; align-items:center; }
+.fo-series::before { content:""; width:11px; height:11px; background:var(--fo-color); }
+.fo-figure button.fo-toggle {
+  padding:.45em 0; margin-top:.35em; min-height:34px; background:none; border:0;
+  font:inherit; color:var(--fo-sea); font-size:max(.78em,12px); font-weight:600; cursor:pointer;
+}
+.fo-toggle:focus-visible { outline:2px solid currentColor; outline-offset:2px; }
+.fo-toggle::after { content:" ＋"; }
+.fo-toggle[aria-expanded=true]::after { content:" −"; }
+.fo-toggle:hover { text-decoration:underline; text-underline-offset:4px; }
+.fo-data[hidden] { display:none !important; }
+.fo-data { width:100%; overflow-x:auto; }
+.fo-data .md-typeset__scrollwrap { margin:0; }
+.fo-figure .md-typeset__table, .fo-cases .md-typeset__table { display:block; min-width:100%; margin:0; padding:0; }
+.fo-figure table:not([class]) { width:100%; border-collapse:collapse; display:table; font-size:max(.8em,12px); }
+.fo-figure table:not([class]) :is(th,td) { padding:.48em .65em; min-width:0; border-bottom:1px solid var(--fo-line); }
+.fo-figure table:not([class]) th { color:var(--fo-ink); background:var(--fo-strip); }
+.fo-bars .fo-pair {
+  display:grid; grid-template-columns:7.9em minmax(0,1fr) 3em;
+  align-items:center; gap:5px .65em; padding:10px 0; color:var(--fo-ink); font-size:max(.85em,13px);
+}
+.fo-pair + .fo-pair { border-top:1px solid var(--fo-line); }
+.fo-year { grid-row:1 / 3; font-weight:600; }
+.fo-track { background:var(--fo-strip); height:12px; }
+.fo-sr { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+.fo-bar { display:block; height:100%; }
+.fo-amount { text-align:right; font-weight:600; line-height:1.3; }
+.fo-line {
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.42em 1em; align-items:center;
+  font-size:max(.85em,13px); margin:.94em 0;
+}
+.fo-line .fo-track { grid-column:1 / -1; height:13px; }
+.fo-line .fo-bar { background:var(--fo-sea); }
+.fo-stack:not(.fo-capital) .fo-line:nth-child(2) .fo-bar { background:var(--fo-red); }
+.fo-stack:not(.fo-capital) .fo-line:nth-child(3) .fo-bar { background:var(--fo-blue); }
+.fo-total, .fo-label { font-weight:600; }
+.fo-gain { display:inline-block; color:var(--fo-sea); min-width:5.3em; text-align:right; }
+.fo-delta { display:block; margin-left:auto; height:100%; background:var(--fo-sea); }
+.fo-capital .fo-series:first-child::before, .fo-capital .fo-line .fo-bar {
+  background:color-mix(in srgb,var(--fo-sea) 30%, var(--fo-strip));
+}
+.fo-capital .fo-line .fo-track { height:17px; }
+.fo-capital .fo-line { margin:.83em 0; gap:.35em; }
+.fo-cases {
+  margin:1.6em 0; border-top:2px solid currentColor; border-bottom:1px solid currentColor;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+  font-variant-numeric:tabular-nums; max-width:100%; overflow:auto; break-inside:avoid;
+}
+.fo-cases .md-typeset__scrollwrap { margin:0; }
+.fo-cases table:not([class]) {
+  width:100%; background:transparent; font-size:max(.84em,13px); border:0;
+  display:table; border-collapse:collapse; text-align:left; line-height:1.62;
+}
+.fo-cases table:not([class]) :is(th,td) {
+  border:0; color:inherit; min-width:0; padding:.70em .65em; white-space:normal; vertical-align:middle;
+}
+.fo-cases table:not([class]) th { border-bottom:1px solid currentColor; font-weight:600; }
+.fo-cases table:not([class]) :is(th,td):first-child { width:28%; font-weight:600; }
+.fo-cases table:not([class]) :is(th,td):nth-child(2) { white-space:nowrap; font-weight:600; }
+.fo-cases table:not([class]) tbody tr:nth-child(2n) { background:rgba(90,129,138,.075); }
+@container fo (max-width: 480px) {
+  .fo-figure .fo-key { gap:.4em 1em; font-size:12px; }
+  .fo-figure table:not([class]) { font-size:12px; }
+  .fo-figure table:not([class]) :is(th,td) { padding:.48em .35em; }
+  .fo-bars .fo-pair { grid-template-columns:6.25em minmax(0,1fr) 2.8em; gap:6px; }
+  .fo-line { gap:.42em .55em; }
+}
+@media(max-width:540px) {
+  .fo-cases table:not([class]) { font-size:clamp(12px,3.25vw,14px); }
+  .fo-cases table:not([class]) :is(th,td) { padding:.8em .3em; }
+  .fo-cases table:not([class]) :is(th,td):first-child { width:25%; text-wrap:balance; }
+}
+@media print {
+  .fo-figure button.fo-toggle, .fo-data { display:none !important; }
+  .fo-figure, .fo-cases { overflow:visible; break-inside:avoid; print-color-adjust:exact; -webkit-print-color-adjust:exact; }
+  .fo-figure .fo-line { margin:.68em 0; }
+  .fo-cases { margin:1em 0; }
+  .fo-cases table:not([class]) :is(th,td) { padding:.4em .55em; }
+}
